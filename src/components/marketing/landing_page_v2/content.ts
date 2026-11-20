@@ -192,11 +192,6 @@ export const testimonialRows: Testimonial[][] = [
   [crystalMaiden, amaraJohnson, sarahBenson],
 ];
 
-export const faqItems: Array<{ question: string; answer: string | null }> = Array.from({ length: 7 }, () => ({
-  question: "Is my informations save when i share it with a Doctor?",
-  answer: null,
-}));
-
 export const footerColumns = [
   {
     title: "Company",

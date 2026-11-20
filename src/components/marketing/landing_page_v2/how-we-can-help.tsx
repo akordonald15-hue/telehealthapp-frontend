@@ -1,3 +1,4 @@
+import { BRAND_SUPPORT_EMAIL } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { images } from "./content";
 import { BODY, CONTAINER, H3, ImageSlot, PillLink, SECTION_GAP, SectionPill } from "./ui";
@@ -31,7 +32,12 @@ export function HowWeCanHelp() {
               </p>
             </div>
           </div>
-          <PillLink href="/register">Get Started</PillLink>
+          <div className="flex flex-wrap items-center gap-2">
+            <PillLink href="/register">Get Started</PillLink>
+            <PillLink id="demo" href={`mailto:${BRAND_SUPPORT_EMAIL}?subject=Caretekk%20Demo%20Request`} variant="clear">
+              Book a demo
+            </PillLink>
+          </div>
         </div>
 
         <div className="relative aspect-[619/636] w-full overflow-hidden rounded-3xl bg-black-500 max-lg:mx-auto max-lg:max-w-[619px]">

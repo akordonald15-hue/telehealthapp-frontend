@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { BRAND_NAME } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -14,9 +14,18 @@ const linkColor = (index: number) => (index === 0 ? "text-[#1E40AF]" : "text-gre
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="relative z-30 bg-info-100 pt-5 lg:pt-10">
+    <header
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggleRef.current?.focus();
+        }
+      }}
+      className="relative z-30 bg-info-100 pt-5 lg:pt-10"
+    >
       <div className={cn(CONTAINER, "relative")}>
         <nav
           aria-label="Main"
@@ -63,6 +72,7 @@ export function Navbar() {
           </div>
 
           <button
+            ref={toggleRef}
             type="button"
             aria-expanded={open}
             aria-controls="lp2-mobile-menu"

@@ -3,26 +3,9 @@
 import { Plus } from "lucide-react";
 import { useState } from "react";
 
+import { faqItems } from "@/features/marketing/data";
 import { cn } from "@/lib/utils";
-import { faqItems } from "./content";
 import { Accent, BODY, CONTAINER, H3, SECTION_GAP, SectionPill } from "./ui";
-
-const ROW = "flex w-full items-center justify-between gap-4 px-6 py-[25.5px] text-left sm:px-8";
-const QUESTION = "text-base leading-6 font-medium text-[#0B1C30] sm:text-[18px]";
-
-function PlusIcon({ open = false }: { open?: boolean }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "flex size-8 shrink-0 items-center justify-center rounded-full bg-black-500 text-white transition-transform",
-        open && "rotate-45",
-      )}
-    >
-      <Plus className="size-5" strokeWidth={1.5} />
-    </span>
-  );
-}
 
 export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -52,29 +35,30 @@ export function Faq() {
           const panelId = `lp2-faq-panel-${index}`;
 
           return (
-            <li key={index} className="rounded-3xl bg-info-50 shadow-100">
-              {item.answer ? (
-                <>
-                  <button
-                    type="button"
-                    aria-expanded={open}
-                    aria-controls={panelId}
-                    onClick={() => setOpenIndex(open ? null : index)}
-                    className={cn(ROW, "rounded-3xl outline-none focus-visible:shadow-[0_0_0_3px_#AEB6FB]")}
-                  >
-                    <span className={QUESTION}>{item.question}</span>
-                    <PlusIcon open={open} />
-                  </button>
-                  <div id={panelId} hidden={!open} className={cn(BODY, "px-6 pb-7 text-grey-500 sm:px-8")}>
-                    {item.answer}
-                  </div>
-                </>
-              ) : (
-                <div className={ROW}>
-                  <span className={QUESTION}>{item.question}</span>
-                  <PlusIcon />
-                </div>
-              )}
+            <li key={item.question} className="rounded-3xl bg-info-50 shadow-100">
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-controls={panelId}
+                onClick={() => setOpenIndex(open ? null : index)}
+                className="flex w-full items-center justify-between gap-4 rounded-3xl px-6 py-[25.5px] text-left outline-none focus-visible:shadow-[0_0_0_3px_#AEB6FB] sm:px-8"
+              >
+                <span className="text-base leading-6 font-medium text-[#0B1C30] sm:text-[18px]">{item.question}</span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "flex size-8 shrink-0 items-center justify-center rounded-full bg-black-500 text-white transition-transform duration-200 motion-reduce:transition-none",
+                    open && "rotate-45",
+                  )}
+                >
+                  <Plus className="size-5" strokeWidth={1.5} />
+                </span>
+              </button>
+              <div id={panelId} hidden={!open} className={cn(BODY, "space-y-3 px-6 pb-7 text-grey-500 sm:px-8")}>
+                {item.answer.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
             </li>
           );
         })}

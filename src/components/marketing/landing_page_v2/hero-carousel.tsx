@@ -57,7 +57,7 @@ export function HeroCarousel() {
       onPointerMove={onPointerMove}
       onPointerUp={(event) => endDrag(event, false)}
       onPointerCancel={(event) => endDrag(event, true)}
-      className="group relative mt-14 h-[calc(var(--w)*414/811)] cursor-grab touch-pan-y overflow-hidden outline-none select-none [--gap:16px] [--w:min(811px,78vw)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 data-[dragging=true]:cursor-grabbing sm:[--gap:24px] lg:mt-[104px]"
+      className="group relative mt-14 h-[calc(var(--w)*414/811)] cursor-grab touch-pan-y overflow-hidden select-none [--gap:16px] [--w:min(811px,78vw)] focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-primary-500 data-[dragging=true]:cursor-grabbing sm:[--gap:24px] lg:mt-[104px]"
     >
       {heroSlides.map((slide, slideIndex) => {
         const offset = offsetFrom(slideIndex, index);

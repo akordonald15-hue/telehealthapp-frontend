@@ -62,23 +62,30 @@ const pillLinkVariants = {
 
 type PillLinkProps = {
   href: string;
+  id?: string;
   variant?: keyof typeof pillLinkVariants;
   className?: string;
   onClick?: () => void;
   children: ReactNode;
 };
 
-export function PillLink({ href, variant = "filled", className, onClick, children }: PillLinkProps) {
+export function PillLink({ href, id, variant = "filled", className, onClick, children }: PillLinkProps) {
+  const classes = cn(
+    "inline-flex h-14 items-center justify-center rounded-[48px] px-8 text-[18px] leading-6 font-medium outline-none transition-colors",
+    pillLinkVariants[variant],
+    className,
+  );
+
+  if (!href.startsWith("/")) {
+    return (
+      <a id={id} href={href} onClick={onClick} className={classes}>
+        {children}
+      </a>
+    );
+  }
+
   return (
-    <Link
-      href={href}
-      onClick={onClick}
-      className={cn(
-        "inline-flex h-14 items-center justify-center rounded-[48px] px-8 text-[18px] leading-6 font-medium outline-none transition-colors",
-        pillLinkVariants[variant],
-        className,
-      )}
-    >
+    <Link id={id} href={href} onClick={onClick} className={classes}>
       {children}
     </Link>
   );
