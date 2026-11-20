@@ -1,0 +1,237 @@
+import type { CSSProperties } from "react";
+import { ArrowDownUp, ArrowLeft, EllipsisVertical, MessageSquareText, Share2, Star } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { images } from "./content";
+import { NotificationChip } from "./notification-chip";
+import { Accent, BODY, CARD_TITLE, CONTAINER, ImageSlot, SECTION_GAP, SectionHeader } from "./ui";
+
+// The mock-ups are drawn on a 640px-wide stage; --u is one design pixel at the card's current width.
+const STAGE = { "--u": "calc(100cqw / 640)" } as CSSProperties;
+const u = (n: number) => `calc(var(--u) * ${n})`;
+const pos = (x: number, y: number): CSSProperties => ({ left: u(x), top: u(y) });
+const size = (w: number, h: number): CSSProperties => ({ width: u(w), height: u(h) });
+const type = (fontSize: number, lineHeight: number): CSSProperties => ({ fontSize: u(fontSize), lineHeight: u(lineHeight) });
+
+const CHIP = "absolute [--c:calc(var(--u)*1.344)]";
+const CARD_COPY = "Consult a licensed doctor virtually in minutes, from anywhere in Nigeria no travel, no queue.";
+
+const stats = [
+  { label: "Active Patient", value: "200", delta: "+60 added this month", deltaClassName: "text-success-500" },
+  { label: "Inpatient", value: "5", delta: "+1 added this month", deltaClassName: "text-danger-500" },
+  { label: "Emergency cases", value: "40", delta: "+60 added this month", deltaClassName: "text-success-500" },
+  { label: "HMO Patients", value: "50", delta: "+10 added this month", deltaClassName: "text-success-500" },
+];
+
+function DashboardMock() {
+  return (
+    <div className="absolute overflow-hidden bg-grey-50 font-medium" style={{ ...pos(62, 102), ...size(412, 400), borderRadius: u(24) }}>
+      <div className="flex items-center justify-between border-b border-grey-200 bg-white" style={{ height: u(89), paddingInline: u(14) }}>
+        <div>
+          <p className="text-grey-500" style={type(10, 12)}>
+            Caretekk
+          </p>
+          <p className="text-black" style={{ ...type(18, 24), marginTop: u(4) }}>
+            Patient
+          </p>
+        </div>
+        <span
+          className="flex items-center bg-primary-500 text-white"
+          style={{ ...type(12, 16), height: u(32), paddingInline: u(20), borderRadius: u(8) }}
+        >
+          Add Patience
+        </span>
+      </div>
+
+      <div className="grid grid-cols-2" style={{ columnGap: u(12), rowGap: u(14), padding: `${u(24)} ${u(14)} 0` }}>
+        {stats.map((stat) => (
+          <div
+            key={stat.label}
+            className="border border-grey-200 bg-white"
+            style={{ height: u(96), borderRadius: u(12), padding: `${u(14)} ${u(16)}` }}
+          >
+            <p className="text-grey-500" style={type(10, 12)}>
+              {stat.label}
+            </p>
+            <p className="font-manrope font-bold tracking-[-0.01em] text-black-500" style={{ ...type(24, 28), marginTop: u(8) }}>
+              {stat.value}
+            </p>
+            <p className={stat.deltaClassName} style={{ ...type(10, 12), marginTop: u(8) }}>
+              {stat.delta}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex" style={{ gap: u(11), padding: `${u(24)} ${u(14)} 0` }}>
+        <div
+          className="flex min-w-0 flex-1 items-center border-[1.5px] border-grey-200 bg-white"
+          style={{ height: u(52), borderRadius: u(8), gap: u(12), paddingInline: u(12) }}
+        >
+          <Star className="shrink-0 text-black-500" strokeWidth={1.5} style={size(24, 24)} />
+          <span className="truncate font-manrope font-normal text-grey-400" style={type(14, 16)}>
+            Search names, Patience, HMOs.....
+          </span>
+        </div>
+        <div
+          className="flex shrink-0 items-center justify-center border-[1.5px] border-grey-200 bg-white text-black-500"
+          style={{ ...size(51, 52), borderRadius: u(8) }}
+        >
+          <ArrowDownUp strokeWidth={1.5} style={size(24, 24)} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DashboardCard() {
+  return (
+    <article className="@container relative flex flex-col overflow-hidden rounded-3xl bg-primary-500 max-lg:mx-auto max-lg:w-full max-lg:max-w-[640px]">
+      <ImageSlot src={images.whyChoose.pattern} tone="none" className="absolute inset-0 opacity-10" />
+
+      <div className="relative px-6 pb-[39px] pt-10 sm:px-8 sm:pt-14">
+        <h3 className={cn(CARD_TITLE, "text-white")}>Medical advice without the wait</h3>
+        <p className={cn(BODY, "mt-4 max-w-[544px] text-[#DBEAFE]")}>{CARD_COPY}</p>
+      </div>
+
+      <div aria-hidden="true" className="relative mt-auto" style={{ ...STAGE, height: u(486) }}>
+        <div className="absolute bg-info-500" style={{ ...pos(32, 44), ...size(385, 497), borderRadius: u(24) }} />
+        <DashboardMock />
+        <div className="absolute bg-[#DBEAFE]" style={{ ...pos(296, 374), ...size(273, 54), borderRadius: u(16) }} />
+        <NotificationChip
+          title="New message"
+          body="I need a caregiver to take care of my sick mom"
+          time="3hs"
+          bordered
+          className={CHIP}
+          style={{ ...pos(246, 320), height: u(92) }}
+        />
+        <NotificationChip
+          title="New message"
+          body="I need a caregiver to take care of my sick mom"
+          time="3hs"
+          className={CHIP}
+          style={pos(62, 0)}
+        />
+      </div>
+    </article>
+  );
+}
+
+function DoctorMock() {
+  return (
+    <div className="absolute bg-white" style={{ ...pos(84, 56), ...size(265, 258), borderRadius: u(16) }}>
+      <ImageSlot
+        src={images.whyChoose.doctor}
+        tone="none"
+        sizes="240px"
+        className="absolute bg-[#BFDBFE]"
+        style={{ ...pos(13, 12), ...size(240, 148), borderRadius: u(16) }}
+      />
+
+      <div className="absolute" style={pos(13, 172)}>
+        <p className="font-medium text-black" style={type(16, 16)}>
+          Doctor Mike
+        </p>
+        <p className="font-sans font-normal text-[#605F63]" style={type(10.75, 16)}>
+          Sept, 20th 2026, 05: 30pm
+        </p>
+      </div>
+      <EllipsisVertical className="absolute text-black-500" strokeWidth={1.5} style={{ ...pos(229, 173), ...size(24, 24) }} />
+
+      <div className="absolute grid grid-cols-2 font-semibold" style={{ ...pos(13, 214), ...size(240, 32), gap: u(8), ...type(12, 16) }}>
+        <span className="flex items-center bg-primary-500 text-white" style={{ borderRadius: u(8), paddingLeft: u(8), gap: u(8) }}>
+          <ArrowLeft strokeWidth={1.5} style={size(24, 24)} />
+          Join
+        </span>
+        <span className="flex items-center bg-info-100 text-primary-500" style={{ borderRadius: u(8), paddingLeft: u(8), gap: u(8) }}>
+          <ArrowLeft strokeWidth={1.5} style={size(24, 24)} />
+          Message
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function ConsultCard() {
+  return (
+    <article className="@container relative flex flex-col overflow-hidden rounded-3xl max-lg:mx-auto max-lg:w-full max-lg:max-w-[640px]">
+      <ImageSlot
+        src={images.whyChoose.photo}
+        alt="A smiling man wearing glasses looks at his phone"
+        tone="dark"
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        className="absolute inset-0"
+      />
+
+      <div aria-hidden="true" className="relative" style={{ ...STAGE, height: u(536) }}>
+        <span
+          className="absolute flex items-center justify-center rounded-full bg-[#EFEFEF] text-black-500"
+          style={{ ...pos(32, 163), ...size(44, 44) }}
+        >
+          <Share2 strokeWidth={1.5} style={size(24, 24)} />
+        </span>
+        <DoctorMock />
+        <NotificationChip
+          title="Emem Nyong"
+          body="I need a nurse who would administer treatment for my mom for 4 weeks"
+          time="now"
+          footnote="2:30pm"
+          className={CHIP}
+          style={pos(148, 338)}
+        />
+        <NotificationChip title="Doctor Mike" time="now" typing className={CHIP} style={pos(84, 437)} />
+      </div>
+
+      <div className="relative mx-5 mb-6 mt-auto flex min-h-[123px] items-center gap-2.5 rounded-3xl border border-white bg-white/10 px-6 py-[15px] backdrop-blur-md sm:mx-8">
+        <span
+          aria-hidden="true"
+          className="flex size-[66px] shrink-0 items-center justify-center rounded-xl border border-[#727277]/25 bg-[#737373]"
+        >
+          <MessageSquareText className="size-10 fill-white text-[#737373]" strokeWidth={1.5} />
+        </span>
+        <div>
+          <h3 className="font-manrope text-[20px] leading-[1.5] font-bold text-white">Book and chat with doctors in minutes</h3>
+          <p className={cn(BODY, "text-[#EFF6FF]")}>Consult a licensed doctor virtually in minutes, from nigerian</p>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function TextCard({ copyClassName, titleClassName }: { copyClassName: string; titleClassName?: string }) {
+  return (
+    <article className="min-h-[280px] rounded-3xl bg-grey-50 px-6 pb-10 pt-10 sm:px-8 sm:pt-14 lg:min-h-[512px]">
+      <h3 className={cn(CARD_TITLE, "text-black-500", titleClassName)}>Medical advice without the wait</h3>
+      <p className={cn("mt-4 text-grey-500", copyClassName)}>{CARD_COPY}</p>
+    </article>
+  );
+}
+
+export function WhyChoose() {
+  return (
+    <section id="why-caretekk" className={cn(CONTAINER, SECTION_GAP, "scroll-mt-6")}>
+      <SectionHeader
+        pill="Why choose Caretekk?"
+        pillTone="primary"
+        title={
+          <>
+            A Better <Accent>place to get care</Accent> that puts your family first
+          </>
+        }
+        description="With caretekk you can find care solutions with a personal approach, clear communication, and a commitment to treating every individual"
+      />
+
+      <div className="mt-10 flex flex-col gap-8 lg:mt-[59px]">
+        <div className="grid gap-8 lg:grid-cols-2">
+          <DashboardCard />
+          <ConsultCard />
+        </div>
+        <div className="grid gap-8 lg:grid-cols-[461fr_819fr]">
+          <TextCard titleClassName="max-w-[347px]" copyClassName={cn(BODY, "max-w-[405px]")} />
+          <TextCard copyClassName="max-w-[544px] font-sans text-base leading-[1.5] font-medium sm:text-[18px]" />
+        </div>
+      </div>
+    </section>
+  );
+}

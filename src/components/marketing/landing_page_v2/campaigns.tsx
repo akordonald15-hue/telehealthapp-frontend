@@ -1,0 +1,70 @@
+import Image from "next/image";
+import { Ellipsis, Timer } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { campaignRows, type CampaignPost } from "./content";
+import { Marquee } from "./marquee";
+import { Accent, CONTAINER, ImageSlot, SECTION_GAP, SectionHeader } from "./ui";
+
+const rowSettings = [
+  { durationSeconds: 45, offset: 136, reverse: false },
+  { durationSeconds: 55, offset: 317, reverse: true },
+];
+
+function PostCard({ post }: { post: CampaignPost }) {
+  return (
+    <li className="w-[331px] shrink-0 rounded-2xl border border-grey-200 bg-white px-4 pb-[21px] pt-5">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-[5px]">
+          {post.avatar === "logo" ? (
+            <span className="flex size-11 shrink-0 items-center justify-center">
+              <Image src="/img/footer/logo-mark.png" alt="" width={63} height={44} className="h-8 w-auto" />
+            </span>
+          ) : (
+            <ImageSlot src={post.avatar} sizes="44px" className="size-11 shrink-0 rounded-full" />
+          )}
+          <div className="flex min-w-0 flex-col gap-1">
+            <p className="truncate text-sm leading-4 font-medium text-black-500">{post.author}</p>
+            <p className="flex items-center gap-1 text-xs leading-4 font-medium text-grey-500">
+              Instagram
+              <Timer aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
+              3hs
+            </p>
+          </div>
+        </div>
+        <Ellipsis aria-hidden="true" className="size-6 shrink-0 text-black-500" />
+      </div>
+
+      <ImageSlot src={post.image} alt={post.alt} tone="none" sizes="299px" className="mt-8 h-[284px] rounded-2xl bg-primary-50" />
+    </li>
+  );
+}
+
+export function Campaigns() {
+  return (
+    <section id="campaigns" className={cn(SECTION_GAP, "scroll-mt-6")}>
+      <div className={CONTAINER}>
+        <SectionHeader
+          pill="See what we have done"
+          title={
+            <>
+              See how we’ve help <Accent>the people and community</Accent> in real time
+            </>
+          }
+          description="Below are the campaigns and programmes we have done to better the health of the people"
+          descriptionClassName="max-w-[596px]"
+        />
+      </div>
+
+      <div className="mt-10 flex flex-col gap-10 lg:mt-[59px] lg:pb-10">
+        {campaignRows.map((row, index) => (
+          <Marquee key={index} {...rowSettings[index]} trackClassName="gap-8 pr-8">
+            {row.map((post, postIndex) => (
+              <PostCard key={postIndex} post={post} />
+            ))}
+          </Marquee>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -14,7 +14,7 @@ const lexend = Lexend({
 // Design-system fonts (Figma "DESIGN SYSTEM" page). Not preloaded until pages adopt them.
 const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--ds-font-manrope",
   preload: false,
 });

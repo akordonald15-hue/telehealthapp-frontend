@@ -1,0 +1,23 @@
+.track {
+  animation: slide var(--marquee-duration, 60s) linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+.root:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
