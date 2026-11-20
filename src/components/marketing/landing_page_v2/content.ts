@@ -15,7 +15,12 @@ export const images = {
     doctorSlide: "/img/landing-v2/hero/slide-doctor-phone.webp",
   },
   introBanner: {
-    avatars: [blank, blank, blank, blank],
+    avatars: [
+      "/img/landing-v2/intro-banner/avatar-nurse.webp",
+      "/img/landing-v2/intro-banner/avatar-man-with-cap.webp",
+      "/img/landing-v2/intro-banner/avatar-woman-on-phone.webp",
+      "/img/landing-v2/intro-banner/avatar-smiling-woman.webp",
+    ],
   },
   whyChoose: {
     pattern: blank,
