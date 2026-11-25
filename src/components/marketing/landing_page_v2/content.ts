@@ -32,12 +32,11 @@ export const images = {
     photo: "/img/Dr effiong Okon.jpg",
   },
   campaigns: {
-    davidJohnson: blank,
-    campaignDesign02: blank,
-    founders50: blank,
-    campaignDesign06: blank,
-    worldMenopauseDay: blank,
-    worldPolioDay: blank,
+    campaignDesign02: "/img/landing-v2/campaigns/who-can-participate.webp",
+    founders50: "/img/landing-v2/campaigns/founder-50-for-you.webp",
+    campaignDesign06: "/img/landing-v2/campaigns/founder-50-coverage.webp",
+    worldMenopauseDay: "/img/landing-v2/campaigns/world-menopause-day.webp",
+    worldPolioDay: "/img/landing-v2/campaigns/world-polio-day.webp",
   },
   testimonials: {
     crystalMaiden: blank,
@@ -98,32 +97,50 @@ export const steps = [
   },
 ] as const;
 
+// The artwork's box inside the 299×284 post frame, in px, as placed in the design.
+export type CampaignArtwork = { src: ImageSrc; x: number; y: number; width: number; height: number };
+
 export type CampaignPost = {
   author: string;
   avatar: ImageSrc | "logo";
-  image: ImageSrc;
+  artwork: CampaignArtwork;
   alt: string;
 };
 
-const davidPost = (image: ImageSrc, alt: string): CampaignPost => ({
+const davidPost = (artwork: CampaignArtwork, alt: string): CampaignPost => ({
   author: "David Johnson",
-  avatar: images.campaigns.davidJohnson,
-  image,
+  avatar: "logo",
+  artwork,
   alt,
 });
 
-const caretekkPost = (image: ImageSrc, alt: string): CampaignPost => ({
+const caretekkPost = (artwork: CampaignArtwork, alt: string): CampaignPost => ({
   author: "Caretekk Health Technologies",
   avatar: "logo",
-  image,
+  artwork,
   alt,
 });
 
-const participatePost = davidPost(images.campaigns.campaignDesign02, "Founder 50 campaign post: who can participate?");
-const founderPost = davidPost(images.campaigns.founders50, "Campaign post: is Founder 50 consultation for you?");
-const coveragePost = caretekkPost(images.campaigns.campaignDesign06, "Campaign post: does Founder 50 cover all Caretekk services?");
-const menopausePost = caretekkPost(images.campaigns.worldMenopauseDay, "World Menopause Day campaign post");
-const polioPost = caretekkPost(images.campaigns.worldPolioDay, "World Polio Day campaign post");
+const participatePost = davidPost(
+  { src: images.campaigns.campaignDesign02, x: 0, y: -10, width: 299.33, height: 383 },
+  "Founder 50 campaign post: who can participate?",
+);
+const founderPost = davidPost(
+  { src: images.campaigns.founders50, x: -4.5, y: -37, width: 308.63, height: 394 },
+  "Campaign post: is Founder 50 consultation for you?",
+);
+const coveragePost = caretekkPost(
+  { src: images.campaigns.campaignDesign06, x: 0, y: -39, width: 303.15, height: 387 },
+  "Campaign post: does Founder 50 cover all Caretekk services?",
+);
+const menopausePost = caretekkPost(
+  { src: images.campaigns.worldMenopauseDay, x: -4.5, y: -32, width: 307.92, height: 385 },
+  "World Menopause Day campaign post",
+);
+const polioPost = caretekkPost(
+  { src: images.campaigns.worldPolioDay, x: -33.02, y: -24.36, width: 354.83, height: 433.36 },
+  "World Polio Day campaign post",
+);
 
 export const campaignRows: CampaignPost[][] = [
   [participatePost, founderPost, coveragePost, menopausePost, polioPost],

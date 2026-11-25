@@ -35,7 +35,16 @@ function PostCard({ post }: { post: CampaignPost }) {
         <Ellipsis aria-hidden="true" className="size-6 shrink-0 text-black-500" />
       </div>
 
-      <ImageSlot src={post.image} alt={post.alt} tone="none" sizes="299px" className="mt-8 h-[284px] rounded-2xl bg-primary-50" />
+      <div className="relative mt-8 h-[284px] overflow-hidden rounded-2xl bg-primary-50">
+        <ImageSlot
+          src={post.artwork.src}
+          alt={post.alt}
+          tone="none"
+          sizes={`${Math.ceil(post.artwork.width)}px`}
+          className="absolute"
+          style={{ left: post.artwork.x, top: post.artwork.y, width: post.artwork.width, height: post.artwork.height }}
+        />
+      </div>
     </li>
   );
 }
