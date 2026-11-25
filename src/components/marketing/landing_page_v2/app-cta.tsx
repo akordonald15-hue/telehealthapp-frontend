@@ -15,7 +15,7 @@ export function AppCta() {
           sizes="(min-width: 1392px) 1312px, 100vw"
           className="absolute inset-0"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgb(0_0_0/0.85)_0%,rgb(0_0_0/0.35)_100%)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-black/60" />
 
         <div className="relative flex max-w-[809px] flex-col items-center gap-6 text-center sm:gap-8">
           <h2 id="lp2-cta-title" className={cn(H3, "text-white")}>

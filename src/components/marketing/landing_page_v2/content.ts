@@ -40,14 +40,14 @@ export const images = {
   },
   testimonials: {
     crystalMaiden: blank,
-    amaraJohnson: blank,
-    sarahBenson: blank,
-    jamesWilliams: blank,
-    gregUdo: blank,
-    sarahBensonAlt: blank,
+    amaraJohnson: "/img/landing-v2/testimonials/amara-johnson.webp",
+    sarahBenson: "/img/landing-v2/testimonials/sarah-benson.webp",
+    jamesWilliams: "/img/landing-v2/testimonials/james-williams.webp",
+    gregUdo: "/img/landing-v2/testimonials/greg-udo.webp",
+    sarahBensonAlt: "/img/landing-v2/testimonials/sarah-benson-2.webp",
   },
   appCta: {
-    photo: blank,
+    photo: "/img/landing-v2/app-cta/hands.webp",
   },
 };
 
