@@ -28,8 +28,8 @@ export const images = {
     doctor: "/img/Dr Paul Chinonso.jpg",
   },
   howWeCanHelp: {
-    pattern: blank,
-    photo: blank,
+    pattern: "/img/landing-v2/how-we-can-help/pattern.webp",
+    photo: "/img/Dr effiong Okon.jpg",
   },
   campaigns: {
     davidJohnson: blank,

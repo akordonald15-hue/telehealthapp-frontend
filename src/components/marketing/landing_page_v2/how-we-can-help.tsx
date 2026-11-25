@@ -1,4 +1,3 @@
-import { BRAND_SUPPORT_EMAIL } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { images } from "./content";
 import { BODY, CONTAINER, H3, ImageSlot, PillLink, SECTION_GAP, SectionPill } from "./ui";
@@ -23,28 +22,28 @@ export function HowWeCanHelp() {
           <div className="flex flex-col items-start gap-6">
             <SectionPill tone="onTint">How we can help</SectionPill>
             <div className="flex max-w-[578px] flex-col gap-4">
-              <h2 id="lp2-help-title" className={cn(H3, "text-[#0B1C30]")}>
-                Care That Meets Your <span className="text-[#1E40AF]">Family’s Needs</span>
+              <h2 id="lp2-help-title" className={cn(H3, "text-black-500")}>
+                Your family deserves care <span className="text-[#1E40AF]">that doesn’t make them wait.</span>
               </h2>
-              <p className={cn(BODY, "text-[#605F63]")}>
-                Every family has different needs, in Caretekk we offer different services which include home health care, elderly
-                care, maternal support and profession caregiver. Explore the support that may be right for yours.
+              <p className={cn(BODY, "text-grey-500")}>
+                Whether you need a doctor’s opinion right now or hands-on care at home, help is closer than you think. Get started
+                today.
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <PillLink href="/register">Get Started</PillLink>
-            <PillLink id="demo" href={`mailto:${BRAND_SUPPORT_EMAIL}?subject=Caretekk%20Demo%20Request`} variant="clear">
-              Book a demo
-            </PillLink>
-          </div>
+          <PillLink href="/register">Get Started</PillLink>
         </div>
 
         <div className="relative aspect-[619/636] w-full overflow-hidden rounded-3xl bg-black-500 max-lg:mx-auto max-lg:max-w-[619px]">
-          <ImageSlot src={images.howWeCanHelp.pattern} tone="none" className="absolute inset-0 opacity-[0.06]" />
+          <ImageSlot
+            src={images.howWeCanHelp.pattern}
+            tone="none"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="absolute inset-0 opacity-[0.06]"
+          />
           <ImageSlot
             src={images.howWeCanHelp.photo}
-            alt="A surgeon in a mask and cap during a procedure"
+            alt="Dr. Effiong Okon smiling in a white coat with a stethoscope"
             tone="dark"
             sizes="(min-width: 1024px) 515px, 83vw"
             className="absolute left-[8.4%] top-[9.9%] h-[96.07%] w-[83.2%] rounded-3xl"
