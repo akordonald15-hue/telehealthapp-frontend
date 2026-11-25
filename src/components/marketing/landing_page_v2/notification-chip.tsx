@@ -1,29 +1,29 @@
-import type { CSSProperties } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { MessageSquareMore } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import styles from "./chat-animations.module.css";
 
 // Every size is a multiple of --c, so the caller sets the chip's scale with one variable.
 const c = (n: number) => `calc(var(--c) * ${n})`;
 
 const typingDots = ["#A0B8D5", "#AEC8E8", "#B9D3F4", "#BFDBFE", "#BFDBFE"];
 
-type NotificationChipProps = {
+type NotificationChipProps = Omit<ComponentProps<"div">, "title"> & {
   title: string;
-  body?: string;
+  body?: ReactNode;
   time: string;
   footnote?: string;
   typing?: boolean;
   bordered?: boolean;
-  className?: string;
-  style?: CSSProperties;
 };
 
-export function NotificationChip({ title, body, time, footnote, typing, bordered, className, style }: NotificationChipProps) {
+export function NotificationChip({ title, body, time, footnote, typing, bordered, className, style, ...rest }: NotificationChipProps) {
   const text: CSSProperties = { fontSize: c(8), lineHeight: 1.5 };
 
   return (
     <div
+      {...rest}
       className={cn("bg-white font-sans shadow-100", bordered && "border-primary-200", className)}
       style={{ width: c(264), padding: c(10), borderRadius: c(12), borderWidth: bordered ? c(1) : undefined, ...style }}
     >
@@ -47,7 +47,11 @@ export function NotificationChip({ title, body, time, footnote, typing, bordered
             {typing ? (
               <div className="flex" style={{ gap: c(3), marginTop: c(9) }}>
                 {typingDots.map((color, index) => (
-                  <span key={index} className="rounded-full" style={{ width: c(6), height: c(6), backgroundColor: color }} />
+                  <span
+                    key={index}
+                    className={cn(styles.dot, "rounded-full")}
+                    style={{ width: c(6), height: c(6), backgroundColor: color, animationDelay: `${index * 120}ms` }}
+                  />
                 ))}
               </div>
             ) : null}

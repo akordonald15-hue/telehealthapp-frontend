@@ -2,8 +2,9 @@ import type { CSSProperties } from "react";
 import { ArrowDownUp, ArrowLeft, EllipsisVertical, MessageSquareText, Share2, Star } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { images } from "./content";
+import { ChatThread, SwapChips, type ChatItem } from "./chat-animations";
 import { NotificationChip } from "./notification-chip";
+import { images } from "./content";
 import { Accent, BODY, CARD_TITLE, CONTAINER, ImageSlot, SECTION_GAP, SectionHeader } from "./ui";
 
 // The mock-ups are drawn on a 640px-wide stage; --u is one design pixel at the card's current width.
@@ -18,6 +19,18 @@ const CHIP = "absolute [--c:calc(var(--u)*1.344)]";
 // Zoomed and anchored left so the doctor's face sits beside the doctor card instead of behind it.
 const PHOTO_FRAME: CSSProperties = { width: "136%", aspectRatio: "1769 / 2211", top: "min(0px, calc(33% - 47.5cqw))" };
 const CARD_COPY = "Consult a licensed doctor virtually in minutes, from anywhere in Nigeria no travel, no queue.";
+
+const inboxMessages = [
+  "I need a caregiver to take care of my sick mom",
+  "Can a nurse come home to check my dad’s blood pressure?",
+  "I’d like to book a doctor’s visit for my daughter today",
+];
+
+const chatItems: ChatItem[] = [
+  { author: "Emem Nyong", text: "I need a nurse who would administer treatment for my mom for 4 weeks", sentAt: "2:30pm" },
+  { author: "Doctor Mike", text: "A nurse can start tomorrow morning. Shall I book the first visit?", sentAt: "2:31pm" },
+  { author: "Emem Nyong", text: "Yes please. Mornings work best for us, thank you doctor", sentAt: "2:32pm" },
+];
 
 const stats = [
   { label: "Active Patient", value: "200", delta: "+60 added this month", deltaClassName: "text-success-500" },
@@ -107,12 +120,10 @@ function DashboardCard() {
       <div aria-hidden="true" className="relative mt-auto" style={{ ...STAGE, height: u(486) }}>
         <div className="absolute bg-info-500" style={{ ...pos(32, 44), ...size(385, 497), borderRadius: u(24) }} />
         <DashboardMock />
-        <div className="absolute bg-[#DBEAFE]" style={{ ...pos(296, 374), ...size(273, 54), borderRadius: u(16) }} />
-        <NotificationChip
+        <SwapChips
           title="New message"
-          body="I need a caregiver to take care of my sick mom"
           time="3hs"
-          bordered
+          messages={inboxMessages}
           className={CHIP}
           style={{ ...pos(246, 320), height: u(92) }}
         />
@@ -184,15 +195,7 @@ function ConsultCard() {
           <Share2 strokeWidth={1.5} style={size(24, 24)} />
         </span>
         <DoctorMock />
-        <NotificationChip
-          title="Emem Nyong"
-          body="I need a nurse who would administer treatment for my mom for 4 weeks"
-          time="now"
-          footnote="2:30pm"
-          className={CHIP}
-          style={pos(148, 338)}
-        />
-        <NotificationChip title="Doctor Mike" time="now" typing className={CHIP} style={pos(84, 437)} />
+        <ChatThread items={chatItems} className={CHIP} style={pos(84, 437)} />
       </div>
 
       <div className="relative mx-5 mb-6 mt-auto flex min-h-[123px] items-center gap-2.5 rounded-3xl border border-white bg-white/10 px-6 py-[15px] backdrop-blur-md sm:mx-8">
