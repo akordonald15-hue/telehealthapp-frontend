@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { useState } from "react";
 
 import { faqItems } from "@/features/marketing/data";
@@ -41,20 +41,23 @@ export function Faq() {
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(open ? null : index)}
-                className="flex w-full items-center justify-between gap-4 rounded-3xl px-6 py-[25.5px] text-left outline-none focus-visible:shadow-[0_0_0_3px_#AEB6FB] sm:px-8"
+                className={cn(
+                  "flex w-full items-center justify-between gap-4 rounded-3xl px-6 py-[25.5px] text-left outline-none transition-colors focus-visible:shadow-[0_0_0_3px_#AEB6FB] sm:px-8",
+                  open && "rounded-b-none bg-grey-50",
+                )}
               >
                 <span className="text-base leading-6 font-medium text-[#0B1C30] sm:text-[18px]">{item.question}</span>
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "flex size-8 shrink-0 items-center justify-center rounded-full bg-black-500 text-white transition-transform duration-200 motion-reduce:transition-none",
-                    open && "rotate-45",
+                    "flex size-8 shrink-0 items-center justify-center rounded-full",
+                    open ? "text-black-500" : "bg-black-500 text-white",
                   )}
                 >
-                  <Plus className="size-5" strokeWidth={1.5} />
+                  {open ? <Minus className="size-5" strokeWidth={1.5} /> : <Plus className="size-5" strokeWidth={1.5} />}
                 </span>
               </button>
-              <div id={panelId} hidden={!open} className={cn(BODY, "space-y-3 px-6 pb-7 text-grey-500 sm:px-8")}>
+              <div id={panelId} hidden={!open} className={cn(BODY, "space-y-3 px-6 pb-9 pt-6 text-black-500 sm:px-8")}>
                 {item.answer.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
