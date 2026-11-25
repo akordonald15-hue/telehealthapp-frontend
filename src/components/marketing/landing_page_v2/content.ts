@@ -23,9 +23,9 @@ export const images = {
     ],
   },
   whyChoose: {
-    pattern: blank,
-    photo: blank,
-    doctor: blank,
+    pattern: "/img/landing-v2/why-choose/pattern.webp",
+    photo: "/img/Dr michael Idam.jpg",
+    doctor: "/img/Dr Paul Chinonso.jpg",
   },
   howWeCanHelp: {
     pattern: blank,

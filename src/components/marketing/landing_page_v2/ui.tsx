@@ -104,10 +104,11 @@ type ImageSlotProps = {
   tone?: keyof typeof slotTones;
   priority?: boolean;
   className?: string;
+  imageClassName?: string;
   style?: CSSProperties;
 };
 
-export function ImageSlot({ src, alt = "", sizes, tone = "light", priority, className, style }: ImageSlotProps) {
+export function ImageSlot({ src, alt = "", sizes, tone = "light", priority, className, imageClassName, style }: ImageSlotProps) {
   const positioned = /(^|\s)(absolute|fixed|sticky)(\s|$)/.test(className ?? "");
 
   return (
@@ -116,7 +117,7 @@ export function ImageSlot({ src, alt = "", sizes, tone = "light", priority, clas
       className={cn("overflow-hidden", !positioned && "relative", slotTones[tone], className)}
       style={style}
     >
-      {src ? <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" /> : null}
+      {src ? <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={cn("object-cover", imageClassName)} /> : null}
     </div>
   );
 }

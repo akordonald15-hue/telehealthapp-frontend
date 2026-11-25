@@ -14,6 +14,9 @@ const size = (w: number, h: number): CSSProperties => ({ width: u(w), height: u(
 const type = (fontSize: number, lineHeight: number): CSSProperties => ({ fontSize: u(fontSize), lineHeight: u(lineHeight) });
 
 const CHIP = "absolute [--c:calc(var(--u)*1.344)]";
+
+// Zoomed and anchored left so the doctor's face sits beside the doctor card instead of behind it.
+const PHOTO_FRAME: CSSProperties = { width: "136%", aspectRatio: "1769 / 2211", top: "min(0px, calc(33% - 47.5cqw))" };
 const CARD_COPY = "Consult a licensed doctor virtually in minutes, from anywhere in Nigeria no travel, no queue.";
 
 const stats = [
@@ -87,11 +90,18 @@ function DashboardMock() {
 function DashboardCard() {
   return (
     <article className="@container relative flex flex-col overflow-hidden rounded-3xl bg-primary-500 max-lg:mx-auto max-lg:w-full max-lg:max-w-[640px]">
-      <ImageSlot src={images.whyChoose.pattern} tone="none" className="absolute inset-0 opacity-10" />
+      <ImageSlot
+        src={images.whyChoose.pattern}
+        tone="none"
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        className="absolute inset-0 opacity-10"
+      />
 
       <div className="relative px-6 pb-[39px] pt-10 sm:px-8 sm:pt-14">
-        <h3 className={cn(CARD_TITLE, "text-white")}>Medical advice without the wait</h3>
-        <p className={cn(BODY, "mt-4 max-w-[544px] text-[#DBEAFE]")}>{CARD_COPY}</p>
+        <h3 className={cn(CARD_TITLE, "text-white")}>Fast, Honest Timing</h3>
+        <p className={cn(BODY, "mt-4 max-w-[544px] text-[#DBEAFE]")}>
+          Doctors confirm quickly, subject to availability. Homecare visits are matched same-day where we serve and when slots are open.
+        </p>
       </div>
 
       <div aria-hidden="true" className="relative mt-auto" style={{ ...STAGE, height: u(486) }}>
@@ -126,6 +136,7 @@ function DoctorMock() {
         tone="none"
         sizes="240px"
         className="absolute bg-[#BFDBFE]"
+        imageClassName="object-[50%_25%]"
         style={{ ...pos(13, 12), ...size(240, 148), borderRadius: u(16) }}
       />
 
@@ -158,10 +169,11 @@ function ConsultCard() {
     <article className="@container relative flex flex-col overflow-hidden rounded-3xl max-lg:mx-auto max-lg:w-full max-lg:max-w-[640px]">
       <ImageSlot
         src={images.whyChoose.photo}
-        alt="A smiling man wearing glasses looks at his phone"
+        alt="A smiling doctor in blue scrubs with a stethoscope"
         tone="dark"
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        className="absolute inset-0"
+        sizes="(min-width: 1024px) 68vw, (min-width: 640px) 870px, 136vw"
+        className="absolute left-0"
+        style={PHOTO_FRAME}
       />
 
       <div aria-hidden="true" className="relative" style={{ ...STAGE, height: u(536) }}>
