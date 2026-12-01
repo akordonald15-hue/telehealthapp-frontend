@@ -41,7 +41,7 @@ const pageTitles: Array<[string, string]> = [
   ["/dashboard", "Dashboard"],
   ["/messages", "Messages"],
   ["/refer", "Refer and Earn"],
-  ["/profile", "Profile and Settings"],
+  ["/profile", "Profile & Settings"],
   ["/home-care/book", "Find Care"],
   ...myCareLinks.map((item) => [item.href, item.label] as [string, string]),
 ];
