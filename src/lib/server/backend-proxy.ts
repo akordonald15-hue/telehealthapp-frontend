@@ -46,6 +46,35 @@ export async function forwardBackendRequest(request: NextRequest, backendPath: s
   const outgoingHost = targetUrl.host;
   const outgoingCookieExists = headers.has("cookie") && Boolean(headers.get("cookie")?.trim());
 
+  // Never accept a browser-supplied assertion of BFF trust.
+  headers.delete("x-caretekk-bff-secret");
+  headers.delete("x-forwarded-origin");
+  const notificationMutation = !["GET", "HEAD", "OPTIONS"].includes(request.method)
+    && (backendPath.startsWith("/notifications/") || backendPath === "/auth/logout/");
+  if (notificationMutation) {
+    const suppliedOrigin = request.headers.get("origin");
+    const referer = request.headers.get("referer");
+    let browserOrigin = "";
+    try {
+      browserOrigin = new URL(suppliedOrigin || referer || "").origin;
+    } catch { /* Missing/malformed origins fail closed. */ }
+    const configuredOrigin = process.env.NEXT_PUBLIC_APP_URL;
+    const allowedOrigin = configuredOrigin ? new URL(configuredOrigin).origin : request.nextUrl.origin;
+    if (!browserOrigin || browserOrigin !== allowedOrigin
+      || (suppliedOrigin && suppliedOrigin !== browserOrigin)
+      || request.headers.get("sec-fetch-site") === "cross-site") {
+      return Response.json({ detail: "Untrusted request origin." }, { status: 403 });
+    }
+    const secret = process.env.CARETEKK_BFF_PROXY_SECRET;
+    if (backendPath.startsWith("/notifications/") && !secret) {
+      return Response.json({ detail: "Notifications are not configured yet." }, { status: 503 });
+    }
+    if (secret) {
+      headers.set("x-caretekk-bff-secret", secret);
+      headers.set("x-forwarded-origin", browserOrigin);
+    }
+  }
+
   headers.delete("host");
   headers.delete("origin");
   headers.delete("referer");
@@ -117,6 +146,7 @@ export async function forwardBackendRequest(request: NextRequest, backendPath: s
 
   responseHeaders.delete("content-encoding");
   responseHeaders.delete("transfer-encoding");
+  if (backendPath.startsWith("/notifications/")) responseHeaders.set("cache-control", "no-store");
   responseHeaders.set("x-caretekk-proxy-target", targetUrl.toString());
   responseHeaders.set("x-caretekk-proxy-host", outgoingHost);
   responseHeaders.set("x-caretekk-proxy-cookie-present", outgoingCookieExists ? "yes" : "no");

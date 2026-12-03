@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { authApi } from "@/lib/api/endpoints";
 import { clearTokens, hasStoredSession, setTokens } from "@/lib/auth/tokens";
 import type { User } from "@/lib/types/backend";
+import { prepareNotificationLogout, removeBrowserPush, withPushSessionLock } from "@/features/notifications/device";
 
 export const authKeys = {
   me: ["auth", "me"] as const,
@@ -60,7 +61,10 @@ export function useLogin() {
   const router = useRouter();
 
   return useMutation({
-    mutationFn: authApi.login,
+    mutationFn: (body: Parameters<typeof authApi.login>[0]) => withPushSessionLock(async () => {
+      await removeBrowserPush();
+      return authApi.login(body);
+    }),
     onSuccess: async (tokens) => handleAuthSuccess(tokens, queryClient, router),
   });
 }
@@ -70,7 +74,10 @@ export function useGoogleLogin() {
   const router = useRouter();
 
   return useMutation({
-    mutationFn: authApi.google,
+    mutationFn: (body: Parameters<typeof authApi.google>[0]) => withPushSessionLock(async () => {
+      await removeBrowserPush();
+      return authApi.google(body);
+    }),
     onSuccess: async (tokens) => handleAuthSuccess(tokens, queryClient, router),
   });
 }
@@ -97,16 +104,16 @@ export function useLogout() {
   const router = useRouter();
 
   return useMutation({
-    mutationFn: async () => {
-      await authApi.logout();
-    },
-    onSettled: async () => {
+    mutationFn: () => withPushSessionLock(async () => {
+      const device = await prepareNotificationLogout();
+      await authApi.logout(device);
+    }),
+    onSuccess: async () => {
       clearTokens();
       if (typeof window !== "undefined") {
         window.sessionStorage.removeItem(STORED_AUTH_USER_KEY);
       }
-      queryClient.setQueryData<User | null>(authKeys.me, null);
-      await queryClient.invalidateQueries();
+      queryClient.clear();
       router.replace("/login");
     },
   });
