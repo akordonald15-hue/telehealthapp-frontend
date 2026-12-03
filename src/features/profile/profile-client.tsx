@@ -18,6 +18,7 @@ import { useCurrentUser, useLogout } from "@/lib/auth/use-auth";
 import { NIGERIA_STATE_LGAS, NIGERIA_STATES } from "@/lib/nigeria-locations";
 import type { DoctorProfile, NurseProfile, PatientProfile } from "@/lib/types/backend";
 import { useFormDraft } from "@/lib/use-form-draft";
+import { NotificationPreferencesPanel } from "@/features/notifications/preferences";
 
 export function ProfileClient() {
   const queryClient = useQueryClient();
@@ -93,6 +94,8 @@ export function ProfileClient() {
   return (
     <Section title="Profile">
       <div className="grid gap-4">
+        {logout.isError && <p role="alert">Could not finish signing out. {logout.error.message} Please try again.</p>}
+        {user && (user.role === "patient" || user.role === "doctor") ? <NotificationPreferencesPanel userId={user.id} /> : null}
         {user?.role === "patient" ? (
           <div className="ct-panel rounded-[8px] p-5 sm:p-6">
             <div>

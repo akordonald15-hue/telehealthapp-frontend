@@ -83,7 +83,7 @@ export const authApi = {
     apiRequest<TokenPair>(authPath("/auth/google/"), { method: "POST", body, auth: false }),
   refresh: () =>
     apiRequest<TokenPair>(authPath("/auth/refresh/"), { method: "POST", body: {}, auth: false }),
-  logout: () => apiRequest<DetailResponse>(authPath("/auth/logout/"), { method: "POST", body: {} }),
+  logout: (body: { push_endpoint?: string } = {}) => apiRequest<DetailResponse>(authPath("/auth/logout/"), { method: "POST", body }),
   me: () => apiRequest<User>(authPath("/auth/me/")),
   changePassword: (body: { old_password: string; new_password: string }) =>
     apiRequest<DetailResponse>(authPath("/auth/change-password/"), { method: "POST", body }),

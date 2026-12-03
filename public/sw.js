@@ -26,6 +26,7 @@ const PRIVATE_PAGE_PREFIXES = [
   "/care-plan",
   "/audit",
   "/provider-ledger",
+  "/notifications",
 ];
 
 const PRIVATE_API_PREFIXES = [
@@ -36,6 +37,53 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(STATIC_CACHE).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting()),
   );
+});
+
+// Treat the payload as untrusted: never display its text or follow its URLs.
+const NOTIFICATION_EVENT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+async function resolveNotification(eventId) {
+  if (typeof eventId !== "string" || !NOTIFICATION_EVENT_ID.test(eventId)) return null;
+  try {
+    const response = await fetch(`/api/notifications/resolve/${eventId}/`, {
+      credentials: "include", cache: "no-store", redirect: "error",
+    });
+    if (!response.ok) return null;
+    const result = await response.json();
+    if (result.event_id !== eventId || !/^\/(?:messages|appointments(?:\/\d+)?)$/.test(result.target_url)) return null;
+    return result;
+  } catch { return null; }
+}
+
+self.addEventListener("push", (event) => {
+  event.waitUntil((async () => {
+    let payload;
+    try { payload = event.data?.json(); } catch { return; }
+    const resolved = await resolveNotification(payload?.event_id);
+    // Fail closed offline, signed out, or after switching to an unauthorized account.
+    if (!resolved) return;
+    await self.registration.showNotification("Caretekk", {
+      body: "You have a consultation update. Open Caretekk to view it.",
+      icon: "/pwa/icon-192.png", badge: "/pwa/icon-192.png",
+      tag: `caretekk:${resolved.event_id}`, renotify: false,
+      data: { event_id: resolved.event_id },
+    });
+  })());
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const resolved = await resolveNotification(event.notification.data?.event_id);
+    const target = new URL(resolved?.target_url || "/dashboard", self.location.origin).href;
+    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const existing = windows.find((client) => new URL(client.url).origin === self.location.origin);
+    if (existing) {
+      await existing.navigate(target);
+      await existing.focus();
+    } else {
+      await self.clients.openWindow(target);
+    }
+  })());
 });
 
 self.addEventListener("activate", (event) => {
