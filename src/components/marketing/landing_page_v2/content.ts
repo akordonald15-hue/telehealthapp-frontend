@@ -1,3 +1,5 @@
+import { BRAND_SUPPORT_EMAIL } from "@/lib/brand";
+
 export type ImageSrc = string | null;
 
 // Image slots render as blank blocks until a path under /public is set here.
@@ -11,8 +13,6 @@ export const images = {
       "/img/landing-v2/hero/avatar-3.webp",
       "/img/landing-v2/hero/avatar-4.webp",
     ],
-    nurseSlide: "/img/landing-v2/hero/slide-nurse.webp",
-    doctorSlide: "/img/landing-v2/hero/slide-doctor-phone.webp",
   },
   introBanner: {
     avatars: [
@@ -51,17 +51,25 @@ export const images = {
   },
 };
 
-const nurseSlide = {
-  src: images.hero.nurseSlide,
-  alt: "A nurse in blue scrubs and a face mask attends to a patient",
-};
-const doctorSlide = {
-  src: images.hero.doctorSlide,
-  alt: "A doctor in a white coat using a smartphone",
-};
+// `slide` is the landscape poster shown in the carousel; `poster` is the portrait frame shown while the video loads.
+export type HeroVideo = { title: string; src: string; poster: string; slide: string };
 
-// Six slides so the row can loop without a visible jump; the first one starts in the centre.
-export const heroSlides = [nurseSlide, doctorSlide, nurseSlide, doctorSlide, nurseSlide, doctorSlide];
+const heroVideo = (name: string, title: string): HeroVideo => ({
+  title,
+  src: `/videos/landing-v2/hero/${name}.mp4`,
+  poster: `/videos/landing-v2/hero/${name}-poster.webp`,
+  slide: `/videos/landing-v2/hero/${name}-slide.webp`,
+});
+
+const heroVideos = [
+  heroVideo("caretekk-explained", "A nurse explains how Caretekk works"),
+  heroVideo("home-visit", "A Caretekk nurse visits an elderly patient at home"),
+  heroVideo("nurse-joy-prevention", "Nurse Joy on why prevention matters"),
+  heroVideo("safe-medication", "A Caretekk nurse on taking medication safely"),
+];
+
+// Each video appears twice so the row can loop without a visible jump; the first one starts in the centre.
+export const heroSlides = [...heroVideos, ...heroVideos];
 
 export const appLinks: { appStore: string | null; googlePlay: string | null } = {
   appStore: null,
@@ -233,4 +241,6 @@ export const socialLinks = [
   { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61590257786343" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/caretekk-health-technologies-ltd/" },
   { label: "Instagram", href: "https://www.instagram.com/caretekk_health/" },
+  { label: "TikTok", href: "https://www.tiktok.com/@caretekk.health" },
+  { label: "Email", href: `mailto:${BRAND_SUPPORT_EMAIL}` },
 ] as const;
