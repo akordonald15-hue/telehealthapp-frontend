@@ -41,12 +41,33 @@ self.addEventListener("install", (event) => {
 
 // Treat the payload as untrusted: never display its text or follow its URLs.
 const NOTIFICATION_EVENT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+let notificationSessionRefresh = null;
+async function refreshNotificationSession() {
+  if (!notificationSessionRefresh) {
+    const refresh = async () => {
+      const response = await fetch("/api/auth/refresh", {
+        method: "POST", credentials: "include", cache: "no-store", redirect: "error",
+        headers: { "content-type": "application/json" }, body: "{}",
+      });
+      return response.ok;
+    };
+    // Share a single refresh and serialize with login/logout in other tabs.
+    const locks = self.navigator?.locks;
+    notificationSessionRefresh = (locks ? locks.request("caretekk-push-session", refresh) : refresh())
+      .catch(() => false)
+      .finally(() => { notificationSessionRefresh = null; });
+  }
+  return notificationSessionRefresh;
+}
 async function resolveNotification(eventId) {
   if (typeof eventId !== "string" || !NOTIFICATION_EVENT_ID.test(eventId)) return null;
   try {
-    const response = await fetch(`/api/notifications/resolve/${eventId}/`, {
+    // Canonical frontend routes have no trailing slash; redirects remain blocked.
+    const resolve = () => fetch(`/api/notifications/resolve/${eventId}`, {
       credentials: "include", cache: "no-store", redirect: "error",
     });
+    let response = await resolve();
+    if (response.status === 401 && await refreshNotificationSession()) response = await resolve();
     if (!response.ok) return null;
     const result = await response.json();
     if (result.event_id !== eventId || !/^\/(?:messages|appointments(?:\/\d+)?)$/.test(result.target_url)) return null;
