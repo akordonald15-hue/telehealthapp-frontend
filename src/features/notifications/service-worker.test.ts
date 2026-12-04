@@ -26,7 +26,7 @@ it("displays only fixed generic text and deduplicates by immutable event ID", as
   expect(sw.showNotification).toHaveBeenCalledWith("Caretekk", expect.objectContaining({ tag: `caretekk:${id}`, data: { event_id: id } }));
   expect(JSON.stringify(sw.showNotification.mock.calls)).not.toContain("Private diagnosis");
   expect(JSON.stringify(sw.showNotification.mock.calls)).not.toContain("Patient name");
-  expect(sw.fetch).toHaveBeenCalledWith(`/api/notifications/resolve/${id}/`, expect.objectContaining({ cache: "no-store", credentials: "include", redirect: "error" }));
+  expect(sw.fetch).toHaveBeenCalledWith(`/api/notifications/resolve/${id}`, expect.objectContaining({ cache: "no-store", credentials: "include", redirect: "error" }));
 });
 it.each([401, 404, 503])("suppresses alerts when authenticated resolution fails (%s)", async (status) => {
   const sw = worker(status);
@@ -37,6 +37,35 @@ it("suppresses an unverified alert while offline", async () => {
   const sw = worker(); sw.fetch.mockRejectedValue(new TypeError("offline"));
   await sw.dispatch("push", { data: { json: () => ({ event_id: id }) } });
   expect(sw.showNotification).not.toHaveBeenCalled();
+});
+it("refreshes an expired cookie once before resolving authorization again", async () => {
+  const sw = worker();
+  sw.fetch.mockReset().mockResolvedValueOnce(Response.json({}, { status: 401 }))
+    .mockResolvedValueOnce(Response.json({ access: "synthetic-http-only-session" }))
+    .mockResolvedValueOnce(Response.json({ event_id: id, target_url: "/messages" }));
+  await sw.dispatch("push", { data: { json: () => ({ event_id: id }) } });
+  expect(sw.fetch.mock.calls.map(([url]) => url)).toEqual([`/api/notifications/resolve/${id}`, "/api/auth/refresh", `/api/notifications/resolve/${id}`]);
+  expect(sw.fetch.mock.calls[1][1]).toMatchObject({ method: "POST", credentials: "include", cache: "no-store", redirect: "error", body: "{}" });
+  expect(sw.showNotification).toHaveBeenCalledOnce();
+});
+it("does not show another account's alert after a successful cookie refresh", async () => {
+  const sw = worker();
+  sw.fetch.mockReset().mockResolvedValueOnce(Response.json({}, { status: 401 }))
+    .mockResolvedValueOnce(Response.json({}))
+    .mockResolvedValueOnce(Response.json({}, { status: 404 }));
+  await sw.dispatch("push", { data: { json: () => ({ event_id: id }) } });
+  expect(sw.showNotification).not.toHaveBeenCalled();
+  expect(sw.fetch).toHaveBeenCalledTimes(3);
+});
+it("coalesces concurrent push session refreshes", async () => {
+  const sw = worker(); let refreshed = false; let refreshCount = 0;
+  sw.fetch.mockImplementation(async (url: string) => {
+    if (url === "/api/auth/refresh") { refreshCount++; await new Promise(resolve => setTimeout(resolve, 10)); refreshed = true; return Response.json({}); }
+    return refreshed ? Response.json({ event_id: id, target_url: "/messages" }) : Response.json({}, { status: 401 });
+  });
+  await Promise.all([sw.dispatch("push", { data: { json: () => ({ event_id: id }) } }), sw.dispatch("push", { data: { json: () => ({ event_id: id }) } })]);
+  expect(refreshCount).toBe(1);
+  expect(sw.showNotification).toHaveBeenCalledTimes(2);
 });
 it.each(["https://evil.example", "//evil.example", "/messages?redirect=evil", "/payments"]) ("rejects unexpected target %s", async (target) => {
   const sw = worker(200, target);

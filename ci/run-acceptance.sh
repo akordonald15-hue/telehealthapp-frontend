@@ -24,6 +24,9 @@ done
 test "$ready" = true
 export QA_BASE_URL=http://127.0.0.1:3105
 export QA_OUTPUT_DIR="$EVIDENCE_DIR/enabled"
+# This check needs a real worker; the UI network-audit hook below blocks workers.
+# Kernel isolation and the synthetic environment above still enforce loopback-only access.
+node scripts/notification-worker-browser-qa.mjs
 # Existing harness retains its loopback guard and mocked API contract.
 if [ "$NEXT_PUBLIC_FOUNDER50_ENABLED" = false ]; then
   export QA_DISABLED=true
