@@ -2,9 +2,6 @@ import { BRAND_SUPPORT_EMAIL } from "@/lib/brand";
 
 export type ImageSrc = string | null;
 
-// Image slots render as blank blocks until a path under /public is set here.
-const blank = null as ImageSrc;
-
 export const images = {
   hero: {
     avatars: [
@@ -39,7 +36,7 @@ export const images = {
     worldPolioDay: "/img/landing-v2/campaigns/world-polio-day.webp",
   },
   testimonials: {
-    crystalMaiden: blank,
+    crystalMaiden: "/img/landing-v2/testimonials/crystal-maiden.webp",
     amaraJohnson: "/img/landing-v2/testimonials/amara-johnson.webp",
     sarahBenson: "/img/landing-v2/testimonials/sarah-benson.webp",
     jamesWilliams: "/img/landing-v2/testimonials/james-williams.webp",
@@ -157,16 +154,12 @@ export type Testimonial = {
   quote: string;
 };
 
-const nursingQuote =
-  "Having access to nursing and caregiving services through one platform gives our family more confidence in arranging her care";
-const platformQuote =
-  "Platforms like Caretekk have the potential to make finding and booking professional healthcare support easier";
-
 const crystalMaiden: Testimonial = {
   name: "Crystal Maiden",
   detail: "UIUX Designer",
   avatar: images.testimonials.crystalMaiden,
-  quote: nursingQuote,
+  quote:
+    "My dad doesn't like going to the hospital, so having a nurse attend to him at home was very convenient. Very nice platform. The doctor was patient with all my plenty questions.",
 };
 
 const amaraJohnson: Testimonial = {
@@ -174,7 +167,7 @@ const amaraJohnson: Testimonial = {
   detail: "Eket, Akwa Ibom",
   avatar: images.testimonials.amaraJohnson,
   quote:
-    "Booking a doctor's consultation was so much easier than I expected. I could find the care I needed without the stress of going around looking for a hospital. Caretekk made the whole process feel simple",
+    "The nurse that came to attend to my mum was very professional and patient with her. We really appreciate the service. Very affordable consultation and the doctor was attentive. Money well spent.",
 };
 
 const sarahBenson: Testimonial = {
@@ -182,33 +175,39 @@ const sarahBenson: Testimonial = {
   detail: "Ikot Ekpene, Akwa Ibom",
   avatar: images.testimonials.sarahBenson,
   quote:
-    "I I love how convenient it is to find healthcare professionals. Having my appointments organised in one place makes it easier to keep track of my healthcare.",
+    "The homecare service is really helpful especially for those of us with elderly parents. At first I was skeptical about consulting a doctor online but the experience was surprisingly good.",
 };
 
 const jamesWilliams: Testimonial = {
   name: "James Williams",
   detail: "Eket, Akwa Ibom",
   avatar: images.testimonials.jamesWilliams,
-  quote: nursingQuote,
+  quote:
+    "Having access to nursing and caregiving services through one platform gives our family more confidence in arranging her care",
 };
 
 const gregUdo: Testimonial = {
   name: "Greg Udo",
   detail: "Uyo, Akwa Ibom",
   avatar: images.testimonials.gregUdo,
-  quote: platformQuote,
+  quote: "Honestly this is something we need more of in Nigeria. Not every time somebody will be running to the hospital.",
+};
+
+const jamesWilliamsAlt: Testimonial = {
+  ...jamesWilliams,
+  quote: "My dad doesn't like going to the hospital, so having a nurse attend to him at home was very convenient.",
 };
 
 const sarahBensonAlt: Testimonial = {
   name: "Sarah Benson",
   detail: "Ikot Ekpene, Akwa Ibom",
   avatar: images.testimonials.sarahBensonAlt,
-  quote: platformQuote,
+  quote: "I love how convenient this is. Especially for working people who hardly have time.",
 };
 
 export const testimonialRows: Testimonial[][] = [
   [crystalMaiden, amaraJohnson, sarahBenson],
-  [jamesWilliams, gregUdo, jamesWilliams, sarahBensonAlt],
+  [jamesWilliams, gregUdo, jamesWilliamsAlt, sarahBensonAlt],
   [crystalMaiden, amaraJohnson, sarahBenson],
 ];
 
