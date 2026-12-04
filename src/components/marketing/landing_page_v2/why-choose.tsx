@@ -18,7 +18,6 @@ const CHIP = "absolute [--c:calc(var(--u)*1.344)]";
 
 // Zoomed and anchored left so the doctor's face sits beside the doctor card instead of behind it.
 const PHOTO_FRAME: CSSProperties = { width: "136%", aspectRatio: "1769 / 2211", top: "min(0px, calc(33% - 47.5cqw))" };
-const CARD_COPY = "Consult a licensed doctor virtually in minutes, from anywhere in Nigeria no travel, no queue.";
 
 const inboxMessages = [
   "I need a caregiver to take care of my sick mom",
@@ -214,11 +213,11 @@ function ConsultCard() {
   );
 }
 
-function TextCard({ copyClassName, titleClassName }: { copyClassName: string; titleClassName?: string }) {
+function TextCard({ title, copy, copyClassName }: { title: string; copy: string; copyClassName: string }) {
   return (
     <article className="min-h-[280px] rounded-3xl bg-grey-50 px-6 pb-10 pt-10 sm:px-8 sm:pt-14 lg:min-h-[512px]">
-      <h3 className={cn(CARD_TITLE, "text-black-500", titleClassName)}>Medical advice without the wait</h3>
-      <p className={cn("mt-4 text-grey-500", copyClassName)}>{CARD_COPY}</p>
+      <h3 className={cn(CARD_TITLE, "text-black-500")}>{title}</h3>
+      <p className={cn(BODY, "mt-6 text-grey-500", copyClassName)}>{copy}</p>
     </article>
   );
 }
@@ -243,8 +242,16 @@ export function WhyChoose() {
           <ConsultCard />
         </div>
         <div className="grid gap-8 lg:grid-cols-[461fr_819fr]">
-          <TextCard titleClassName="max-w-[347px]" copyClassName={cn(BODY, "max-w-[405px]")} />
-          <TextCard copyClassName="max-w-[544px] font-sans text-base leading-[1.5] font-medium sm:text-[18px]" />
+          <TextCard
+            title="Safety First"
+            copy="Identity verification and strict clinical protocols on every visit."
+            copyClassName="max-w-[405px]"
+          />
+          <TextCard
+            title="Vetted Professionals"
+            copy="Licensed, credential-checked, and interviewed before joining Caretekk."
+            copyClassName="max-w-[520px]"
+          />
         </div>
       </div>
     </section>

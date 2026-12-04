@@ -1,8 +1,7 @@
 import { cn } from "@/lib/utils";
 import { images } from "./content";
 import { HeroCarousel } from "./hero-carousel";
-import { StoreBadges } from "./store-badges";
-import { BODY, CONTAINER, H1, ImageSlot } from "./ui";
+import { BODY, CONTAINER, H1, ImageSlot, PillLink } from "./ui";
 
 export function Hero() {
   return (
@@ -22,17 +21,19 @@ export function Hero() {
           <p className="font-manrope text-xs leading-5 font-medium text-white">Trusted by thousands of Doctors</p>
         </div>
 
-        <div className="flex flex-col items-center gap-4 lg:gap-[25px]">
+        <div className="flex flex-col items-center gap-4 lg:gap-[34px]">
           <h1 id="lp2-hero-title" className={cn(H1, "max-w-[796px] text-black")}>
-            A Doctor’s Opinion is just a minute Away
+            Get the Doctor’s opinion without the waiting room
           </h1>
-          <p className={cn(BODY, "max-w-[694px] text-grey-500")}>
-            Need a doctor? Doc Now connects you to a licensed doctor anywhere in Nigeria. Confirmed in minutes, from ₦2,000. No
-            traffic, no waiting room.
+          <p className={cn(BODY, "max-w-[685px] text-grey-500")}>
+            Online doctor consultations from ₦2,000 where applicable. Book immediately, subject to available appointment
+            slots.
           </p>
         </div>
 
-        <StoreBadges className="lg:mt-[19px]" />
+        <PillLink href="/register" className="lg:mt-[10px]">
+          Book a Doctor
+        </PillLink>
       </div>
 
       <HeroCarousel />

@@ -71,11 +71,6 @@ const heroVideos = [
 // Each video appears twice so the row can loop without a visible jump; the first one starts in the centre.
 export const heroSlides = [...heroVideos, ...heroVideos];
 
-export const appLinks: { appStore: string | null; googlePlay: string | null } = {
-  appStore: null,
-  googlePlay: null,
-};
-
 export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "Why Caretekk", href: "#why-caretekk" },
