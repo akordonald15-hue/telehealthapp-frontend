@@ -1,0 +1,26 @@
+/* One loop is three rows: 3 × (69px row + 14px gap) = 249px. */
+.track {
+  animation: scroll-up 12s linear infinite;
+  will-change: transform;
+}
+
+.down {
+  animation-direction: reverse;
+}
+
+@keyframes scroll-up {
+  to {
+    transform: translateY(-249px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+
+  /* The lead-in rows only exist to keep the loop seamless; hidden, the still layout matches the design. */
+  .leadIn {
+    visibility: hidden;
+  }
+}
