@@ -1,7 +1,8 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import { notificationsApi } from "./api";
-import { disableDevicePush, enableDevicePush, isolatePushAccount, prepareNotificationLogout, withNotificationAccount, withPushSessionLock } from "./device";
+import { currentPushDeviceStatus, disableDevicePush, enableDevicePush, isolatePushAccount, prepareNotificationLogout, withNotificationAccount, withPushSessionLock } from "./device";
 import { apiRequest } from "@/lib/api/client";
+import { dismissNotificationPrompt, notificationPromptSnoozed } from "./prompt-policy";
 
 vi.mock("./api", () => ({ notificationsApi: { register: vi.fn(), updatePreferences: vi.fn(), revoke: vi.fn() } }));
 vi.mock("@/lib/api/client", () => ({ apiRequest: vi.fn() }));
@@ -34,10 +35,29 @@ it("invalidates the old device when another account signs in", async () => {
   expect(localStorage.getItem("caretekk:push-owner")).toBeNull();
   expect(notificationsApi.register).not.toHaveBeenCalled();
 });
+it("returns only redacted device metadata and keeps account ownership separate", async () => {
+  localStorage.setItem("caretekk:push-owner", "10");
+  expect(await currentPushDeviceStatus(10)).toEqual({ subscribed: true, owned: true, host: "push.example", suffix: "ynthetic" });
+  expect((await currentPushDeviceStatus(11)).owned).toBe(false);
+});
 it("denied permission never registers a subscription or changes consent", async () => {
   await expect(enableDevicePush(10, "unused", Promise.resolve("denied"))).rejects.toThrow("blocked");
   expect(notificationsApi.register).not.toHaveBeenCalled();
   expect(notificationsApi.updatePreferences).not.toHaveBeenCalled();
+  expect(notificationPromptSnoozed(10)).toBe(true);
+});
+it("remembers an explicit device disable so the dashboard does not immediately ask again", async () => {
+  localStorage.setItem("caretekk:push-owner", "10");
+  await disableDevicePush();
+  expect(notificationPromptSnoozed(10)).toBe(true);
+  expect(notificationsApi.updatePreferences).not.toHaveBeenCalled();
+});
+it("clears a previous dismissal after the user explicitly enables the device", async () => {
+  localStorage.setItem("caretekk:push-owner", "10");
+  dismissNotificationPrompt(10);
+  vi.mocked(apiRequest).mockResolvedValue({ id: 10 });
+  await enableDevicePush(10, "unused-existing-subscription", Promise.resolve("granted"));
+  expect(notificationPromptSnoozed(10)).toBe(false);
 });
 it("protects this browser even if server revocation fails", async () => {
   vi.mocked(notificationsApi.revoke).mockRejectedValue(new Error("offline"));

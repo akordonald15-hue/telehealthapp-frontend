@@ -5,15 +5,12 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { notificationsApi, type NotificationPreferences } from "./api";
 import { currentSubscription, disableDevicePush, enableDevicePush, pushSupported, withNotificationAccount } from "./device";
+import { useNotificationConfig } from "./use-config";
 
 export function NotificationPreferencesPanel({ userId }: { userId: number }) {
   const client = useQueryClient();
   const [preferenceDraft, setPreferenceDraft] = useState<Partial<NotificationPreferences>>({});
-  const config = useQuery({ queryKey: ["notification-config"], queryFn: async () => {
-    const response = await fetch("/api/notification-config", { cache: "no-store" });
-    if (!response.ok) throw new Error("Notification settings could not be loaded.");
-    return response.json() as Promise<{ enabled: boolean; publicKey: string | null }>;
-  } });
+  const config = useNotificationConfig();
   const key = ["notification-settings", userId];
   const preferences = useQuery({ queryKey: [...key, "preferences"], queryFn: notificationsApi.preferences, enabled: config.data?.enabled === true });
   const devices = useQuery({ queryKey: [...key, "devices"], queryFn: notificationsApi.devices, enabled: config.data?.enabled === true });
