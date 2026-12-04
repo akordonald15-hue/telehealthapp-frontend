@@ -11,7 +11,7 @@ Server-only variables:
 - `CARETEKK_BFF_PROXY_SECRET`: same server secret as the backend; never expose with `NEXT_PUBLIC_` or include it in browser requests.
 - `NEXT_PUBLIC_APP_URL`: the exact browser origin for the environment. Set explicitly for staging/Production. Backend CORS/CSRF trusted origins must include it. Keep staging keys, origins, accounts and database separate from Production.
 
-`GET /api/notification-config` exposes only enabled status and the public key. Incomplete configuration keeps the Profile panel hidden. No permission request, subscription creation or backend preference query occurs automatically.
+`GET /api/notification-config` exposes only enabled status and the public key. Incomplete configuration keeps notification controls hidden. When enabled, dashboard controls read preferences and device status; permission requests, subscription creation and consent changes require an explicit user action.
 
 ## User flow
 
@@ -34,3 +34,15 @@ Alerts fail closed when offline, signed out, or unauthorized for the event. This
 Validate patient and doctor flows, permission granted/denied/unsupported states, device revocation, account switches, logout failure, consent/category changes, generic lock-screen content, authenticated click routing, stale/duplicate events, and hostile/missing-origin BFF requests. Keep the backend transport fix and this frontend branch under review; do not merge to frontend main before release gates pass because that can trigger Vercel Production deployment.
 
 Local validation on December 3, 2026: 247 Vitest tests passed, including 36 focused notification/BFF/cache cases; TypeScript and scoped ESLint passed; the optimized Next.js production build passed with push disabled. Chromium browser QA passed for a 390px patient view, 1280px doctor view and unsupported-push 768px view, using a synthetic local HTTP backend and simulated Push APIs. This covers permission denial, explicit opt-in, preferences, per-device disable, failed/successful logout, stale-account mutation rejection and negative origin requests. An isolated PostgreSQL/Django API check separately verified the matching cookie-auth/BFF-header contract, valid subscription registration, foreign-device 404, preference persistence, event resolution and logout revocation. No real provider delivery, VAPID private-key provisioning or Production change occurred.
+
+## Dashboard discovery (December 4, 2026)
+
+Patient and doctor dashboards show an inline notification card near the greeting. It explains appointment reminders, schedule changes and consultation alerts, with generic lock-screen content. The browser permission dialog opens only after **Enable notifications** is clicked, using the same account-checked setup as Profile.
+
+**Not now** hides the card for seven days on this browser for this account; it does not change consent. A compact status and **Notification settings** link remain on the dashboard. Enabled devices and locally subscribed accounts that have paused push see status instead of a repeated invitation. Explicit device disable and permission refusal also snooze the invitation. Blocked browsers get site-settings instructions; unsupported browsers get Home Screen/email guidance. Profile remains the full preference/device-management screen.
+
+The status combines native permission/subscription ownership with redacted backend device metadata; it never authorizes delivery. Existing BFF, origin, Web Locks and account checks remain in place. No backend contract or production configuration change is required for this card.
+
+Release the independently reviewed service-worker correction in PR #34 before releasing dashboard discovery. That correction fixes canonical event resolution and refreshes expired access sessions. The dashboard change does not itself fix background delivery.
+
+Validation: 262 unit tests pass. `scripts/dashboard-notification-browser-qa.mjs` checks the actual dashboard and local BFF with a synthetic backend, 390px patient and 1280px doctor views: no automatic permission request, seven-day dismissal surviving reload without consent writes, explicit enable, persistent device status, settings link and no repeated permission request. Native Push APIs are simulated; this does not establish real provider delivery.

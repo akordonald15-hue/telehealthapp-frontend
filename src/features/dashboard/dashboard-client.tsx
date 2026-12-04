@@ -32,6 +32,7 @@ import { formatDateTime, formatMoney } from "@/lib/utils";
 import { DoctorDashboardClient } from "@/features/dashboard/doctor-dashboard-client";
 import { NurseDashboardClient } from "@/features/nurse/nurse-dashboard-client";
 import { AdminDashboardClient } from "@/features/admin/admin-dashboard-client";
+import { DashboardNotificationPrompt } from "@/features/notifications/dashboard-prompt";
 
 function Metric({ label, value, href, icon: Icon, description }: { label: string; value: string | number; href: string; icon: React.ComponentType<{ className?: string }>; description: string }) {
   return (
@@ -226,6 +227,8 @@ export function DashboardClient() {
                 </h2>
                 <p className="mt-1 text-sm leading-6 text-slate-600">How can we help you today?</p>
               </div>
+
+              <DashboardNotificationPrompt userId={user.id} role="patient" />
 
               <Link
                 href="/appointments"
