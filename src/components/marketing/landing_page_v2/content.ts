@@ -67,6 +67,7 @@ const heroVideos = [
 
 // Each video appears twice so the row can loop without a visible jump; the first one starts in the centre.
 export const heroSlides = [...heroVideos, ...heroVideos];
+export const heroVideoCount = heroVideos.length;
 
 export const navLinks = [
   { label: "Home", href: "#home" },
@@ -123,29 +124,42 @@ const caretekkPost = (artwork: CampaignArtwork, alt: string): CampaignPost => ({
 
 const participatePost = davidPost(
   { src: images.campaigns.campaignDesign02, x: 0, y: -10, width: 299.33, height: 383 },
-  "Founder 50 campaign post: who can participate?",
+  "Caretekk campaign poster. Who can participate? Both new and existing Caretekk users, subject to the campaign terms.",
 );
 const founderPost = davidPost(
   { src: images.campaigns.founders50, x: -4.5, y: -37, width: 308.63, height: 394 },
-  "Campaign post: is Founder 50 consultation for you?",
+  "Caretekk campaign poster. Is Founder 50 consultation for you? Founder 50 is open to eligible new and existing Caretekk users. New users can register on the platform and existing users can log in. Eligible users can redeem the offer and book an available doctor consultation.",
 );
 const coveragePost = caretekkPost(
   { src: images.campaigns.campaignDesign06, x: 0, y: -39, width: 303.15, height: 387 },
-  "Campaign post: does Founder 50 cover all Caretekk services?",
+  "Caretekk campaign poster. Does Founder 50 cover all Caretekk services? No. The offer covers the eligible doctor consultation described in the campaign terms. Other services may have separate fees.",
 );
 const menopausePost = caretekkPost(
   { src: images.campaigns.worldMenopauseDay, x: -4.5, y: -32, width: 307.92, height: 385 },
-  "World Menopause Day campaign post",
+  "Caretekk poster for World Menopause Day. Take control of your health through every stage of life, menopause or andropause. Six symptoms surround an older couple on a sofa: fatigue and low energy, sleep disruptions and insomnia, mood shifts and emotional waves, brain fog and focus gaps, joint stiffness and aches, and fluctuations in libido.",
 );
 const polioPost = caretekkPost(
   { src: images.campaigns.worldPolioDay, x: -33.02, y: -24.36, width: 354.83, height: 433.36 },
-  "World Polio Day campaign post",
+  "Caretekk poster for World Polio Day, 24 October 2026. A nurse gives a child polio drops while his mother holds him. Protect every child, keep Nigeria polio-free. Just 2 drops protect your child for life. Book routine immunisations with Caretekk.",
 );
 
 export const campaignRows: CampaignPost[][] = [
   [participatePost, founderPost, coveragePost, menopausePost, polioPost],
   [participatePost, coveragePost, founderPost, coveragePost, polioPost, coveragePost],
 ];
+
+// Flags the items that already appeared in an earlier row or card, so screen readers hear each one once.
+export function markRepeats<T>(rows: T[][]) {
+  const seen = new Set<T>();
+
+  return rows.map((row) =>
+    row.map((item) => {
+      const repeat = seen.has(item);
+      seen.add(item);
+      return { item, repeat };
+    }),
+  );
+}
 
 export type Testimonial = {
   name: string;

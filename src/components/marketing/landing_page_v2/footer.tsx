@@ -49,6 +49,7 @@ export function Footer() {
             {socialLinks.map((social) => {
               const Icon = socialIcons[social.label];
               const external = social.href.startsWith("http");
+              const name = social.label === "Email" ? `Email ${BRAND_NAME} support` : `${BRAND_NAME} on ${social.label}`;
 
               return (
                 <li key={social.label}>
@@ -56,7 +57,7 @@ export function Footer() {
                     href={social.href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noreferrer" : undefined}
-                    aria-label={social.label}
+                    aria-label={external ? `${name} (opens in a new tab)` : name}
                     className="flex size-[50px] items-center justify-center rounded-full bg-[#EFF6FF] text-black-500 transition-colors hover:bg-white"
                   >
                     <Icon aria-hidden="true" className="size-6" strokeWidth={1.5} />

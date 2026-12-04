@@ -25,7 +25,7 @@ export function HowWeCanHelp() {
               <h2 id="lp2-help-title" className={cn(H3, "text-black-500")}>
                 Your family deserves care <span className="text-[#1E40AF]">that doesn’t make them wait.</span>
               </h2>
-              <p className={cn(BODY, "text-grey-500")}>
+              <p className={cn(BODY, "text-grey-500 contrast-more:text-grey-700")}>
                 Whether you need a doctor’s opinion right now or hands-on care at home, help is closer than you think. Get started
                 today.
               </p>

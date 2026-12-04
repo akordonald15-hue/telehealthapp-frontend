@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section aria-labelledby="lp2-hero-title" className="bg-info-100 pb-[62px] pt-14 lg:pt-[100px]">
       <div className={cn(CONTAINER, "flex flex-col items-center gap-6 text-center")}>
-        <div className="flex items-center gap-2 rounded-full border border-[#FFFCF4]/15 bg-[#60A5FA] px-4 py-1.5">
+        <div className="flex items-center gap-2 rounded-full border border-[#FFFCF4]/15 bg-[#60A5FA] px-4 py-1.5 contrast-more:bg-[#1E40AF]">
           <div aria-hidden="true" className="flex">
             {images.hero.avatars.map((src, index) => (
               <ImageSlot
@@ -25,7 +25,7 @@ export function Hero() {
           <h1 id="lp2-hero-title" className={cn(H1, "max-w-[796px] text-black")}>
             Get the Doctor’s opinion without the waiting room
           </h1>
-          <p className={cn(BODY, "max-w-[685px] text-grey-500")}>
+          <p className={cn(BODY, "max-w-[685px] text-grey-500 contrast-more:text-grey-700")}>
             Online doctor consultations from ₦2,000 where applicable. Book immediately, subject to available appointment
             slots.
           </p>

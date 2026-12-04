@@ -1,37 +1,22 @@
 "use client";
 
 import { Maximize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
-import {
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type KeyboardEvent,
-  type PointerEvent,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
-import { heroSlides, type HeroVideo } from "./content";
+import { heroSlides, heroVideoCount, type HeroVideo } from "./content";
 import { HeroVideoDialog } from "./hero-video-dialog";
+import { usePrefersReducedMotion } from "./motion";
 import { ImageSlot } from "./ui";
 
 const COUNT = heroSlides.length;
 const HALF = Math.floor(COUNT / 2);
 const SWIPE_THRESHOLD = 60;
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+const wrap = (value: number, size: number) => ((value % size) + size) % size;
 
 // Distance of a slide from the centre, wrapped so the row loops.
-const offsetFrom = (slide: number, index: number) => ((((slide - index + HALF) % COUNT) + COUNT) % COUNT) - HALF;
-
-function subscribeToReducedMotion(onChange: () => void) {
-  const query = window.matchMedia(REDUCED_MOTION);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
-const prefersReducedMotion = () => window.matchMedia(REDUCED_MOTION).matches;
-const noMotionOnServer = () => true;
+const offsetFrom = (slide: number, index: number) => wrap(slide - index + HALF, COUNT) - HALF;
 
 // People who ask for less motion or less data get the play button instead of autoplay.
 function autoplayAllowed(reduceMotion: boolean) {
@@ -62,7 +47,7 @@ export function HeroCarousel() {
   const [muted, setMuted] = useState(true);
   const [inView, setInView] = useState(false);
   const [expanded, setExpanded] = useState<{ video: HeroVideo; startAt: number } | null>(null);
-  const reduceMotion = useSyncExternalStore(subscribeToReducedMotion, prefersReducedMotion, noMotionOnServer);
+  const reduceMotion = usePrefersReducedMotion(true);
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const drag = useRef<{ pointerId: number; startX: number } | null>(null);
@@ -165,6 +150,17 @@ export function HeroCarousel() {
         onPointerCancel={(event) => endDrag(event, true)}
         className="group relative mt-14 h-[calc(var(--w)*414/811)] cursor-grab touch-pan-y overflow-hidden select-none [--gap:16px] [--w:min(811px,78vw)] focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-primary-500 data-[dragging=true]:cursor-grabbing sm:[--gap:24px] lg:mt-[104px]"
       >
+        {/* Screen readers take over swipes and arrow keys, so they get the position and two hidden buttons instead. */}
+        <p aria-live="polite" aria-atomic="true" className="sr-only">
+          {`Video ${wrap(index, heroVideoCount) + 1} of ${heroVideoCount}: ${heroSlides[wrap(index, COUNT)].title}`}
+        </p>
+        <button type="button" tabIndex={-1} onClick={() => go(-1)} className="sr-only">
+          Previous video
+        </button>
+        <button type="button" tabIndex={-1} onClick={() => go(1)} className="sr-only">
+          Next video
+        </button>
+
         {heroSlides.map((slide, slideIndex) => {
           const offset = offsetFrom(slideIndex, index);
           const wrapped = Math.abs(offset - offsetFrom(slideIndex, previous)) > 1;

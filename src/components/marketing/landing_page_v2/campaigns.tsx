@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Ellipsis, Timer } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { campaignRows, type CampaignPost } from "./content";
+import { campaignRows, markRepeats, type CampaignPost } from "./content";
 import { Marquee } from "./marquee";
 import { Accent, CONTAINER, ImageSlot, SECTION_GAP, SectionHeader } from "./ui";
 
@@ -11,9 +11,11 @@ const rowSettings = [
   { durationSeconds: 55, offset: 317, reverse: true },
 ];
 
-function PostCard({ post }: { post: CampaignPost }) {
+const rows = markRepeats(campaignRows);
+
+function PostCard({ post, repeat }: { post: CampaignPost; repeat: boolean }) {
   return (
-    <li className="w-[331px] shrink-0 rounded-2xl border border-grey-200 bg-white px-4 pb-[21px] pt-5">
+    <li aria-hidden={repeat ? true : undefined} className="w-[331px] shrink-0 rounded-2xl border border-grey-200 bg-white px-4 pb-[21px] pt-5">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-[5px]">
           {post.avatar === "logo" ? (
@@ -66,10 +68,16 @@ export function Campaigns() {
       </div>
 
       <div className="mt-10 flex flex-col gap-10 lg:mt-[59px] lg:pb-10">
-        {campaignRows.map((row, index) => (
-          <Marquee key={index} {...rowSettings[index]} trackClassName="gap-8 pr-8">
-            {row.map((post, postIndex) => (
-              <PostCard key={postIndex} post={post} />
+        {rows.map((row, index) => (
+          <Marquee
+            key={index}
+            {...rowSettings[index]}
+            label={`Campaign posts, row ${index + 1}`}
+            repeated={row.every((card) => card.repeat)}
+            trackClassName="gap-8 pr-8"
+          >
+            {row.map((card, cardIndex) => (
+              <PostCard key={cardIndex} post={card.item} repeat={card.repeat} />
             ))}
           </Marquee>
         ))}

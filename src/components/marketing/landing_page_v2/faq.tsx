@@ -36,27 +36,29 @@ export function Faq() {
 
           return (
             <li key={item.question} className="rounded-3xl bg-info-50 shadow-100">
-              <button
-                type="button"
-                aria-expanded={open}
-                aria-controls={panelId}
-                onClick={() => setOpenIndex(open ? null : index)}
-                className={cn(
-                  "flex w-full items-center justify-between gap-4 rounded-3xl px-6 py-[25.5px] text-left outline-none transition-colors focus-visible:shadow-[0_0_0_3px_#AEB6FB] sm:px-8",
-                  open && "rounded-b-none bg-grey-50",
-                )}
-              >
-                <span className="text-base leading-6 font-medium text-[#0B1C30] sm:text-[18px]">{item.question}</span>
-                <span
-                  aria-hidden="true"
+              <h3>
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={panelId}
+                  onClick={() => setOpenIndex(open ? null : index)}
                   className={cn(
-                    "flex size-8 shrink-0 items-center justify-center rounded-full",
-                    open ? "text-black-500" : "bg-black-500 text-white",
+                    "flex w-full items-center justify-between gap-4 rounded-3xl px-6 py-[25.5px] text-left outline-none transition-colors focus-visible:shadow-[0_0_0_3px_#AEB6FB] sm:px-8",
+                    open && "rounded-b-none bg-grey-50",
                   )}
                 >
-                  {open ? <Minus className="size-5" strokeWidth={1.5} /> : <Plus className="size-5" strokeWidth={1.5} />}
-                </span>
-              </button>
+                  <span className="text-base leading-6 font-medium text-[#0B1C30] sm:text-[18px]">{item.question}</span>
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "flex size-8 shrink-0 items-center justify-center rounded-full",
+                      open ? "text-black-500" : "bg-black-500 text-white",
+                    )}
+                  >
+                    {open ? <Minus className="size-5" strokeWidth={1.5} /> : <Plus className="size-5" strokeWidth={1.5} />}
+                  </span>
+                </button>
+              </h3>
               <div id={panelId} hidden={!open} className={cn(BODY, "space-y-3 px-6 pb-9 pt-6 text-black-500 sm:px-8")}>
                 {item.answer.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>

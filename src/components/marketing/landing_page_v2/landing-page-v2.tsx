@@ -13,8 +13,15 @@ import { WhyChoose } from "./why-choose";
 export function LandingPageV2() {
   return (
     <div id="home" className="min-h-screen overflow-x-clip bg-white font-inter-tight font-medium text-black-500">
+      {/* Hidden until a keyboard user tabs to it. */}
+      <a
+        href="#main-content"
+        className="absolute left-4 top-4 rounded-full bg-white px-5 py-3 text-base leading-6 text-primary-500 outline-none not-focus:sr-only focus:z-50 focus-visible:shadow-[0_0_0_3px_#AEB6FB]"
+      >
+        Skip to main content
+      </a>
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1} className="outline-none">
         <Hero />
         <IntroBanner />
         <WhyChoose />
