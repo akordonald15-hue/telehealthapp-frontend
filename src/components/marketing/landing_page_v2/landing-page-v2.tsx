@@ -6,6 +6,7 @@ import { Hero } from "./hero";
 import { HowWeCanHelp } from "./how-we-can-help";
 import { IntroBanner } from "./intro-banner";
 import { Navbar } from "./navbar";
+import { PauseOffscreenLoops } from "./pause-offscreen-loops";
 import { Steps } from "./steps";
 import { Testimonials } from "./testimonials";
 import { WhyChoose } from "./why-choose";
@@ -33,6 +34,7 @@ export function LandingPageV2() {
         <AppCta />
       </main>
       <Footer />
+      <PauseOffscreenLoops />
     </div>
   );
 }

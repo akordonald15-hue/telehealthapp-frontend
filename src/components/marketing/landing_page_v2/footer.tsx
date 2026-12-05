@@ -25,7 +25,7 @@ export function Footer() {
     <footer className={cn(SECTION_GAP, "bg-black-500 pt-16 text-white lg:pt-[100px]")}>
       <div className={cn(CONTAINER, "flex flex-col gap-12 lg:flex-row lg:justify-between")}>
         <div className="max-w-[572px]">
-          <Link href="/" aria-label={`${BRAND_NAME} home`} className="flex w-fit items-center gap-1.5">
+          <Link href="/" prefetch={false} aria-label={`${BRAND_NAME} home`} className="flex w-fit items-center gap-1.5">
             <Image
               src="/img/footer/logo-mark.png"
               alt=""

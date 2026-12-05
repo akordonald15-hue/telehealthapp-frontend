@@ -14,7 +14,8 @@
   animation-direction: reverse;
 }
 
-.root:hover .track {
+.root:hover .track,
+.root[data-idle] .track {
   animation-play-state: paused;
 }
 

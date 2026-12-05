@@ -20,7 +20,7 @@ function PostCard({ post, repeat }: { post: CampaignPost; repeat: boolean }) {
         <div className="flex min-w-0 items-center gap-[5px]">
           {post.avatar === "logo" ? (
             <span className="flex size-11 shrink-0 items-center justify-center">
-              <Image src="/img/footer/logo-mark.png" alt="" width={63} height={44} className="h-8 w-auto" />
+              <Image src="/img/footer/logo-mark.png" alt="" width={63} height={44} className="h-8 w-[calc(2rem*63/44)]" />
             </span>
           ) : (
             <ImageSlot src={post.avatar} sizes="44px" className="size-11 shrink-0 rounded-full" />

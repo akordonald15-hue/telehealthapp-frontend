@@ -17,7 +17,10 @@ const RING = "absolute size-[512px] rounded-full border-[40px] border-[#DBEAFE]"
 export function IntroBanner() {
   return (
     <section aria-labelledby="lp2-intro-title" className={cn(CONTAINER, "mt-12")}>
-      <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-2xl bg-[#3B82F6] px-6 py-14 xl:min-h-[366px]">
+      <div
+        data-loop
+        className="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-2xl bg-[#3B82F6] px-6 py-14 xl:min-h-[366px]"
+      >
         <div aria-hidden="true" className="hidden xl:block">
           <span className={cn(RING, "-left-[173px] -top-[349px]")} />
           <span className={cn(RING, "-right-[201px] top-[197px]")} />

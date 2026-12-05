@@ -136,7 +136,7 @@ export function ChatThread({ items, className, style }: ChatThreadProps) {
   }, [active, state, topText, items.length]);
 
   return (
-    <div ref={ref} className="absolute inset-0">
+    <div ref={ref} data-loop className="absolute inset-0">
       {items.map((item, index) => {
         const isTop = index === state.top;
         const isNext = index === (state.top + 1) % items.length;

@@ -62,6 +62,7 @@ export function Steps() {
         {steps.map((step, index) => (
           <li
             key={step.title}
+            data-loop
             className="relative h-[512px] overflow-hidden rounded-3xl bg-grey-50 max-lg:mx-auto max-lg:w-full max-lg:max-w-[480px]"
           >
             <div aria-hidden="true" className="absolute inset-x-6 top-[83px] h-[328px] overflow-hidden rounded-3xl bg-white">

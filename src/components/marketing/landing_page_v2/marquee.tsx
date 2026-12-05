@@ -29,6 +29,7 @@ export function Marquee({ children, label, durationSeconds, reverse = false, off
       aria-label={scrollable ? label : undefined}
       aria-hidden={repeated ? true : undefined}
       tabIndex={scrollable ? 0 : undefined}
+      data-loop
       className={styles.root}
     >
       <div

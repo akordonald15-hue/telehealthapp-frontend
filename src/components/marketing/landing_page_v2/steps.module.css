@@ -8,6 +8,10 @@
   animation-direction: reverse;
 }
 
+[data-idle] .track {
+  animation-play-state: paused;
+}
+
 @keyframes scroll-up {
   to {
     transform: translateY(-249px);

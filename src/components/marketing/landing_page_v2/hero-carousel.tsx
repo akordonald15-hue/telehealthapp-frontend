@@ -1,7 +1,7 @@
 "use client";
 
 import { Maximize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 import { heroSlides, heroVideoCount, type HeroVideo } from "./content";
@@ -15,8 +15,14 @@ const SWIPE_THRESHOLD = 60;
 
 const wrap = (value: number, size: number) => ((value % size) + size) % size;
 
-// Distance of a slide from the centre, wrapped so the row loops.
 const offsetFrom = (slide: number, index: number) => wrap(slide - index + HALF, COUNT) - HALF;
+
+const subscribeToPageLoad = (onChange: () => void) => {
+  window.addEventListener("load", onChange);
+  return () => window.removeEventListener("load", onChange);
+};
+const isPageLoaded = () => document.readyState === "complete";
+const isPageLoadedOnServer = () => false;
 
 // People who ask for less motion or less data get the play button instead of autoplay.
 function autoplayAllowed(reduceMotion: boolean) {
@@ -48,6 +54,7 @@ export function HeroCarousel() {
   const [inView, setInView] = useState(false);
   const [expanded, setExpanded] = useState<{ video: HeroVideo; startAt: number } | null>(null);
   const reduceMotion = usePrefersReducedMotion(true);
+  const pageLoaded = useSyncExternalStore(subscribeToPageLoad, isPageLoaded, isPageLoadedOnServer);
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const drag = useRef<{ pointerId: number; startX: number } | null>(null);
@@ -73,7 +80,8 @@ export function HeroCarousel() {
 
     let stale = false;
     video.muted = muted;
-    const wantsPlay = inView && !expanded && (choice === "play" || (choice === null && autoplayAllowed(reduceMotion)));
+    const autoplay = choice === null && pageLoaded && autoplayAllowed(reduceMotion);
+    const wantsPlay = inView && !expanded && (choice === "play" || autoplay);
     if (!wantsPlay) {
       video.pause();
       return;
@@ -94,7 +102,7 @@ export function HeroCarousel() {
     return () => {
       stale = true;
     };
-  }, [index, inView, expanded, choice, muted, reduceMotion]);
+  }, [index, inView, expanded, choice, muted, reduceMotion, pageLoaded]);
 
   const toggleSound = () => {
     // Set directly as well, so the change happens inside the tap, which iOS requires for sound.
@@ -192,7 +200,6 @@ export function HeroCarousel() {
               {active ? (
                 <video
                   ref={videoRef}
-                  src={slide.src}
                   poster={slide.poster}
                   aria-label={slide.title}
                   muted
@@ -202,7 +209,10 @@ export function HeroCarousel() {
                   onPlaying={() => setIsPlaying(true)}
                   onPause={() => setIsPlaying(false)}
                   className="pointer-events-none absolute inset-y-0 left-1/2 aspect-[9/16] h-full -translate-x-1/2 object-cover"
-                />
+                >
+                  <source src={slide.smallSrc} media="(max-width: 639px)" type="video/mp4" />
+                  <source src={slide.src} type="video/mp4" />
+                </video>
               ) : null}
 
               <div

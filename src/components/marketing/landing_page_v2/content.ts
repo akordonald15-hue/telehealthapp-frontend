@@ -48,12 +48,12 @@ export const images = {
   },
 };
 
-// `slide` is the landscape poster shown in the carousel; `poster` is the portrait frame shown while the video loads.
-export type HeroVideo = { title: string; src: string; poster: string; slide: string };
+export type HeroVideo = { title: string; src: string; smallSrc: string; poster: string; slide: string };
 
 const heroVideo = (name: string, title: string): HeroVideo => ({
   title,
   src: `/videos/landing-v2/hero/${name}.mp4`,
+  smallSrc: `/videos/landing-v2/hero/${name}-small.mp4`,
   poster: `/videos/landing-v2/hero/${name}-poster.webp`,
   slide: `/videos/landing-v2/hero/${name}-slide.webp`,
 });

@@ -31,7 +31,7 @@ export function Navbar() {
           aria-label="Main"
           className="flex h-[76px] items-center justify-between rounded-[50px] bg-white pl-6 pr-3 shadow-[0_2px_6px_-2px_rgb(19_25_39/0.08),0_2px_4px_-2px_rgb(19_25_39/0.12)] lg:h-[101px] lg:px-8 xl:px-[50px]"
         >
-          <Link href="/" aria-label={`${BRAND_NAME} home`} className="flex shrink-0 items-center gap-[5px]">
+          <Link href="/" prefetch={false} aria-label={`${BRAND_NAME} home`} className="flex shrink-0 items-center gap-[5px]">
             <Image
               src="/img/footer/logo-mark.png"
               alt=""

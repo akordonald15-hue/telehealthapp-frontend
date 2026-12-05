@@ -70,6 +70,10 @@
   animation: dot-bounce 1.2s ease-in-out infinite;
 }
 
+[data-idle] .dot {
+  animation-play-state: paused;
+}
+
 @keyframes dot-bounce {
   0%,
   60%,
