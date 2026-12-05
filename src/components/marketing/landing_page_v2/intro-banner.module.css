@@ -13,7 +13,7 @@
   }
 
   50% {
-    transform: translateY(-12px);
+    transform: translateY(var(--float, -12px));
   }
 }
 
