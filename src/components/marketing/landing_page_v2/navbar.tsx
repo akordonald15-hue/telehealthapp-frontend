@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
 import { useRef, useState } from "react";
 
 import { BRAND_NAME } from "@/lib/brand";
@@ -11,6 +10,15 @@ import { navLinks } from "./content";
 import { CONTAINER, PillLink } from "./ui";
 
 const linkColor = (index: number) => (index === 0 ? "text-[#1E40AF]" : "text-grey-500");
+
+// The three bars of the menu icon. When the button is expanded the outer two meet in the middle as an X.
+const BAR =
+  "origin-center transition-[translate,rotate,scale,opacity] duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] [transform-box:fill-box] motion-reduce:transition-none";
+
+// Each row of the open menu rises in slightly after the one above it.
+const ROW =
+  "transition-[opacity,translate] duration-300 ease-out starting:translate-y-1.5 starting:opacity-0 motion-reduce:transition-none";
+const rowDelay = (index: number) => ({ transitionDelay: `${60 + index * 30}ms` });
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -78,37 +86,68 @@ export function Navbar() {
             aria-controls="lp2-mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((value) => !value)}
-            className="flex size-12 items-center justify-center rounded-full text-black-500 transition-colors hover:bg-primary-50 lg:hidden"
+            className="group flex size-12 items-center justify-center rounded-full text-black-500 transition-colors hover:bg-primary-50 lg:hidden"
           >
-            {open ? <X aria-hidden="true" className="size-6" /> : <Menu aria-hidden="true" className="size-6" />}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              className="size-6"
+            >
+              <path
+                d="M4 5h16"
+                className={cn(
+                  BAR,
+                  "group-aria-expanded:translate-y-[7px] group-aria-expanded:rotate-45 group-aria-expanded:scale-x-[1.054]",
+                )}
+              />
+              <path d="M4 12h16" className={cn(BAR, "group-aria-expanded:scale-x-0 group-aria-expanded:opacity-0")} />
+              <path
+                d="M4 19h16"
+                className={cn(
+                  BAR,
+                  "group-aria-expanded:-translate-y-[7px] group-aria-expanded:-rotate-45 group-aria-expanded:scale-x-[1.054]",
+                )}
+              />
+            </svg>
           </button>
         </nav>
 
-        {open ? (
-          <div id="lp2-mobile-menu" className="absolute inset-x-0 top-full mt-2 rounded-3xl bg-white p-5 shadow-300 lg:hidden">
-            <ul className="flex flex-col">
-              {navLinks.map((link, index) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className={cn("block rounded-xl px-3 py-3 text-base leading-5 font-medium hover:bg-primary-50", linkColor(index))}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-3 flex gap-2">
-              <PillLink href="/register" variant="clear" className="flex-1" onClick={() => setOpen(false)}>
-                Signup
-              </PillLink>
-              <PillLink href="/login" className="flex-1" onClick={() => setOpen(false)}>
-                Login
-              </PillLink>
-            </div>
+        {/* Stays in the page so it can animate out; `hidden` only takes effect once the closing transition has finished. */}
+        <div
+          id="lp2-mobile-menu"
+          className={cn(
+            "absolute inset-x-0 top-full mt-2 origin-top rounded-3xl bg-white p-5 shadow-300 transition-[opacity,translate,scale,display] transition-discrete motion-reduce:transition-none lg:hidden",
+            open
+              ? "block duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] starting:-translate-y-3 starting:scale-[0.97] starting:opacity-0"
+              : "hidden -translate-y-3 scale-[0.97] opacity-0 duration-200 ease-in",
+          )}
+        >
+          <ul className="flex flex-col">
+            {navLinks.map((link, index) => (
+              <li key={link.href} className={ROW} style={rowDelay(index)}>
+                <a
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className={cn("block rounded-xl px-3 py-3 text-base leading-5 font-medium hover:bg-primary-50", linkColor(index))}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className={cn(ROW, "mt-3 flex gap-2")} style={rowDelay(navLinks.length)}>
+            <PillLink href="/register" variant="clear" className="flex-1" onClick={() => setOpen(false)}>
+              Signup
+            </PillLink>
+            <PillLink href="/login" className="flex-1" onClick={() => setOpen(false)}>
+              Login
+            </PillLink>
           </div>
-        ) : null}
+        </div>
       </div>
     </header>
   );
