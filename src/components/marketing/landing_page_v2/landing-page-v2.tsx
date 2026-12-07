@@ -5,6 +5,7 @@ import { Footer } from "./footer";
 import { Hero } from "./hero";
 import { HowWeCanHelp } from "./how-we-can-help";
 import { IntroBanner } from "./intro-banner";
+import { LoadImagesEarly } from "./load-images-early";
 import { Navbar } from "./navbar";
 import { PauseOffscreenLoops } from "./pause-offscreen-loops";
 import { ScrollToTop } from "./scroll-to-top";
@@ -37,6 +38,7 @@ export function LandingPageV2() {
       <Footer />
       <ScrollToTop />
       <PauseOffscreenLoops />
+      <LoadImagesEarly />
     </div>
   );
 }
