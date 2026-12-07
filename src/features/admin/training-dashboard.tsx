@@ -45,12 +45,12 @@ const founderWeekNurseRevenue = 30_000;
 const founderWeekRevenue = founderWeekDoctorRevenue + founderWeekNurseRevenue;
 const nov2WeekRevenue = 15_000;
 const nov9WeekRevenue = 350_000;
-const lastWeekDoctorRevenue = 0;
-const lastWeekNurseRevenue = 50_000;
-const lastWeekRevenue = lastWeekDoctorRevenue + lastWeekNurseRevenue;
-const thisWeekDoctorRevenue = 0;
-const thisWeekNurseRevenue = 70_000;
-const thisWeekRevenue = thisWeekDoctorRevenue + thisWeekNurseRevenue;
+const nov16WeekDoctorRevenue = 0;
+const nov16WeekNurseRevenue = 50_000;
+const nov16WeekRevenue = nov16WeekDoctorRevenue + nov16WeekNurseRevenue;
+const nov23WeekDoctorRevenue = 0;
+const nov23WeekNurseRevenue = 70_000;
+const nov23WeekRevenue = nov23WeekDoctorRevenue + nov23WeekNurseRevenue;
 
 function calculateRevenueSplit(doctorRevenue: number, nurseRevenue: number) {
   const doctorGross = doctorRevenue * 0.7;
@@ -72,13 +72,17 @@ const oct19WeekSplit = calculateRevenueSplit(oct19WeekDoctorRevenue, oct19WeekNu
 const founderWeekSplit = calculateRevenueSplit(founderWeekDoctorRevenue, founderWeekNurseRevenue);
 const nov2WeekSplit = calculateRevenueSplit(10_000, 5_000);
 const nov9WeekSplit = calculateRevenueSplit(250_000, 100_000);
-const lastWeekSplit = calculateRevenueSplit(lastWeekDoctorRevenue, lastWeekNurseRevenue);
-const thisWeekSplit = calculateRevenueSplit(thisWeekDoctorRevenue, thisWeekNurseRevenue);
+const nov16WeekSplit = calculateRevenueSplit(nov16WeekDoctorRevenue, nov16WeekNurseRevenue);
+const nov23WeekSplit = calculateRevenueSplit(nov23WeekDoctorRevenue, nov23WeekNurseRevenue);
 const revenueBeforeLastWeek = previousRevenue + olderWeekRevenue + priorWeekRevenue + oct5WeekRevenue + oct12WeekRevenue + oct19WeekRevenue + founderWeekRevenue + nov2WeekRevenue + nov9WeekRevenue;
-const totalRevenue = revenueBeforeLastWeek + lastWeekRevenue + thisWeekRevenue;
-const cumulativeProviderEarnings = previousSplit.providerEarnings + olderWeekSplit.providerEarnings + priorWeekSplit.providerEarnings + oct5WeekSplit.providerEarnings + oct12WeekSplit.providerEarnings + oct19WeekSplit.providerEarnings + founderWeekSplit.providerEarnings + nov2WeekSplit.providerEarnings + nov9WeekSplit.providerEarnings + lastWeekSplit.providerEarnings + thisWeekSplit.providerEarnings;
-const cumulativePlatformShare = previousSplit.platformShare + olderWeekSplit.platformShare + priorWeekSplit.platformShare + oct5WeekSplit.platformShare + oct12WeekSplit.platformShare + oct19WeekSplit.platformShare + founderWeekSplit.platformShare + nov2WeekSplit.platformShare + nov9WeekSplit.platformShare + lastWeekSplit.platformShare + thisWeekSplit.platformShare;
-const cumulativeMaintenance = previousSplit.maintenance + olderWeekSplit.maintenance + priorWeekSplit.maintenance + oct5WeekSplit.maintenance + oct12WeekSplit.maintenance + oct19WeekSplit.maintenance + founderWeekSplit.maintenance + nov2WeekSplit.maintenance + nov9WeekSplit.maintenance + lastWeekSplit.maintenance + thisWeekSplit.maintenance;
+const nov30DoctorCount = 15;
+const nov30ConsultationPrice = 2_000;
+const nov30Revenue = nov30DoctorCount * nov30ConsultationPrice;
+const nov30Split = calculateRevenueSplit(nov30Revenue, 0);
+const totalRevenue = revenueBeforeLastWeek + nov16WeekRevenue + nov23WeekRevenue + nov30Revenue;
+const cumulativeProviderEarnings = previousSplit.providerEarnings + olderWeekSplit.providerEarnings + priorWeekSplit.providerEarnings + oct5WeekSplit.providerEarnings + oct12WeekSplit.providerEarnings + oct19WeekSplit.providerEarnings + founderWeekSplit.providerEarnings + nov2WeekSplit.providerEarnings + nov9WeekSplit.providerEarnings + nov16WeekSplit.providerEarnings + nov23WeekSplit.providerEarnings + nov30Split.providerEarnings;
+const cumulativePlatformShare = previousSplit.platformShare + olderWeekSplit.platformShare + priorWeekSplit.platformShare + oct5WeekSplit.platformShare + oct12WeekSplit.platformShare + oct19WeekSplit.platformShare + founderWeekSplit.platformShare + nov2WeekSplit.platformShare + nov9WeekSplit.platformShare + nov16WeekSplit.platformShare + nov23WeekSplit.platformShare + nov30Split.platformShare;
+const cumulativeMaintenance = previousSplit.maintenance + olderWeekSplit.maintenance + priorWeekSplit.maintenance + oct5WeekSplit.maintenance + oct12WeekSplit.maintenance + oct19WeekSplit.maintenance + founderWeekSplit.maintenance + nov2WeekSplit.maintenance + nov9WeekSplit.maintenance + nov16WeekSplit.maintenance + nov23WeekSplit.maintenance + nov30Split.maintenance;
 const financialHistory = [
   { period: "Opening balance", activity: "Existing doctor and home-care revenue", revenue: previousRevenue, split: previousSplit, runningRevenue: previousRevenue },
   { period: "Sep 21–27", activity: "10 doctor consultations · 3 home-care visits", revenue: olderWeekRevenue, split: olderWeekSplit, runningRevenue: previousRevenue + olderWeekRevenue },
@@ -89,8 +93,9 @@ const financialHistory = [
   { period: "Oct 26–Nov 1", activity: "3 free doctor consultations · 3 home-care visits", revenue: founderWeekRevenue, split: founderWeekSplit, runningRevenue: revenueBeforeLastWeek - nov2WeekRevenue - nov9WeekRevenue },
   { period: "Nov 2–8", activity: "Doctor consultations · 1 home-care visit", revenue: nov2WeekRevenue, split: nov2WeekSplit, runningRevenue: revenueBeforeLastWeek - nov9WeekRevenue },
   { period: "Nov 9–15", activity: "125 doctor consultations · 10 home-care visits", revenue: nov9WeekRevenue, split: nov9WeekSplit, runningRevenue: revenueBeforeLastWeek },
-  { period: "Nov 16–22", activity: "Free doctor campaign · Nursing home care", revenue: lastWeekRevenue, split: lastWeekSplit, runningRevenue: revenueBeforeLastWeek + lastWeekRevenue },
-  { period: "Nov 23–29", activity: "Free doctor campaign · Nursing home care", revenue: thisWeekRevenue, split: thisWeekSplit, runningRevenue: totalRevenue },
+  { period: "Nov 16–22", activity: "Free doctor campaign · Nursing home care", revenue: nov16WeekRevenue, split: nov16WeekSplit, runningRevenue: revenueBeforeLastWeek + nov16WeekRevenue },
+  { period: "Nov 23–29", activity: "Free doctor campaign · Nursing home care", revenue: nov23WeekRevenue, split: nov23WeekSplit, runningRevenue: totalRevenue - nov30Revenue },
+  { period: "Nov 30–Dec 6", activity: `${nov30DoctorCount} paid doctor consultations × ${formatMoney(nov30ConsultationPrice)}`, revenue: nov30Revenue, split: nov30Split, runningRevenue: totalRevenue },
 ];
 
 function Metric({ label, value, icon: Icon, tone = "blue" }: {
@@ -123,8 +128,8 @@ export function TrainingDashboard() {
     action={<Badge tone="rose">Admin only</Badge>}
   >
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      <Metric label="Registered users" value={340} icon={Users} />
-      <Metric label="Patients" value={300} icon={Users} />
+      <Metric label="Registered users" value={357} icon={Users} />
+      <Metric label="Patients" value={317} icon={Users} />
       <Metric label="Doctors" value={24} icon={Stethoscope} tone="cyan" />
       <Metric label="Nurses" value={16} icon={Home} tone="green" />
       <Metric label="Platform revenue" value={formatMoney(totalRevenue)} icon={Banknote} tone="green" />
@@ -137,35 +142,35 @@ export function TrainingDashboard() {
     <Panel title="Revenue activity">
       <div className="grid gap-4 xl:grid-cols-2">
         <section className="rounded-[20px] border border-slate-200 bg-slate-50 p-4">
-          <div className="mb-3 flex items-center justify-between gap-3"><h3 className="font-heading text-lg font-semibold text-[#1F2937]">Last week</h3><Badge tone="blue">{formatMoney(lastWeekRevenue)}</Badge></div>
+          <div className="mb-3 flex items-center justify-between gap-3"><h3 className="font-heading text-lg font-semibold text-[#1F2937]">Nov 16–22</h3><Badge tone="blue">{formatMoney(nov16WeekRevenue)}</Badge></div>
           <div className="grid gap-3 sm:grid-cols-2">
             <article className="rounded-[18px] border border-cyan-100 bg-white p-4">
               <p className="text-sm font-bold text-[#1F2937]">Doctor consultations</p><p className="mt-1 text-xs text-slate-500">Free campaign consultations</p>
-              <p className="mt-4 font-heading text-2xl font-semibold text-[#1F2937]">{formatMoney(lastWeekDoctorRevenue)}</p>
+              <p className="mt-4 font-heading text-2xl font-semibold text-[#1F2937]">{formatMoney(nov16WeekDoctorRevenue)}</p>
             </article>
             <article className="rounded-[18px] border border-emerald-100 bg-white p-4">
               <p className="text-sm font-bold text-[#1F2937]">Home-care visit</p><p className="mt-1 text-xs text-slate-500">Home-care revenue</p>
-              <p className="mt-4 font-heading text-2xl font-semibold text-[#1F2937]">{formatMoney(lastWeekNurseRevenue)}</p>
+              <p className="mt-4 font-heading text-2xl font-semibold text-[#1F2937]">{formatMoney(nov16WeekNurseRevenue)}</p>
             </article>
           </div>
         </section>
         <section className="rounded-[20px] border border-blue-200 bg-blue-50/50 p-4">
-          <div className="mb-3 flex items-center justify-between gap-3"><h3 className="font-heading text-lg font-semibold text-[#1F2937]">This week</h3><Badge tone="green">{formatMoney(thisWeekRevenue)}</Badge></div>
+          <div className="mb-3 flex items-center justify-between gap-3"><h3 className="font-heading text-lg font-semibold text-[#1F2937]">Nov 23–29</h3><Badge tone="green">{formatMoney(nov23WeekRevenue)}</Badge></div>
           <div className="grid gap-3 sm:grid-cols-2">
             <article className="rounded-[18px] border border-cyan-100 bg-white p-4">
               <p className="text-sm font-bold text-[#1F2937]">Doctor consultations</p><p className="mt-1 text-xs text-slate-500">Free campaign consultations</p>
-              <p className="mt-4 font-heading text-2xl font-semibold text-[#1F2937]">{formatMoney(thisWeekDoctorRevenue)}</p>
+              <p className="mt-4 font-heading text-2xl font-semibold text-[#1F2937]">{formatMoney(nov23WeekDoctorRevenue)}</p>
             </article>
             <article className="rounded-[18px] border border-emerald-100 bg-white p-4">
               <p className="text-sm font-bold text-[#1F2937]">Home-care visits</p><p className="mt-1 text-xs text-slate-500">Home-care revenue</p>
-              <p className="mt-4 font-heading text-2xl font-semibold text-[#1F2937]">{formatMoney(thisWeekNurseRevenue)}</p>
+              <p className="mt-4 font-heading text-2xl font-semibold text-[#1F2937]">{formatMoney(nov23WeekNurseRevenue)}</p>
             </article>
           </div>
         </section>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-[18px] bg-slate-100 px-4 py-4"><p className="text-xs font-semibold text-slate-500">Revenue before last week</p><strong className="mt-1 block font-heading text-xl text-[#1F2937]">{formatMoney(revenueBeforeLastWeek)}</strong></div>
-        <div className="rounded-[18px] bg-blue-50 px-4 py-4"><p className="text-xs font-semibold text-[#2563EB]">Last two weeks added</p><strong className="mt-1 block font-heading text-xl text-[#1F2937]">{formatMoney(lastWeekRevenue + thisWeekRevenue)}</strong></div>
+        <div className="rounded-[18px] bg-slate-100 px-4 py-4"><p className="text-xs font-semibold text-slate-500">Revenue through Nov 15</p><strong className="mt-1 block font-heading text-xl text-[#1F2937]">{formatMoney(revenueBeforeLastWeek)}</strong></div>
+        <div className="rounded-[18px] bg-blue-50 px-4 py-4"><p className="text-xs font-semibold text-[#2563EB]">Revenue since Nov 16</p><strong className="mt-1 block font-heading text-xl text-[#1F2937]">{formatMoney(nov16WeekRevenue + nov23WeekRevenue + nov30Revenue)}</strong></div>
         <div className="rounded-[18px] bg-[#1F2937] px-4 py-4 text-white"><p className="text-xs font-semibold text-slate-300">Cumulative revenue</p><strong className="mt-1 block font-heading text-xl">{formatMoney(totalRevenue)}</strong></div>
       </div>
     </Panel>
@@ -198,8 +203,9 @@ export function TrainingDashboard() {
       <Panel title="Financial management">
         <div className="grid gap-3 sm:grid-cols-2"><Metric label="Cumulative provider earnings" value={formatMoney(cumulativeProviderEarnings)} icon={Activity} tone="amber" /><Metric label="Cumulative platform share" value={formatMoney(cumulativePlatformShare)} icon={Banknote} tone="green" /></div>
         <div className="mt-4 space-y-3 text-sm text-slate-700">
-          <p className="flex justify-between gap-3"><span>Last week&apos;s provider earnings</span><strong>{formatMoney(lastWeekSplit.providerEarnings)}</strong></p>
-          <p className="flex justify-between gap-3"><span>This week&apos;s provider earnings</span><strong>{formatMoney(thisWeekSplit.providerEarnings)}</strong></p>
+          <p className="flex justify-between gap-3"><span>Nov 16–22 provider earnings</span><strong>{formatMoney(nov16WeekSplit.providerEarnings)}</strong></p>
+          <p className="flex justify-between gap-3"><span>Nov 23–29 provider earnings</span><strong>{formatMoney(nov23WeekSplit.providerEarnings)}</strong></p>
+          <p className="flex justify-between gap-3"><span>Nov 30–Dec 6 provider earnings</span><strong>{formatMoney(nov30Split.providerEarnings)}</strong></p>
           <p className="flex justify-between gap-3 border-t border-slate-200 pt-3"><span>Cumulative maintenance deduction</span><strong>{formatMoney(cumulativeMaintenance)}</strong></p>
           <p className="border-t border-slate-200 pt-3 text-xs text-slate-500">Doctor share: 70% of bookings; nurse share: 65%. A 5% maintenance deduction applies to each provider share.</p>
         </div>
