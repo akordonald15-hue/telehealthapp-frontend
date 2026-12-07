@@ -1,6 +1,6 @@
 "use client";
 
-import { Maximize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -44,6 +44,11 @@ function ControlButton({ label, onClick, children }: { label: string; onClick: (
 }
 
 const ICON = "size-4 sm:size-5";
+
+// A row under the video on phones. From sm up each button sits in the gap beside the video; its `left` is set where it is used.
+const ARROW =
+  "flex size-11 items-center justify-center rounded-full bg-white text-black-500 shadow-300 outline-none transition-[scale] duration-200 hover:scale-105 active:scale-95 focus-visible:shadow-[0_0_0_3px_#AEB6FB] motion-reduce:transition-none sm:absolute sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 lg:size-12";
+const ARROW_ICON = "size-5 lg:size-6";
 
 export function HeroCarousel() {
   const [{ index, previous }, setPosition] = useState({ index: 0, previous: 0 });
@@ -144,30 +149,23 @@ export function HeroCarousel() {
   };
 
   return (
-    <>
+    <div onKeyDown={onKeyDown} className="relative mt-14 [--gap:16px] [--w:min(811px,78vw)] sm:[--gap:24px] lg:mt-[104px]">
       <div
         ref={rootRef}
         role="region"
         aria-roledescription="carousel"
         aria-label="Caretekk videos"
         tabIndex={0}
-        onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={(event) => endDrag(event, false)}
         onPointerCancel={(event) => endDrag(event, true)}
-        className="group relative mt-14 h-[calc(var(--w)*414/811)] cursor-grab touch-pan-y overflow-hidden select-none [--gap:16px] [--w:min(811px,78vw)] focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-primary-500 data-[dragging=true]:cursor-grabbing sm:[--gap:24px] lg:mt-[104px]"
+        className="group relative h-[calc(var(--w)*414/811)] cursor-grab touch-pan-y overflow-hidden select-none focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-primary-500 data-[dragging=true]:cursor-grabbing"
       >
-        {/* Screen readers take over swipes and arrow keys, so they get the position and two hidden buttons instead. */}
+        {/* Screen readers take over swipes and arrow keys, so they hear the position here and use the arrow buttons below. */}
         <p aria-live="polite" aria-atomic="true" className="sr-only">
           {`Video ${wrap(index, heroVideoCount) + 1} of ${heroVideoCount}: ${heroSlides[wrap(index, COUNT)].title}`}
         </p>
-        <button type="button" tabIndex={-1} onClick={() => go(-1)} className="sr-only">
-          Previous video
-        </button>
-        <button type="button" tabIndex={-1} onClick={() => go(1)} className="sr-only">
-          Next video
-        </button>
 
         {heroSlides.map((slide, slideIndex) => {
           const offset = offsetFrom(slideIndex, index);
@@ -268,7 +266,27 @@ export function HeroCarousel() {
           );
         })}
       </div>
+
+      <div className="mt-5 flex justify-center gap-3 sm:mt-0">
+        <button
+          type="button"
+          aria-label="Previous video"
+          onClick={() => go(-1)}
+          className={cn(ARROW, "sm:left-[calc(50%_-_(var(--w)_+_var(--gap))_/_2)]")}
+        >
+          <ChevronLeft aria-hidden="true" className={ARROW_ICON} />
+        </button>
+        <button
+          type="button"
+          aria-label="Next video"
+          onClick={() => go(1)}
+          className={cn(ARROW, "sm:left-[calc(50%_+_(var(--w)_+_var(--gap))_/_2)]")}
+        >
+          <ChevronRight aria-hidden="true" className={ARROW_ICON} />
+        </button>
+      </div>
+
       <HeroVideoDialog video={expanded?.video ?? null} startAt={expanded?.startAt ?? 0} onClose={closeExpanded} />
-    </>
+    </div>
   );
 }

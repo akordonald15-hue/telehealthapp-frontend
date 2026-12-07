@@ -7,13 +7,14 @@ import { HowWeCanHelp } from "./how-we-can-help";
 import { IntroBanner } from "./intro-banner";
 import { Navbar } from "./navbar";
 import { PauseOffscreenLoops } from "./pause-offscreen-loops";
+import { ScrollToTop } from "./scroll-to-top";
 import { Steps } from "./steps";
 import { Testimonials } from "./testimonials";
 import { WhyChoose } from "./why-choose";
 
 export function LandingPageV2() {
   return (
-    <div id="home" className="min-h-screen overflow-x-clip bg-white font-inter-tight font-medium text-black-500">
+    <div id="home" tabIndex={-1} className="min-h-screen overflow-x-clip bg-white font-inter-tight font-medium text-black-500 outline-none">
       {/* Hidden until a keyboard user tabs to it. */}
       <a
         href="#main-content"
@@ -34,6 +35,7 @@ export function LandingPageV2() {
         <AppCta />
       </main>
       <Footer />
+      <ScrollToTop />
       <PauseOffscreenLoops />
     </div>
   );
