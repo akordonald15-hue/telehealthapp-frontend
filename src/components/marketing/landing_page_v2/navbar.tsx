@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { BRAND_NAME } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { navLinks } from "./content";
+import styles from "./navbar.module.css";
 import { CONTAINER, PillLink } from "./ui";
 
 const linkColor = (index: number) => (index === 0 ? "text-[#1E40AF]" : "text-grey-500");
@@ -20,9 +21,20 @@ const ROW =
   "transition-[opacity,translate] duration-300 ease-out starting:translate-y-1.5 starting:opacity-0 motion-reduce:transition-none";
 const rowDelay = (index: number) => ({ transitionDelay: `${60 + index * 30}ms` });
 
+// On page load the items in the bar drop into place one after the other, in the order of --i.
+// The stylesheet only animates them while the bar has `data-intro`, so resizing the window later does not replay it.
+const INTRO_MS = 1500;
+const dropOrder = (index: number) => ({ "--i": index }) as CSSProperties;
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [intro, setIntro] = useState(true);
   const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIntro(false), INTRO_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <header
@@ -37,9 +49,15 @@ export function Navbar() {
       <div className={cn(CONTAINER, "relative")}>
         <nav
           aria-label="Main"
+          data-intro={intro ? "" : undefined}
           className="flex h-[76px] items-center justify-between rounded-[50px] bg-white pl-6 pr-3 shadow-[0_2px_6px_-2px_rgb(19_25_39/0.08),0_2px_4px_-2px_rgb(19_25_39/0.12)] lg:h-[101px] lg:px-8 xl:px-[50px]"
         >
-          <Link href="/" prefetch={false} aria-label={`${BRAND_NAME} home`} className="flex shrink-0 items-center gap-[5px]">
+          <Link
+            href="/"
+            prefetch={false}
+            aria-label={`${BRAND_NAME} home`}
+            className={cn(styles.drop, "flex shrink-0 items-center gap-[5px]")}
+          >
             <Image
               src="/img/footer/logo-mark.png"
               alt=""
@@ -60,7 +78,7 @@ export function Navbar() {
 
           <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
             {navLinks.map((link, index) => (
-              <li key={link.href}>
+              <li key={link.href} className={styles.drop} style={dropOrder(index + 1)}>
                 <a
                   href={link.href}
                   aria-current={index === 0 ? "page" : undefined}
@@ -73,10 +91,12 @@ export function Navbar() {
           </ul>
 
           <div className="hidden items-center gap-2 lg:flex">
-            <PillLink href="/register" variant="clear">
+            <PillLink href="/register" variant="clear" className={cn(styles.drop, "[--i:6]")}>
               Signup
             </PillLink>
-            <PillLink href="/login">Login</PillLink>
+            <PillLink href="/login" className={cn(styles.drop, "[--i:7]")}>
+              Login
+            </PillLink>
           </div>
 
           <button
@@ -86,7 +106,10 @@ export function Navbar() {
             aria-controls="lp2-mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((value) => !value)}
-            className="group flex size-12 items-center justify-center rounded-full text-black-500 transition-colors hover:bg-primary-50 lg:hidden"
+            className={cn(
+              styles.drop,
+              "group flex size-12 items-center justify-center rounded-full text-black-500 transition-colors [--i:1] hover:bg-primary-50 lg:hidden",
+            )}
           >
             <svg
               aria-hidden="true"
