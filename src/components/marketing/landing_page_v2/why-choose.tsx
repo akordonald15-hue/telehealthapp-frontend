@@ -215,7 +215,7 @@ function ConsultCard() {
 
 function TextCard({ title, copy, copyClassName }: { title: string; copy: string; copyClassName: string }) {
   return (
-    <article className="min-h-[280px] rounded-3xl bg-grey-50 px-6 pb-10 pt-10 sm:px-8 sm:pt-14 lg:min-h-[512px]">
+    <article className="rounded-3xl bg-grey-50 px-6 py-10 sm:px-8 sm:py-14">
       <h3 className={cn(CARD_TITLE, "text-black-500")}>{title}</h3>
       <p className={cn(BODY, "mt-6 text-grey-500", copyClassName)}>{copy}</p>
     </article>
