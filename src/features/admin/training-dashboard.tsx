@@ -133,8 +133,8 @@ export function TrainingDashboard() {
       <Metric label="Doctors" value={24} icon={Stethoscope} tone="cyan" />
       <Metric label="Nurses" value={16} icon={Home} tone="green" />
       <Metric label="Platform revenue" value={formatMoney(totalRevenue)} icon={Banknote} tone="green" />
-      <Metric label="Active consultations" value={12} icon={CalendarClock} />
-      <Metric label="Active homecare" value={8} icon={ClipboardList} tone="cyan" />
+      <Metric label="Active consultations" value={0} icon={CalendarClock} />
+      <Metric label="Active homecare" value={0} icon={ClipboardList} tone="cyan" />
       <Metric label="Provider earnings" value={formatMoney(cumulativeProviderEarnings)} icon={Activity} tone="amber" />
       <Metric label="Audit events" value={auditEvents.length} icon={ShieldCheck} tone="cyan" />
     </div>
