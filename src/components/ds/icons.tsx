@@ -114,3 +114,16 @@ export function UserIcon(props: IconProps) {
 export function LogOutIcon(props: IconProps) {
   return <Svg {...props}><path d="M14 17V19C14 20.1046 13.1046 21 12 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H12C13.1046 3 14 3.89543 14 5V7M18 9L21 12L18 15M21 12H11" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/></Svg>;
 }
+
+export function CancelIcon(props: IconProps) {
+  return <Svg {...props}><path d="M6.75827 17.2426L12.0009 12M12.0009 12L17.2435 6.75736M12.0009 12L6.75827 6.75736M12.0009 12L17.2435 17.2426" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/></Svg>;
+}
+
+/** Figma "check" (drawn at 40px with a 3px stroke; 1.8px here keeps the same weight at 24px). */
+export function CheckIcon(props: IconProps) {
+  return <Svg {...props}><path d="M5 13L9 17L19 7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/></Svg>;
+}
+
+export function SearchIcon(props: IconProps) {
+  return <Svg {...props}><path d="M17 17L21 21" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/> <path d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C13.213 19 15.2161 18.1015 16.6644 16.6493C18.1077 15.2022 19 13.2053 19 11Z" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/></Svg>;
+}

@@ -43,6 +43,7 @@ const pageTitles: Array<[string, string]> = [
   ["/refer", "Refer and Earn"],
   ["/profile", "Profile & Settings"],
   ["/home-care/book", "Find Care"],
+  ["/appointments/book", "Book Appointment"],
   ...myCareLinks.map((item) => [item.href, item.label] as [string, string]),
 ];
 
@@ -198,7 +199,7 @@ export function PatientTopBar({ unreadCount }: { unreadCount: number }) {
       <div className="flex items-center gap-4">
         {/* No search page exists yet: this opens doctor booking, where patients choose a doctor. */}
         <Link
-          href="/appointments"
+          href="/appointments/book"
           className="flex min-h-[52px] w-[350px] items-center gap-3 rounded-[8px] border-[1.5px] border-grey-200 bg-grey-50 px-3 py-3.5 font-manrope text-sm leading-4 text-grey-400 transition hover:border-grey-400 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus"
         >
           <StarIcon className="size-6 shrink-0" />

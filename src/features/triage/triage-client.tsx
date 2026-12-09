@@ -363,7 +363,7 @@ export function TriageClient() {
   }
 
   const nextStepLabel = bookingMode ? "Continue booking" : "Book a consultation";
-  const nextStepHref = sessionId ? `/appointments?triage_session=${sessionId}` : "/appointments";
+  const nextStepHref = sessionId ? `/appointments/book?triage_session=${sessionId}` : "/appointments/book";
   const pageDescription = bookingMode
     ? "Complete a fresh check-in for this doctor consultation."
     : "Start a new check-in whenever you are preparing for a consultation.";

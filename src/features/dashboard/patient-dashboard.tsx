@@ -175,7 +175,7 @@ function careItems(appointments: Appointment[], requests: HomeCareRequestListIte
       title: "Virtual consultation",
       reference: `${patientName} (me) - CTK - ${item.id}`,
       date: item.scheduled_at,
-      href: `/appointments/${item.id}`,
+      href: `/appointments?appointment=${item.id}`,
       pill: appointmentPill(item.status),
     })),
     ...requests.map((item) => ({
@@ -217,7 +217,7 @@ function homeCareActivity(item: HomeCareRequestListItem) {
 
 function activities(appointments: Appointment[], requests: HomeCareRequestListItem[]): Activity[] {
   return [
-    ...appointments.map((item) => ({ key: `a-${item.id}`, title: appointmentActivity(item), date: item.scheduled_at, href: `/appointments/${item.id}` })),
+    ...appointments.map((item) => ({ key: `a-${item.id}`, title: appointmentActivity(item), date: item.scheduled_at, href: `/appointments?appointment=${item.id}` })),
     ...requests.map((item) => ({ key: `h-${item.id}`, title: homeCareActivity(item), date: item.updated_at || item.created_at, href: `/home-care/requests/${item.id}` })),
   ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
@@ -500,12 +500,12 @@ export function PatientDashboard({ user }: { user: User }) {
             </div>
           )}
           {nextAppointment ? (
-            <Link href={`/appointments/${nextAppointment.id}`} className={buttonClassName({ variant: "primary" })}>
+            <Link href="/messages" className={buttonClassName({ variant: "primary" })}>
               <VideoCameraIcon />
               Join Consultation
             </Link>
           ) : (
-            <Link href="/appointments" className={buttonClassName({ variant: "primary" })}>
+            <Link href="/appointments/book" className={buttonClassName({ variant: "primary" })}>
               Book Consultation
             </Link>
           )}
@@ -565,7 +565,7 @@ export function PatientDashboard({ user }: { user: User }) {
             description="Speak with a verified doctor from wherever you are."
             meta="Available today - Avg. wait 25mins"
             action={
-              <Link href="/appointments" className={buttonClassName({ variant: "secondary", size: "compact", className: "w-fit" })}>
+              <Link href="/appointments/book" className={buttonClassName({ variant: "secondary", size: "compact", className: "w-fit" })}>
                 Book Consultation
                 <ArrowRightIcon className="size-6!" />
               </Link>
@@ -612,7 +612,7 @@ export function PatientDashboard({ user }: { user: User }) {
               {upcoming.slice(0, 3).map((item) => (
                 <li key={item.id}>
                   <Link
-                    href={`/appointments/${item.id}`}
+                    href={`/appointments?appointment=${item.id}`}
                     className="grid gap-3 rounded-[12px] border border-grey-200 bg-grey-50 p-3 transition hover:border-grey-400 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus"
                   >
                     <span className="flex items-center justify-between gap-3">

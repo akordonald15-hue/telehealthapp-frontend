@@ -1,5 +1,5 @@
-import { AppointmentsClient } from "@/features/appointments/appointments-client";
+import { AppointmentsRoute } from "@/features/appointments/appointments-route";
 
 export default function AppointmentsPage() {
-  return <AppointmentsClient />;
+  return <AppointmentsRoute />;
 }

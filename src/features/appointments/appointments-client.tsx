@@ -40,7 +40,7 @@ import { earliestConsultationSlot, hourlyConsultationSlots } from "./consultatio
 import { RepricingConsent, requiresRepricingConsent } from "@/features/referral-program/repricing-consent";
 import { useInvalidateReferralProgram } from "@/features/referral-program/use-referral-program";
 import { appointmentsApi, paymentsApi, profilesApi, triageApi } from "@/lib/api/endpoints";
-import { canRateAppointment, ConsultationReviewForm, ConsultationReviewSummary, DoctorPublicReviews } from "./consultation-review";
+import { DoctorPublicReviews } from "./consultation-review";
 import { useCurrentUser } from "@/lib/auth/use-auth";
 import { getFriendlyErrorMessage } from "@/lib/ui/error-copy";
 import type { Appointment, PatientProfile, Payment, ProviderDoctor, TriageConversationResult, TriageProcessingResponse, TriageSeverity } from "@/lib/types/backend";
@@ -180,27 +180,6 @@ function AssistantBubble({ speaker, children }: { speaker: "assistant" | "user";
         <span className="px-1 text-[11px] font-medium text-slate-400">Just now</span>
       </div>
     </div>
-  );
-}
-
-function PatientAppointmentCard({ appointment }: { appointment: Appointment }) {
-  const doctorName = appointment.doctor_profile?.display_name || "Caretekk doctor";
-
-  return (
-    <article className="rounded-[8px] border border-white/70 bg-white p-5 shadow-[0_20px_54px_-40px_rgba(15,23,42,0.38)]">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div className="min-w-0">
-          <p className="font-heading text-lg font-semibold text-[#1F2937]">{doctorName}</p>
-          <p className="mt-1 text-sm leading-6 text-slate-600">{formatAppointmentTime(appointment.scheduled_at)}</p>
-          {appointment.reason ? <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-600">{appointment.reason}</p> : null}
-        </div>
-        <StatusBadge value={appointment.status} />
-      </div>
-
-      {appointment.rating ? <ConsultationReviewSummary rating={appointment.rating} className="mt-4" /> : null}
-
-      {canRateAppointment(appointment) ? <ConsultationReviewForm appointmentId={appointment.id} className="mt-4" /> : null}
-    </article>
   );
 }
 
@@ -961,21 +940,7 @@ export function AppointmentsClient() {
         </Notice>
       )}
 
-      {user?.role === "patient" ? (
-        <DataList<Appointment>
-          data={appointments.data}
-          error={appointments.error}
-          isLoading={appointments.isLoading}
-          errorContext="appointments"
-          loadingLabel="Loading your consultations..."
-          emptyTitle="No consultations yet."
-          empty=""
-          onNext={appointments.data?.next ? () => setPage((current) => current + 1) : undefined}
-          onPrevious={appointments.data?.previous ? () => setPage((current) => Math.max(1, current - 1)) : undefined}
-          renderItem={(item) => <PatientAppointmentCard key={item.id} appointment={item} />}
-        />
-      ) : null}
-
+      {/* Patients see their appointments on /appointments (PatientAppointments); this page is booking only for them. */}
       {user?.role !== "patient" ? (
         <DataList<Appointment>
           data={appointments.data}

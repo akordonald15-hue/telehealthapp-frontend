@@ -3,9 +3,9 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 // Figma "DESIGN SYSTEM" → Button. Styles: primary = Filled, secondary = Outline, ghost = Clear.
-// `neutral` (grey outline, e.g. "View details") and `inverse` (white outline on dark surfaces)
-// are the variants used on the Figma app screens.
-type ButtonVariant = "primary" | "secondary" | "neutral" | "inverse" | "danger" | "ghost" | "dark";
+// `neutral` (grey outline, e.g. "View details"), `soft` (tinted fill, e.g. "Reschedule" / "Details" on
+// appointment cards) and `inverse` (white outline on dark surfaces) are the variants used on the Figma app screens.
+type ButtonVariant = "primary" | "secondary" | "neutral" | "soft" | "inverse" | "danger" | "ghost" | "dark";
 // Figma sizes: xs = Tiny (24px), sm = Small (32px), md = Large (48px), lg = Giant (56px).
 // `compact` is Figma's Medium (40px).
 type ButtonSize = "xs" | "sm" | "compact" | "md" | "lg";
@@ -33,6 +33,8 @@ const variantStyles: Record<ButtonVariant, string> = {
     "border-[1.5px] border-primary-500 bg-white text-primary-500 hover:bg-primary-50 active:bg-primary-200 disabled:border-grey-200 disabled:bg-white disabled:text-grey-400",
   neutral:
     "border-[1.5px] border-grey-200 bg-white text-primary-500 hover:border-grey-400 hover:bg-primary-50 active:bg-primary-200 disabled:text-grey-400",
+  soft:
+    "bg-primary-50 text-grey-500 hover:bg-primary-100 hover:text-primary-500 active:bg-primary-200 disabled:text-grey-400",
   inverse:
     "border-[1.5px] border-white text-white hover:bg-white/10 active:bg-white/20 disabled:border-white/40 disabled:text-white/40",
   ghost:

@@ -9,3 +9,4 @@ export { Field } from "./field";
 export * from "./icons";
 export { Input, PasswordInput, Select, Textarea } from "./input";
 export { ProgressBar } from "./progress-bar";
+export { Dialog } from "./dialog";

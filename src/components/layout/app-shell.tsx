@@ -57,7 +57,7 @@ const navItems: readonly NavItem[] = [
 const patientBottomNav = [
   { href: "/dashboard", label: "Home", icon: Home, primary: false },
   { href: "/messages", label: "Messages", icon: MessageSquare, primary: false },
-  { href: "/appointments", label: "Book Doctor", icon: Stethoscope, primary: true },
+  { href: "/appointments/book", label: "Book Doctor", icon: Stethoscope, primary: true },
   { href: "/appointments", label: "Appointments", icon: CalendarDays, primary: false },
   { href: "/profile", label: "Profile", icon: UserRound, primary: false },
 ] as const;

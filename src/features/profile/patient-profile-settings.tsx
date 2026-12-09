@@ -175,7 +175,7 @@ export function PatientProfileSettings({ user }: { user: User }) {
       profileFormDraft.clearDraft();
       await queryClient.invalidateQueries({ queryKey: ["profile", "me"] });
       // First-time completion takes the patient on to book, as before the redesign.
-      if (wasIncomplete && (updated as PatientProfile).profile_complete) router.push("/appointments?welcome=first");
+      if (wasIncomplete && (updated as PatientProfile).profile_complete) router.push("/appointments/book?welcome=first");
     },
   });
   const cancelProfileChanges = () => {
