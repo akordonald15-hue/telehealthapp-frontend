@@ -12,7 +12,7 @@ import { CONTAINER, PillLink } from "./ui";
 
 const linkColor = (index: number) => (index === 0 ? "text-[#1E40AF]" : "text-grey-500");
 
-// The three bars of the menu icon. When the button is expanded the outer two meet in the middle as an X.
+// The lines of the menu icon. When the button is expanded the outer two meet in the middle as an X.
 const BAR =
   "origin-center transition-[translate,rotate,scale,opacity] duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] [transform-box:fill-box] motion-reduce:transition-none";
 
@@ -108,9 +108,11 @@ export function Navbar() {
             onClick={() => setOpen((value) => !value)}
             className={cn(
               styles.drop,
-              "group flex size-12 items-center justify-center rounded-full text-black-500 transition-colors [--i:1] hover:bg-primary-50 lg:hidden",
+              "group flex size-12 items-center justify-center rounded-full bg-primary-50 text-primary-500 outline-none transition-[background-color,color,scale] duration-300 [--i:1] hover:bg-primary-100 active:scale-95 focus-visible:shadow-[0_0_0_3px_#AEB6FB] aria-expanded:bg-primary-500 aria-expanded:text-white motion-reduce:transition-none lg:hidden",
             )}
           >
+            {/* The middle line is a heartbeat, like the one in the Caretekk logo. It beats every few seconds while the
+                menu is closed; when it opens, the pulse flattens away and the outer lines cross into an X. */}
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -118,23 +120,16 @@ export function Navbar() {
               stroke="currentColor"
               strokeWidth={2}
               strokeLinecap="round"
+              strokeLinejoin="round"
               className="size-6"
             >
+              <path d="M4 6h16" className={cn(BAR, "group-aria-expanded:translate-y-[6px] group-aria-expanded:rotate-45")} />
               <path
-                d="M4 5h16"
-                className={cn(
-                  BAR,
-                  "group-aria-expanded:translate-y-[7px] group-aria-expanded:rotate-45 group-aria-expanded:scale-x-[1.054]",
-                )}
+                d="M3 12h5l1.5-3 3 6 1.5-3H21"
+                pathLength={1}
+                className={cn(BAR, styles.pulse, "group-aria-expanded:scale-x-0 group-aria-expanded:opacity-0")}
               />
-              <path d="M4 12h16" className={cn(BAR, "group-aria-expanded:scale-x-0 group-aria-expanded:opacity-0")} />
-              <path
-                d="M4 19h16"
-                className={cn(
-                  BAR,
-                  "group-aria-expanded:-translate-y-[7px] group-aria-expanded:-rotate-45 group-aria-expanded:scale-x-[1.054]",
-                )}
-              />
+              <path d="M4 18h16" className={cn(BAR, "group-aria-expanded:-translate-y-[6px] group-aria-expanded:-rotate-45")} />
             </svg>
           </button>
         </nav>
