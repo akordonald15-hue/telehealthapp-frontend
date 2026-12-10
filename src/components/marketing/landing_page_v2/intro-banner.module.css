@@ -1,0 +1,24 @@
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+[data-idle] .float {
+  animation-play-state: paused;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(var(--float, -12px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    animation: none;
+  }
+}

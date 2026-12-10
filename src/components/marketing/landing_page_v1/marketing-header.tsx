@@ -5,7 +5,7 @@ import gsap from "gsap";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { BrandLockup } from "@/components/brand/brand-lockup";
-import { ArrowLongRightIcon } from "@/components/marketing/marketing-icons";
+import { ArrowLongRightIcon } from "@/components/marketing/landing_page_v1/marketing-icons";
 import { marketingNavItems } from "@/features/marketing/data";
 
 gsap.registerPlugin(useGSAP);
