@@ -93,7 +93,9 @@ export function Footer() {
       </div>
 
       <hr className="mt-[57px] border-[#50555C]" />
-      <p className="px-5 pb-[55px] pt-[50px] text-center text-[18px] leading-6 font-medium">Copyright @ Caretekk.com</p>
+      <p className="px-5 pb-[55px] pt-[50px] text-center text-[18px] leading-6 font-medium">
+        © {new Date().getFullYear()} Caretekk Health Technologies Ltd. All rights reserved.
+      </p>
     </footer>
   );
 }
