@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArrowDownUp, ArrowLeft, EllipsisVertical, MessageSquareText, Share2, Star } from "lucide-react";
+import { ArrowDownUp, ArrowLeft, BadgeCheck, EllipsisVertical, MessageSquareText, Share2, ShieldCheck, Star, type LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { ChatThread, SwapChips, type ChatItem } from "./chat-animations";
@@ -213,11 +213,15 @@ function ConsultCard() {
   );
 }
 
-function TextCard({ title, copy, copyClassName }: { title: string; copy: string; copyClassName: string }) {
+function TextCard({ title, copy, copyClassName, Icon }: { title: string; copy: string; copyClassName: string; Icon: LucideIcon }) {
   return (
-    <article className="rounded-3xl bg-grey-50 px-6 py-10 sm:px-8 sm:py-14">
-      <h3 className={cn(CARD_TITLE, "text-black-500")}>{title}</h3>
-      <p className={cn(BODY, "mt-6 text-grey-500", copyClassName)}>{copy}</p>
+    // Compact below lg, where a short line of text in a wide padded box looked empty; the icon gives it weight there.
+    <article className="rounded-3xl bg-grey-50 p-6 sm:p-7 lg:px-8 lg:py-14">
+      <span aria-hidden="true" className="mb-4 flex size-11 items-center justify-center rounded-full bg-primary-50 text-primary-500 lg:hidden">
+        <Icon className="size-5" strokeWidth={1.75} />
+      </span>
+      <h3 className={cn(CARD_TITLE, "text-black-500 max-lg:text-[22px]!")}>{title}</h3>
+      <p className={cn(BODY, "mt-2 text-grey-500 max-lg:text-base! lg:mt-6", copyClassName)}>{copy}</p>
     </article>
   );
 }
@@ -241,13 +245,15 @@ export function WhyChoose() {
           <DashboardCard />
           <ConsultCard />
         </div>
-        <div className="grid gap-8 lg:grid-cols-[461fr_819fr]">
+        <div className="grid gap-4 max-lg:mx-auto max-lg:w-full max-lg:max-w-[640px] sm:grid-cols-2 sm:gap-6 lg:grid-cols-[461fr_819fr] lg:gap-8">
           <TextCard
+            Icon={ShieldCheck}
             title="Safety First"
             copy="Identity verification and strict clinical protocols on every visit."
             copyClassName="max-w-[405px]"
           />
           <TextCard
+            Icon={BadgeCheck}
             title="Vetted Professionals"
             copy="Licensed, credential-checked, and interviewed before joining Caretekk."
             copyClassName="max-w-[520px]"
