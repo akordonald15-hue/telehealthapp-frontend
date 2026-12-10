@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 // quick filters and a paged grid of doctors. "Connect Now" opens booking with that doctor chosen.
 // Adapted to what the API offers:
 // - Doctors have no individual fee; consultations are priced by the server from NGN 2,000.
-// - Nurses are booked through home care, so "Home Care Nurses" and "Home Visit" open that flow.
+// - Home care isn't live in the API yet, so "Home Care Nurses" and "Home Visit" are left out.
 // - There is no in-clinic option, so the "In Clinic" filter is left out.
 
 const TIME_ZONE = "Africa/Lagos";
@@ -240,12 +240,6 @@ export function FindCare() {
                 {name}
               </Chip>
             ))}
-            <Link
-              href="/home-care/book"
-              className="type-card-title inline-flex min-h-10 items-center justify-center rounded-[20px] bg-grey-50 px-[23px] py-2.5 text-grey-500 transition hover:bg-primary-50 hover:text-primary-500 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus"
-            >
-              Home Care Nurses
-            </Link>
           </div>
         </div>
         <div className="grid gap-3 border-t border-grey-200 pt-6 sm:flex sm:items-center sm:gap-5">
@@ -257,13 +251,6 @@ export function FindCare() {
             <FilterChip selected={verifiedOnly} onClick={() => change(setVerifiedOnly)(!verifiedOnly)}>
               Verified Only
             </FilterChip>
-            <Link
-              href="/home-care/book"
-              className="type-card-title inline-flex min-h-11 items-center gap-2 rounded-[20px] bg-grey-50 px-5 py-2.5 text-grey-500 transition hover:bg-primary-50 hover:text-primary-500 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus"
-            >
-              Home Visit
-              <ArrowRightIcon className="size-5" />
-            </Link>
           </div>
         </div>
       </section>
