@@ -2,6 +2,7 @@ import { Star } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { markRepeats, testimonialRows, type Testimonial } from "./content";
+import { CardSlider } from "./card-slider";
 import { Marquee } from "./marquee";
 import { CONTAINER, H3, ImageSlot, SECTION_GAP, SectionPill } from "./ui";
 
@@ -12,12 +13,16 @@ const rowSettings = [
 ];
 
 const rows = markRepeats(testimonialRows);
+const stories = rows.flat().filter((card) => !card.repeat).map((card) => card.item);
 
-function TestimonialCard({ testimonial, repeat }: { testimonial: Testimonial; repeat: boolean }) {
+function TestimonialCard({ testimonial, repeat, className }: { testimonial: Testimonial; repeat: boolean; className?: string }) {
   return (
     <li
       aria-hidden={repeat ? true : undefined}
-      className="flex w-[min(620px,100vw_-_2.5rem)] shrink-0 flex-col gap-6 rounded-3xl bg-white p-6 shadow-[0_10px_100px_0_rgb(0_0_0/0.05)]"
+      className={cn(
+        "flex w-[min(620px,100vw_-_2.5rem)] max-w-full shrink-0 flex-col gap-6 rounded-3xl bg-white p-6 shadow-[0_10px_100px_0_rgb(0_0_0/0.05)]",
+        className,
+      )}
     >
       <div className="flex items-center gap-4">
         <ImageSlot src={testimonial.avatar} sizes="56px" className="size-12 shrink-0 rounded-full sm:size-14" />
@@ -43,11 +48,19 @@ export function Testimonials() {
       <div className={cn(CONTAINER, "flex flex-col items-center gap-6 text-center")}>
         <SectionPill>Testimonials</SectionPill>
         <h2 id="lp2-testimonials-title" className={cn(H3, "text-black-500")}>
-          Real stories from our patience
+          Real stories from our patients
         </h2>
       </div>
 
-      <div className="mt-10 flex flex-col gap-6 lg:mt-[60px] lg:pb-[60px]">
+      {/* Phones and tablets step through the stories with arrows; desktop keeps the moving rows from the design. */}
+      <CardSlider label="Testimonials" className={cn(CONTAINER, "mt-10 lg:hidden")} trackClassName="gap-6">
+        {stories.map((story, storyIndex) => (
+          // The slider clips its edges, which would cut the wide soft shadow into a grey box.
+          <TestimonialCard key={storyIndex} testimonial={story} repeat={false} className="border border-grey-200 shadow-none!" />
+        ))}
+      </CardSlider>
+
+      <div className="mt-[60px] hidden flex-col gap-6 pb-[60px] lg:flex">
         {rows.map((row, index) => (
           <Marquee
             key={index}

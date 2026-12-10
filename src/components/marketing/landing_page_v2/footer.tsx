@@ -42,8 +42,8 @@ export function Footer() {
             />
           </Link>
           <p className={cn(BODY, "mt-5")}>
-            With caretekk you can find care solutions with a personal approach, clear communication, and a commitment to treating
-            every individual
+            Trusted digital healthcare for online doctor consultations, records, and follow-up care. Home visits are currently
+            available in Akwa Ibom State, Nigeria.
           </p>
           <ul className="mt-[33px] flex gap-4">
             {socialLinks.map((social) => {

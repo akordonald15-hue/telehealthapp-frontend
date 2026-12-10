@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, Maximize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 import { heroSlides, heroVideoCount, type HeroVideo } from "./content";
@@ -11,7 +11,6 @@ import { ImageSlot } from "./ui";
 
 const COUNT = heroSlides.length;
 const HALF = Math.floor(COUNT / 2);
-const SWIPE_THRESHOLD = 60;
 
 const wrap = (value: number, size: number) => ((value % size) + size) % size;
 
@@ -45,9 +44,9 @@ function ControlButton({ label, onClick, children }: { label: string; onClick: (
 
 const ICON = "size-4 sm:size-5";
 
-// A row under the video on phones. From sm up each button sits in the gap beside the video; its `left` is set where it is used.
+// Each button sits in the gap beside the centred video on every screen; its `left` is set where it is used.
 const ARROW =
-  "flex size-11 items-center justify-center rounded-full bg-white text-black-500 shadow-300 outline-none transition-[scale] duration-200 hover:scale-105 active:scale-95 focus-visible:shadow-[0_0_0_3px_#AEB6FB] motion-reduce:transition-none sm:absolute sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 lg:size-12";
+  "absolute top-1/2 z-10 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-black-500 shadow-300 outline-none transition-[scale] duration-200 hover:scale-105 active:scale-95 focus-visible:shadow-[0_0_0_3px_#AEB6FB] motion-reduce:transition-none sm:size-11 lg:size-12";
 const ARROW_ICON = "size-5 lg:size-6";
 
 export function HeroCarousel() {
@@ -62,7 +61,6 @@ export function HeroCarousel() {
   const pageLoaded = useSyncExternalStore(subscribeToPageLoad, isPageLoaded, isPageLoadedOnServer);
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const drag = useRef<{ pointerId: number; startX: number } | null>(null);
 
   const go = (step: 1 | -1) => {
     setPosition((current) => ({ index: current.index + step, previous: current.index }));
@@ -120,49 +118,22 @@ export function HeroCarousel() {
     setExpanded(null);
   };
 
-  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    // Capturing the pointer would swallow the buttons' clicks.
-    if ((event.target as Element).closest("button")) return;
-    drag.current = { pointerId: event.pointerId, startX: event.clientX };
-    event.currentTarget.setPointerCapture(event.pointerId);
-    event.currentTarget.dataset.dragging = "true";
-  };
-
-  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (drag.current?.pointerId !== event.pointerId) return;
-    event.currentTarget.style.setProperty("--drag", `${event.clientX - drag.current.startX}px`);
-  };
-
-  const endDrag = (event: PointerEvent<HTMLDivElement>, cancelled: boolean) => {
-    if (drag.current?.pointerId !== event.pointerId) return;
-    const distance = event.clientX - drag.current.startX;
-    drag.current = null;
-    delete event.currentTarget.dataset.dragging;
-    event.currentTarget.style.setProperty("--drag", "0px");
-    if (!cancelled && Math.abs(distance) > SWIPE_THRESHOLD) go(distance < 0 ? 1 : -1);
-  };
-
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowRight") go(1);
     if (event.key === "ArrowLeft") go(-1);
   };
 
   return (
-    <div onKeyDown={onKeyDown} className="relative mt-14 [--gap:16px] [--w:min(811px,78vw)] sm:[--gap:24px] lg:mt-[104px]">
+    <div onKeyDown={onKeyDown} className="relative mt-10 [--gap:12px] [--h:calc(var(--w)*5/4)] [--w:72vw] sm:mt-14 sm:[--gap:24px] sm:[--h:calc(var(--w)*3/4)] sm:[--w:min(560px,70vw)] lg:mt-[104px] lg:[--h:calc(var(--w)*414/811)] lg:[--w:min(811px,62vw)]">
       <div
         ref={rootRef}
         role="region"
         aria-roledescription="carousel"
         aria-label="Caretekk videos"
         tabIndex={0}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={(event) => endDrag(event, false)}
-        onPointerCancel={(event) => endDrag(event, true)}
-        className="group relative h-[calc(var(--w)*414/811)] cursor-grab touch-pan-y overflow-hidden select-none focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-primary-500 data-[dragging=true]:cursor-grabbing"
+        className="relative h-[var(--h)] overflow-hidden select-none focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-primary-500"
       >
-        {/* Screen readers take over swipes and arrow keys, so they hear the position here and use the arrow buttons below. */}
+        {/* Screen readers hear the position here and use the arrow buttons. */}
         <p aria-live="polite" aria-atomic="true" className="sr-only">
           {`Video ${wrap(index, heroVideoCount) + 1} of ${heroVideoCount}: ${heroSlides[wrap(index, COUNT)].title}`}
         </p>
@@ -180,16 +151,16 @@ export function HeroCarousel() {
               className={cn(
                 "absolute left-1/2 top-0 h-full w-[var(--w)] overflow-hidden rounded-2xl",
                 !wrapped &&
-                  "transition-transform duration-500 ease-out group-data-[dragging=true]:transition-none motion-reduce:transition-none",
+                  "transition-transform duration-500 ease-out motion-reduce:transition-none",
               )}
               style={{
-                transform: `translateX(calc(-50% + var(--drag, 0px) + ${offset} * (var(--w) + var(--gap))))`,
+                transform: `translateX(calc(-50% + ${offset} * (var(--w) + var(--gap))))`,
               }}
             >
               <ImageSlot
                 src={slide.slide}
                 tone="dark"
-                sizes="(min-width: 1040px) 811px, 78vw"
+                sizes="(min-width: 1308px) 811px, (min-width: 1024px) 62vw, 72vw"
                 priority={Math.abs(offsetFrom(slideIndex, 0)) <= 1}
                 className="pointer-events-none absolute inset-0"
               />
@@ -267,12 +238,13 @@ export function HeroCarousel() {
         })}
       </div>
 
-      <div className="mt-5 flex justify-center gap-3 sm:mt-0">
+      {/* Covers only the slide row, so the arrows centre on the video rather than on the row plus the dots. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[var(--h)] *:pointer-events-auto">
         <button
           type="button"
           aria-label="Previous video"
           onClick={() => go(-1)}
-          className={cn(ARROW, "sm:left-[calc(50%_-_(var(--w)_+_var(--gap))_/_2)]")}
+          className={cn(ARROW, "left-[calc(50%_-_(var(--w)_+_var(--gap))_/_2)]")}
         >
           <ChevronLeft aria-hidden="true" className={ARROW_ICON} />
         </button>
@@ -280,10 +252,22 @@ export function HeroCarousel() {
           type="button"
           aria-label="Next video"
           onClick={() => go(1)}
-          className={cn(ARROW, "sm:left-[calc(50%_+_(var(--w)_+_var(--gap))_/_2)]")}
+          className={cn(ARROW, "left-[calc(50%_+_(var(--w)_+_var(--gap))_/_2)]")}
         >
           <ChevronRight aria-hidden="true" className={ARROW_ICON} />
         </button>
+      </div>
+
+      <div className="mt-5 flex justify-center gap-2" aria-hidden="true">
+        {Array.from({ length: heroVideoCount }, (_, dot) => (
+          <span
+            key={dot}
+            className={cn(
+              "h-2 rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none",
+              wrap(index, heroVideoCount) === dot ? "w-6 bg-primary-500" : "w-2 bg-primary-500/25",
+            )}
+          />
+        ))}
       </div>
 
       <HeroVideoDialog video={expanded?.video ?? null} startAt={expanded?.startAt ?? 0} onClose={closeExpanded} />

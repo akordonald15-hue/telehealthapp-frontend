@@ -3,6 +3,7 @@ import { Ellipsis, Timer } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { campaignRows, markRepeats, type CampaignPost } from "./content";
+import { CardSlider } from "./card-slider";
 import { Marquee } from "./marquee";
 import { Accent, CONTAINER, ImageSlot, SECTION_GAP, SectionHeader } from "./ui";
 
@@ -12,6 +13,7 @@ const rowSettings = [
 ];
 
 const rows = markRepeats(campaignRows);
+const posts = rows.flat().filter((card) => !card.repeat).map((card) => card.item);
 
 function PostCard({ post, repeat }: { post: CampaignPost; repeat: boolean }) {
   return (
@@ -59,7 +61,7 @@ export function Campaigns() {
           pill="See what we have done"
           title={
             <>
-              See how we’ve help <Accent>the people and community</Accent> in real time
+              See how we’ve helped <Accent>the people and community</Accent> in real time
             </>
           }
           description="Below are the campaigns and programmes we have done to better the health of the people"
@@ -67,7 +69,14 @@ export function Campaigns() {
         />
       </div>
 
-      <div className="mt-10 flex flex-col gap-10 lg:mt-[59px] lg:pb-10">
+      {/* Phones and tablets step through the posts with arrows; desktop keeps the moving rows from the design. */}
+      <CardSlider label="Campaign posts" className={cn(CONTAINER, "mt-10 lg:hidden")} trackClassName="gap-6">
+        {posts.map((post, postIndex) => (
+          <PostCard key={postIndex} post={post} repeat={false} />
+        ))}
+      </CardSlider>
+
+      <div className="mt-[59px] hidden flex-col gap-10 pb-10 lg:flex">
         {rows.map((row, index) => (
           <Marquee
             key={index}

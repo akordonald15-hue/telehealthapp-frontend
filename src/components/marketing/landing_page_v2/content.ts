@@ -36,12 +36,10 @@ export const images = {
     worldPolioDay: "/img/landing-v2/campaigns/world-polio-day.webp",
   },
   testimonials: {
-    crystalMaiden: "/img/landing-v2/testimonials/crystal-maiden.webp",
     amaraJohnson: "/img/landing-v2/testimonials/amara-johnson.webp",
     sarahBenson: "/img/landing-v2/testimonials/sarah-benson.webp",
     jamesWilliams: "/img/landing-v2/testimonials/james-williams.webp",
     gregUdo: "/img/landing-v2/testimonials/greg-udo.webp",
-    sarahBensonAlt: "/img/landing-v2/testimonials/sarah-benson-2.webp",
   },
   appCta: {
     photo: "/img/landing-v2/app-cta/hands.webp",
@@ -80,21 +78,18 @@ export const navLinks = [
 export const steps = [
   {
     title: "Create your account",
-    description: "Start by downloading and signing into the app",
+    description: "Start with your email and move through a guided onboarding flow built around trust.",
     descriptionClassName: "max-w-[310px]",
-    tone: "green",
   },
   {
-    title: "Verify your Identity",
-    description: "Upload any of your ID to be able to identify your identity",
+    title: "Confirm your email",
+    description: "Verify your account with a 6-digit code before you continue into care.",
     descriptionClassName: "max-w-[366px]",
-    tone: "yellow",
   },
   {
-    title: "Choose your path",
-    description: "You can then proceed to book or schedule for your appointment",
+    title: "Choose your care path",
+    description: "Book a doctor, request a nurse, or start your care check-in with confidence.",
     descriptionClassName: "max-w-[366px]",
-    tone: "blue",
   },
 ] as const;
 
@@ -168,14 +163,6 @@ export type Testimonial = {
   quote: string;
 };
 
-const crystalMaiden: Testimonial = {
-  name: "Crystal Maiden",
-  detail: "UIUX Designer",
-  avatar: images.testimonials.crystalMaiden,
-  quote:
-    "My dad doesn't like going to the hospital, so having a nurse attend to him at home was very convenient. Very nice platform. The doctor was patient with all my plenty questions.",
-};
-
 const amaraJohnson: Testimonial = {
   name: "Amara Johnson",
   detail: "Eket, Akwa Ibom",
@@ -207,22 +194,11 @@ const gregUdo: Testimonial = {
   quote: "Honestly this is something we need more of in Nigeria. Not every time somebody will be running to the hospital.",
 };
 
-const jamesWilliamsAlt: Testimonial = {
-  ...jamesWilliams,
-  quote: "My dad doesn't like going to the hospital, so having a nurse attend to him at home was very convenient.",
-};
-
-const sarahBensonAlt: Testimonial = {
-  name: "Sarah Benson",
-  detail: "Ikot Ekpene, Akwa Ibom",
-  avatar: images.testimonials.sarahBensonAlt,
-  quote: "I love how convenient this is. Especially for working people who hardly have time.",
-};
-
+// Only named patients with a location are shown. Each row holds three cards so the moving rows stay full.
 export const testimonialRows: Testimonial[][] = [
-  [crystalMaiden, amaraJohnson, sarahBenson],
-  [jamesWilliams, gregUdo, jamesWilliamsAlt, sarahBensonAlt],
-  [crystalMaiden, amaraJohnson, sarahBenson],
+  [amaraJohnson, sarahBenson, gregUdo],
+  [jamesWilliams, gregUdo, amaraJohnson],
+  [sarahBenson, jamesWilliams, amaraJohnson],
 ];
 
 export const footerColumns = [
@@ -232,15 +208,16 @@ export const footerColumns = [
       { label: "Why choose us", href: "#why-caretekk" },
       { label: "How to get started", href: "#how-it-works" },
       { label: "What we have done", href: "#campaigns" },
-      { label: "Testimony", href: "#testimonials" },
+      { label: "Testimonials", href: "#testimonials" },
       { label: "FAQ", href: "#faq" },
+      { label: "Contact Us", href: `mailto:${BRAND_SUPPORT_EMAIL}` },
     ],
   },
   {
     title: "Legal",
     links: [
-      { label: "Terms", href: "#" },
-      { label: "Privacy", href: "/privacy/advertising" },
+      // There is no terms page yet, so only the advertising privacy notice is linked, as on the live site.
+      { label: "Advertising privacy and preferences", href: "/privacy/advertising" },
     ],
   },
 ];

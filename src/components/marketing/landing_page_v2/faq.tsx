@@ -24,7 +24,7 @@ export function Faq() {
             <Accent>We’ve got you covered</Accent>
           </h2>
           <p className={cn(BODY, "max-w-[484px] text-grey-500")}>
-            From signing up to booking an appointment Caretekk got you covered
+            From signing up to booking an appointment, Caretekk has you covered
           </p>
         </div>
       </div>

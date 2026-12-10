@@ -20,23 +20,26 @@ export function Hero() {
             ))}
           </div>
           <p className="font-manrope text-[length:calc(var(--k)*12)] leading-5 font-medium whitespace-nowrap text-white">
-            Trusted by thousands of Doctors
+            Trusted Digital Healthcare
           </p>
         </div>
 
         <div className="flex flex-col items-center gap-4 lg:gap-[34px]">
           <h1 id="lp2-hero-title" className={cn(H1, "max-w-[796px] text-black")}>
-            Get the Doctor’s opinion without the waiting room
+            Get a Doctor’s opinion, without the waiting room
           </h1>
           <p className={cn(BODY, "max-w-[685px] text-grey-500 contrast-more:text-grey-700")}>
             Online doctor consultations from ₦2,000 where applicable. Book immediately, subject to available appointment
-            slots.
+            slots. Book in-home care from ₦5,000, currently available in Akwa Ibom State, Nigeria.
           </p>
         </div>
 
-        <PillLink href="/register" className="lg:mt-[10px]">
-          Book a Doctor
-        </PillLink>
+        <div className="flex flex-wrap justify-center gap-3 lg:mt-[10px]">
+          <PillLink href="/register">Talk to a Doctor</PillLink>
+          <PillLink href="/register" variant="clear" className="border-[1.5px] border-primary-500">
+            Book Homecare
+          </PillLink>
+        </div>
       </div>
 
       <HeroCarousel />

@@ -1,5 +1,6 @@
 import { AppCta } from "./app-cta";
 import { Campaigns } from "./campaigns";
+import { Doctors, Technology } from "./doctors";
 import { Faq } from "./faq";
 import { Footer } from "./footer";
 import { Hero } from "./hero";
@@ -9,6 +10,7 @@ import { LoadImagesEarly } from "./load-images-early";
 import { Navbar } from "./navbar";
 import { PauseOffscreenLoops } from "./pause-offscreen-loops";
 import { ScrollToTop } from "./scroll-to-top";
+import { PlatformHighlights, Services } from "./services";
 import { Steps } from "./steps";
 import { Testimonials } from "./testimonials";
 import { WhyChoose } from "./why-choose";
@@ -27,8 +29,12 @@ export function LandingPageV2() {
       <main id="main-content" tabIndex={-1} className="outline-none">
         <Hero />
         <IntroBanner />
+        <PlatformHighlights />
         <WhyChoose />
+        <Services />
         <Steps />
+        <Technology />
+        <Doctors />
         <HowWeCanHelp />
         <Campaigns />
         <Testimonials />

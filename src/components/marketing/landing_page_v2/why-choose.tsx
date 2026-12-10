@@ -54,7 +54,7 @@ function DashboardMock() {
           className="flex items-center bg-primary-500 text-white"
           style={{ ...type(12, 16), height: u(32), paddingInline: u(20), borderRadius: u(8) }}
         >
-          Add Patience
+          Add Patient
         </span>
       </div>
 
@@ -85,7 +85,7 @@ function DashboardMock() {
         >
           <Star className="shrink-0 text-black-500" strokeWidth={1.5} style={size(24, 24)} />
           <span className="truncate font-manrope font-normal text-grey-400" style={type(14, 16)}>
-            Search names, Patience, HMOs.....
+            Search names, patients, HMOs...
           </span>
         </div>
         <div
@@ -206,7 +206,7 @@ function ConsultCard() {
         </span>
         <div>
           <h3 className="font-manrope text-[20px] leading-[1.5] font-bold text-white">Book and chat with doctors in minutes</h3>
-          <p className={cn(BODY, "text-[#EFF6FF]")}>Consult a licensed doctor virtually in minutes, from nigerian</p>
+          <p className={cn(BODY, "text-[#EFF6FF]")}>Consult a licensed doctor online, from anywhere in Nigeria</p>
         </div>
       </div>
     </article>
@@ -233,7 +233,7 @@ export function WhyChoose() {
             A Better <Accent>place to get care</Accent> that puts your family first
           </>
         }
-        description="With caretekk you can find care solutions with a personal approach, clear communication, and a commitment to treating every individual"
+        description="With Caretekk you can find care solutions with a personal approach, clear communication, and a commitment to treating every individual"
       />
 
       <div className="mt-10 flex flex-col gap-8 lg:mt-[59px]">

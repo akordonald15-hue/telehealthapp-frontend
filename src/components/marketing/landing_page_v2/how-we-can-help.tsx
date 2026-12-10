@@ -6,7 +6,7 @@ const RING = "absolute rounded-[50%] border-[#DBEAFE]";
 
 export function HowWeCanHelp() {
   return (
-    <section id="services" aria-labelledby="lp2-help-title" className={cn(SECTION_GAP, "relative scroll-mt-6 overflow-hidden bg-info-50")}>
+    <section id="get-started" aria-labelledby="lp2-help-title" className={cn(SECTION_GAP, "relative scroll-mt-6 overflow-hidden bg-info-50")}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-[1512px] -translate-x-1/2 lg:block">
         <span className={cn(RING, "-left-[120px] -top-[281px] h-[450px] w-[659px] border-[40px]")} />
         <span className={cn(RING, "left-[784px] top-[479px] h-[676px] w-[990px] -rotate-[47.97deg] border-[86px]")} />
