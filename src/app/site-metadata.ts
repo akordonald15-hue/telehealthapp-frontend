@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 
+import { PUBLIC_ORIGIN } from "@/features/advertising/policy";
 import { BRAND_NAME } from "@/lib/brand";
 
 // Shared by both root layouts.
 export const siteMetadata: Metadata = {
+  // Lets pages give canonical and share-image URLs as paths.
+  metadataBase: new URL(PUBLIC_ORIGIN),
   title: `${BRAND_NAME} | Trusted Telehealth And Home Care`,
   description: `Book online appointments, message your care team, and manage records with ${BRAND_NAME}. Online consultations are subject to practitioner eligibility, applicable regulations, and appointment availability. Home visits are currently available in Akwa Ibom State, Nigeria.`,
   manifest: "/manifest.webmanifest",
