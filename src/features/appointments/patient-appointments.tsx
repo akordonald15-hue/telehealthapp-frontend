@@ -26,6 +26,8 @@ import { getFriendlyErrorMessage } from "@/lib/ui/error-copy";
 import type { Appointment, AppointmentStatus, Payment, ProviderDoctor } from "@/lib/types/backend";
 import { cn } from "@/lib/utils";
 
+import { DoctorAvatar, doctorTitle, IconTile, Skeleton, StatCard } from "@/features/patient/blocks";
+
 import { hourlyConsultationSlots } from "./consultation-slots";
 import { canRateAppointment, ConsultationReviewForm, ConsultationReviewSummary } from "./consultation-review";
 
@@ -85,19 +87,7 @@ function reference(item: Appointment) {
 }
 
 function doctorName(item: Appointment) {
-  const name = item.doctor_profile?.display_name?.trim();
-  if (!name) return "Caretekk doctor";
-  return /^dr\.?\s/i.test(name) ? name : `Dr. ${name}`;
-}
-
-function initials(name: string) {
-  return name
-    .replace(/^dr\.?\s+/i, "")
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
+  return doctorTitle(item.doctor_profile?.display_name);
 }
 
 // ---------- status ----------
@@ -212,55 +202,6 @@ function downloadIcs(item: Appointment) {
 
 // ---------- building blocks ----------
 
-function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse rounded-[12px] bg-grey-100", className)} />;
-}
-
-const tileTones = {
-  primary: "bg-primary-50 text-primary-500",
-  warning: "bg-warning-50 text-warning-500",
-  danger: "bg-danger-500/30 text-danger-500",
-  info: "bg-info-100 text-primary-500",
-};
-
-function IconTile({ icon: Icon, tone }: { icon: React.ComponentType<{ className?: string }>; tone: keyof typeof tileTones }) {
-  return (
-    <span className={cn("flex size-[52px] shrink-0 items-center justify-center rounded-[8px]", tileTones[tone])}>
-      <Icon className="size-6" />
-    </span>
-  );
-}
-
-function StatCard({ icon, tone, label, value, loading }: { icon: React.ComponentType<{ className?: string }>; tone: keyof typeof tileTones; label: string; value: number; loading: boolean }) {
-  return (
-    <div className="flex items-center gap-4 rounded-[20px] border border-grey-200 bg-white px-[29px] py-[33px]">
-      <IconTile icon={icon} tone={tone} />
-      <div className="grid gap-2">
-        <p className="type-input-text text-grey-500">{label}</p>
-        {loading ? <Skeleton className="h-7 w-10" /> : <p className="type-page-title text-black-500">{value}</p>}
-      </div>
-    </div>
-  );
-}
-
-function Avatar({ name, doctor }: { name: string; doctor?: ProviderDoctor }) {
-  return (
-    <span className="relative size-[66px] shrink-0">
-      {doctor?.profile_image_url ? (
-        // eslint-disable-next-line @next/next/no-img-element -- provider images come from the API's own storage
-        <img src={doctor.profile_image_url} alt="" className="size-[65px] rounded-full object-cover" />
-      ) : (
-        <span className="flex size-[65px] items-center justify-center rounded-full bg-primary-100 font-manrope text-lg font-bold text-primary-500" aria-hidden="true">
-          {initials(name)}
-        </span>
-      )}
-      <span className="absolute -bottom-0.5 -right-0.5 flex size-6 items-center justify-center rounded-[8px] border-2 border-white bg-success-500 text-white">
-        <CheckIcon className="size-4" />
-      </span>
-    </span>
-  );
-}
-
 function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div className="grid content-start gap-[5px]">
@@ -333,7 +274,7 @@ function AppointmentCard({
       <div className="grid gap-[34px]">
         <div className="flex flex-col-reverse items-start gap-4 sm:flex-row sm:justify-between">
           <div className="flex min-w-0 items-center gap-5 sm:gap-[29px]">
-            <Avatar name={name} doctor={doctor} />
+            <DoctorAvatar name={name} imageUrl={doctor?.profile_image_url} />
             <div className="grid min-w-0 gap-3">
               <div className="grid justify-items-start gap-[9px]">
                 <h3 className="type-section-heading truncate text-black">{name}</h3>
