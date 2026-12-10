@@ -42,6 +42,7 @@ const pageTitles: Array<[string, string]> = [
   ["/messages", "Messages"],
   ["/refer", "Refer and Earn"],
   ["/profile", "Profile & Settings"],
+  ["/find-care", "Find care"],
   ["/home-care/book", "Find Care"],
   ["/appointments/book", "Book Appointment"],
   ...myCareLinks.map((item) => [item.href, item.label] as [string, string]),
@@ -99,7 +100,7 @@ export function PatientSidebar({ user, unreadCount, location }: { user: User; un
       <div className="mt-6 grid gap-6 px-4">
         <NavGroup title="Main menu">
           <NavItem href="/dashboard" label="Dashboard" icon={ViewGridIcon} active={isActive(pathname, "/dashboard")} />
-          <NavItem href="/home-care/book" label="Find Care" icon={HealthShieldIcon} active={isActive(pathname, "/home-care/book")} />
+          <NavItem href="/find-care" label="Find Care" icon={HealthShieldIcon} active={isActive(pathname, "/find-care") || isActive(pathname, "/home-care/book")} />
           <div>
             <button
               type="button"

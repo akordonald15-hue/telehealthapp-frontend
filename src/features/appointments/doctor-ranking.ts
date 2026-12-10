@@ -6,6 +6,16 @@ export function isExcludedDoctorId(id: number) {
   return excludedDoctorIds.has(id);
 }
 
+const hiddenDoctorNameMarkers = ["test doctor", "doctor smoke invite", "dr no phone smoke", "dr triumoh", "triumoh", "doctor donald ak", "donald ak", "dr ak", "doctor ak"];
+export function shouldHideDoctorFromPatientRecommendations(doctor: ProviderDoctor) {
+  const normalized = doctor.display_name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return hiddenDoctorNameMarkers.some((marker) => normalized.includes(marker));
+}
+
 function normalize(value: string) {
   return value.toLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
 }

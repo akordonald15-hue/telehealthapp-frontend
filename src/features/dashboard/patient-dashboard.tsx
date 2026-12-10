@@ -557,7 +557,7 @@ export function PatientDashboard({ user }: { user: User }) {
         <ArrowRightIcon className="size-6 shrink-0 text-primary-500" />
       </Link>
 
-      <Panel id="find-care" title="Find care" action={{ href: "/home-care/book", label: "All services" }} bodyClassName="p-6 pt-8">
+      <Panel id="find-care" title="Find care" action={{ href: "/find-care", label: "All services" }} bodyClassName="p-6 pt-8">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-6">
           <ServiceCard
             icon={GoogleDocsIcon}

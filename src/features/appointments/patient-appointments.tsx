@@ -24,9 +24,8 @@ import { lagosCalendarDate, lagosSelectionToInstant } from "@/lib/appointment-ti
 import { appointmentsApi, paymentsApi } from "@/lib/api/endpoints";
 import { getFriendlyErrorMessage } from "@/lib/ui/error-copy";
 import type { Appointment, AppointmentStatus, Payment, ProviderDoctor } from "@/lib/types/backend";
-import { cn } from "@/lib/utils";
 
-import { DoctorAvatar, doctorTitle, IconTile, Skeleton, StatCard } from "@/features/patient/blocks";
+import { Chip, DoctorAvatar, doctorTitle, FilterChip, IconTile, Skeleton, StatCard } from "@/features/patient/blocks";
 
 import { hourlyConsultationSlots } from "./consultation-slots";
 import { canRateAppointment, ConsultationReviewForm, ConsultationReviewSummary } from "./consultation-review";
@@ -208,44 +207,6 @@ function Fact({ label, value }: { label: string; value: string }) {
       <dt className="type-helper-text text-black-500">{label}</dt>
       <dd className="font-manrope text-sm leading-4 text-grey-400">{value}</dd>
     </div>
-  );
-}
-
-function Chip({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={selected}
-      onClick={onClick}
-      className={cn(
-        "type-card-title inline-flex min-h-10 items-center justify-center rounded-[20px] px-[23px] py-2.5 transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus",
-        selected ? "bg-primary-500 text-white" : "bg-grey-50 text-grey-500 hover:bg-primary-50 hover:text-primary-500",
-      )}
-    >
-      {children}
-    </button>
-  );
-}
-
-function FilterChip({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={selected}
-      onClick={onClick}
-      className="type-card-title inline-flex min-h-11 items-center gap-[15px] rounded-[20px] bg-grey-50 py-2.5 pl-[18px] pr-5 text-grey-500 transition hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus"
-    >
-      <span
-        aria-hidden="true"
-        className={cn(
-          "flex size-6 items-center justify-center rounded-[8px] text-white",
-          selected ? "bg-primary-500" : "border-[1.5px] border-grey-400",
-        )}
-      >
-        {selected ? <CheckIcon className="size-4" /> : null}
-      </span>
-      {children}
-    </button>
   );
 }
 

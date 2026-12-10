@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { doctorMatchesSpecialty, isExcludedDoctorId, sortRecommendedDoctors } from "./doctor-ranking";
+import { doctorMatchesSpecialty, isExcludedDoctorId, shouldHideDoctorFromPatientRecommendations, sortRecommendedDoctors } from "./doctor-ranking";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -56,7 +56,6 @@ type TriageResultData = TriageConversationResult | TriageProcessingResponse;
 type ConsultationTimingMode = "now" | "later";
 const MANUAL_PAYMENT_WAITING_STATUSES = new Set(["awaiting_transfer", "transfer_submitted", "awaiting_manual_verification"]);
 const symptomQuickReplies = ["Headache", "Fever", "Cough", "Stomach pain"];
-const hiddenDoctorNameMarkers = ["test doctor", "doctor smoke invite", "dr no phone smoke", "dr triumoh", "triumoh", "doctor donald ak", "donald ak", "dr ak", "doctor ak"];
 const severityOptions: Array<{ value: TriageSeverity; label: string }> = [
   { value: "mild", label: "Mild" },
   { value: "moderate", label: "Moderate" },
@@ -127,15 +126,6 @@ function initials(name: string) {
 
 function oneLineBio(doctor: ProviderDoctor) {
   return doctor.bio?.trim() || "Available for secure online consultation today.";
-}
-
-function shouldHideDoctorFromPatientRecommendations(doctor: ProviderDoctor) {
-  const normalized = doctor.display_name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  return hiddenDoctorNameMarkers.some((marker) => normalized.includes(marker));
 }
 
 function addDays(date: Date, days: number) {
@@ -341,6 +331,12 @@ export function AppointmentsClient() {
     () => sortRecommendedDoctors((availableDoctors.data?.results ?? []).filter((doctor) => !shouldHideDoctorFromPatientRecommendations(doctor)), suggestedSpecialty, effectiveTriageSessionId ?? 0),
     [availableDoctors.data?.results, suggestedSpecialty, effectiveTriageSessionId],
   );
+  // Find care links here with ?doctor=ID: that doctor is chosen for the patient and the symptom chat is skipped.
+  const doctorParam = Number(searchParams.get("doctor"));
+  const requestedDoctorId = Number.isInteger(doctorParam) && doctorParam > 0 ? doctorParam : null;
+  const requestedDoctor = requestedDoctorId ? doctorItems.find((doctor) => doctor.id === requestedDoctorId) ?? null : null;
+  const requestedDoctorPending = Boolean(requestedDoctorId && (!availableDoctors.isFetched || !patientProfile.isFetched || (requestedDoctor && !profileIncomplete && !promotion.selectionLocked)));
+  const requestedDoctorHandledRef = useRef(false);
   const selectedDoctorLive = selectedDoctor && !isExcludedDoctorId(selectedDoctor.id)
     ? doctorItems.find((doctor) => doctor.id === selectedDoctor.id) ?? (availableDoctors.isSuccess ? null : selectedDoctor)
     : null;
@@ -537,11 +533,26 @@ export function AppointmentsClient() {
   }, [aiFinished, aiSessionId]);
 
   useEffect(() => {
-    if (!welcomeAccepted || user?.role !== "patient" || profileIncomplete || triageSessionId || aiSessionId || selectedDoctor || startAiSession.isPending) {
+    if (!welcomeAccepted || user?.role !== "patient" || profileIncomplete || triageSessionId || aiSessionId || selectedDoctor || requestedDoctorPending || startAiSession.isPending) {
       return;
     }
     startAiSession.mutate();
-  }, [aiSessionId, profileIncomplete, selectedDoctor, startAiSession, triageSessionId, user?.role, welcomeAccepted]);
+  }, [aiSessionId, profileIncomplete, requestedDoctorPending, selectedDoctor, startAiSession, triageSessionId, user?.role, welcomeAccepted]);
+
+  useEffect(() => {
+    // Wait for the profile too: a patient with an incomplete profile stays on the page that asks them to finish it.
+    if (requestedDoctorHandledRef.current || !requestedDoctor || !patientProfile.isFetched || profileIncomplete || selectedDoctor) return;
+    if (promotion.selectionLocked || (promotion.enabled && requestedDoctor.availability_status === "unavailable")) return;
+    const timer = window.setTimeout(() => {
+      requestedDoctorHandledRef.current = true;
+      setSelectedDoctor(requestedDoctor);
+      setTimingMode(null);
+      setSelectedSlotHour(null);
+      form.setValue("doctor", requestedDoctor.id, { shouldValidate: true });
+      setScheduleSheetOpen(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [form, patientProfile.isFetched, profileIncomplete, promotion.enabled, promotion.selectionLocked, requestedDoctor, selectedDoctor]);
 
   useEffect(() => {
     if (!aiFinished || recommendationOpenedRef.current || selectedDoctor) {
