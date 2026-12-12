@@ -42,6 +42,7 @@ const pageTitles: Array<[string, string]> = [
   ["/messages", "Messages"],
   ["/refer", "Refer and Earn"],
   ["/profile", "Profile & Settings"],
+  ["/find-care/book", "Book consultation"],
   ["/find-care", "Find care"],
   ["/home-care/book", "Find Care"],
   ["/appointments/book", "Book Appointment"],

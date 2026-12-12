@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 
 import { ArrowRightIcon, Button, buttonClassName, Input, NavArrowRightIcon, Pill, SearchIcon } from "@/components/ds";
 import { shouldHideDoctorFromPatientRecommendations, sortRecommendedDoctors } from "@/features/appointments/doctor-ranking";
+import { bookingHref, CONSULTATION_FROM, dateKey, dayTimeLabel } from "./booking-utils";
 import { Chip, DoctorAvatar, doctorTitle, FilterChip, Skeleton } from "@/features/patient/blocks";
 import { appointmentsApi } from "@/lib/api/endpoints";
 import { getFriendlyErrorMessage } from "@/lib/ui/error-copy";
@@ -19,34 +20,18 @@ import { cn } from "@/lib/utils";
 // - Home care isn't live in the API yet, so "Home Care Nurses" and "Home Visit" are left out.
 // - There is no in-clinic option, so the "In Clinic" filter is left out.
 
-const TIME_ZONE = "Africa/Lagos";
 const PAGE_SIZE = 4;
 const ALL = "all";
-
-function dateKey(value: Date | string) {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(value));
-}
-
-function clock(value: string) {
-  return new Intl.DateTimeFormat("en-US", { timeZone: TIME_ZONE, hour: "numeric", minute: "2-digit", hour12: true })
-    .format(new Date(value))
-    .replace(/\s/g, "");
-}
 
 export function isAvailableToday(doctor: ProviderDoctor, now = new Date()) {
   if (doctor.availability_status === "available") return true;
   return Boolean(doctor.next_available_time && dateKey(doctor.next_available_time) === dateKey(now));
 }
 
-/** "Available now", "Today 3:30PM", "Tomorrow 9:00AM" or "Wed 11:00AM". */
+/** "Available now", or when the doctor is next free, such as "Today 3:30PM". */
 export function availabilityLabel(doctor: ProviderDoctor, now = new Date()) {
   if (doctor.availability_status === "available") return "Available now";
-  const next = doctor.next_available_time;
-  if (!next) return "Schedule for later";
-  const diff = (Date.parse(dateKey(next)) - Date.parse(dateKey(now))) / 86_400_000;
-  const day =
-    diff <= 0 ? "Today" : diff === 1 ? "Tomorrow" : new Intl.DateTimeFormat("en-GB", { timeZone: TIME_ZONE, weekday: "short" }).format(new Date(next));
-  return `${day} ${clock(next)}`;
+  return doctor.next_available_time ? dayTimeLabel(doctor.next_available_time, now) : "Schedule for later";
 }
 
 function specialtyLabel(doctor: ProviderDoctor) {
@@ -65,7 +50,7 @@ function DoctorCard({ doctor }: { doctor: ProviderDoctor }) {
           <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
             <h3 className="font-manrope text-lg font-bold leading-6 text-black-500">{name}</h3>
             <p className="type-input-text whitespace-nowrap text-black-500">
-              <span className="text-grey-500">From </span>NGN 2,000<span className="text-grey-500"> / Consult</span>
+              <span className="text-grey-500">From </span>{CONSULTATION_FROM}<span className="text-grey-500"> / Consult</span>
             </p>
           </div>
           {doctor.license_no ? (
@@ -85,7 +70,7 @@ function DoctorCard({ doctor }: { doctor: ProviderDoctor }) {
           <p className="type-input-text w-fit rounded-[8px] bg-grey-50 px-3 py-2 text-black-500">{availabilityLabel(doctor)} (Video Call)</p>
         </div>
         <Link
-          href={`/appointments/book?doctor=${doctor.id}`}
+          href={bookingHref(doctor.id)}
           aria-label={`Connect now with ${name}`}
           className={buttonClassName({ size: "compact", className: "w-full sm:w-fit" })}
         >

@@ -20,14 +20,13 @@ import {
   SearchIcon,
   StarIcon,
 } from "@/components/ds";
-import { lagosCalendarDate, lagosSelectionToInstant } from "@/lib/appointment-time";
 import { appointmentsApi, paymentsApi } from "@/lib/api/endpoints";
 import { getFriendlyErrorMessage } from "@/lib/ui/error-copy";
 import type { Appointment, AppointmentStatus, Payment, ProviderDoctor } from "@/lib/types/backend";
 
 import { Chip, DoctorAvatar, doctorTitle, FilterChip, IconTile, Skeleton, StatCard } from "@/features/patient/blocks";
 
-import { hourlyConsultationSlots } from "./consultation-slots";
+import { upcomingConsultationSlots } from "./consultation-slots";
 import { canRateAppointment, ConsultationReviewForm, ConsultationReviewSummary } from "./consultation-review";
 
 // Patient appointments, built to the Figma "Appointment" screens (FINAL DESIGN page): the list with
@@ -137,27 +136,9 @@ function paidLabel(item: Appointment, payments: Payment[]) {
 
 // ---------- reschedule slots ----------
 
-function pad(value: number) {
-  return String(value).padStart(2, "0");
-}
-
 /** The next free hourly consultation slots (8 AM - 5 PM WAT) over the coming two weeks. */
 export function rescheduleSlots(current: string, unavailable: string[] = [], now = new Date(), count = 6) {
-  const blocked = new Set([current, ...unavailable].map((value) => new Date(value).getTime()));
-  const today = lagosCalendarDate(now);
-  const slots: string[] = [];
-  for (let offset = 0; offset < 14 && slots.length < count; offset++) {
-    const day = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
-    const date = `${day.getFullYear()}-${pad(day.getMonth() + 1)}-${pad(day.getDate())}`;
-    for (const hour of hourlyConsultationSlots) {
-      const instant = lagosSelectionToInstant(`${date}T${pad(hour)}:00`);
-      const time = new Date(instant).getTime();
-      if (time <= now.getTime() || blocked.has(time)) continue;
-      slots.push(instant);
-      if (slots.length === count) break;
-    }
-  }
-  return slots;
+  return upcomingConsultationSlots([current, ...unavailable], now, count);
 }
 
 // ---------- calendar ----------

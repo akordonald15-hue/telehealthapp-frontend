@@ -69,7 +69,7 @@ describe("FindCare", () => {
     renderPage();
 
     const link = await screen.findByRole("link", { name: "Connect now with Dr. Amina Bello" });
-    expect(link).toHaveAttribute("href", "/appointments/book?doctor=20");
+    expect(link).toHaveAttribute("href", "/find-care/book?doctor=20");
     expect(screen.queryByText(/Test Doctor/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Kunle Ade/)).not.toBeInTheDocument();
     expect(screen.getByText("Showing 1-1 of 1 doctor")).toBeInTheDocument();
