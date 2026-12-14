@@ -96,6 +96,7 @@ const financialHistory = [
   { period: "Nov 16–22", activity: "Free doctor campaign · Nursing home care", revenue: nov16WeekRevenue, split: nov16WeekSplit, runningRevenue: revenueBeforeLastWeek + nov16WeekRevenue },
   { period: "Nov 23–29", activity: "Free doctor campaign · Nursing home care", revenue: nov23WeekRevenue, split: nov23WeekSplit, runningRevenue: totalRevenue - nov30Revenue },
   { period: "Nov 30–Dec 6", activity: `${nov30DoctorCount} paid doctor consultations × ${formatMoney(nov30ConsultationPrice)}`, revenue: nov30Revenue, split: nov30Split, runningRevenue: totalRevenue },
+  { period: "Dec 7–13", activity: "10 new registrations · No revenue", revenue: 0, split: calculateRevenueSplit(0, 0), runningRevenue: totalRevenue },
 ];
 
 function Metric({ label, value, icon: Icon, tone = "blue" }: {
@@ -128,8 +129,8 @@ export function TrainingDashboard() {
     action={<Badge tone="rose">Admin only</Badge>}
   >
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      <Metric label="Registered users" value={357} icon={Users} />
-      <Metric label="Patients" value={317} icon={Users} />
+      <Metric label="Registered users" value={367} icon={Users} />
+      <Metric label="Patients" value={327} icon={Users} />
       <Metric label="Doctors" value={24} icon={Stethoscope} tone="cyan" />
       <Metric label="Nurses" value={16} icon={Home} tone="green" />
       <Metric label="Platform revenue" value={formatMoney(totalRevenue)} icon={Banknote} tone="green" />
