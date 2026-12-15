@@ -10,7 +10,7 @@ import type { MyReferralReward } from "@/lib/types/backend";
 export const referralProgramKeys = {
   root: ["referral-program"] as const,
   me: ["referral-program", "me"] as const,
-  referrals: (page: number) => ["referral-program", "referrals", page] as const,
+  referrals: (page: number, pageSize = 10) => ["referral-program", "referrals", page, pageSize] as const,
   rewards: (redeemableOnly: boolean) => ["referral-program", "rewards", redeemableOnly] as const,
 };
 
@@ -54,10 +54,10 @@ export function useReferralCode() {
   });
 }
 
-export function useMyReferrals(page: number) {
+export function useMyReferrals(page: number, pageSize = 10) {
   return useQuery({
-    queryKey: referralProgramKeys.referrals(page),
-    queryFn: () => referralProgramApi.referrals({ page, page_size: 10 }),
+    queryKey: referralProgramKeys.referrals(page, pageSize),
+    queryFn: () => referralProgramApi.referrals({ page, page_size: pageSize }),
   });
 }
 

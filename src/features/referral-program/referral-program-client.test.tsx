@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/api/endpoints", () => ({ referralProgramApi: mocks }));
 
-import { ReferralProgramClient } from "./referral-program-client";
+import { ReferralProgramLegacy as ReferralProgramClient } from "./referral-program-client";
 
 const PROGRAMME: MyReferralCode = {
   code: "DONALD7K3Q",
@@ -81,7 +81,7 @@ afterEach(() => {
   vi.resetAllMocks();
 });
 
-describe("Refer & Earn", () => {
+describe("Refer & Earn (non-patient roles)", () => {
   it("renders the code, share link and the programme terms the backend returned", async () => {
     render(<ReferralProgramClient />, { wrapper });
 
