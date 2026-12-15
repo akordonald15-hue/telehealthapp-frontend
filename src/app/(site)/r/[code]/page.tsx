@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 
+import { notForSearch } from "@/app/site-metadata";
+
 import { ReferralLandingClient } from "@/features/referral-program/referral-landing-client";
 
 export const metadata: Metadata = {
-  title: "You've been invited to Caretekk",
+  ...notForSearch,
+  title: { absolute: "You've been invited to Caretekk" },
   description: "Access online healthcare consultations from wherever you are. Online consultations are subject to practitioner eligibility, applicable regulations, and appointment availability. Home visits are currently available in Akwa Ibom State, Nigeria.",
 };
 

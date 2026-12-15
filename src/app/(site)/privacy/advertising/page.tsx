@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+import { publicPageMetadata } from "@/app/site-metadata";
 import { AdvertisingPreferences } from "@/features/advertising/preferences";
+
+export const metadata: Metadata = publicPageMetadata({
+  title: "Advertising privacy",
+  description: "How Caretekk uses optional advertising cookies on its public homepage, what Meta receives, and how to reject or withdraw your choice.",
+  path: "/privacy/advertising",
+});
 
 export default function AdvertisingNotice() {
   return <main className="mx-auto max-w-3xl space-y-5 px-6 py-12 text-slate-900">
