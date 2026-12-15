@@ -544,7 +544,7 @@ export function MessagesClient() {
   return (
     <Section title={sectionTitle} description={sectionDescription}>
       <div className="overflow-hidden rounded-[8px] border border-white/80 bg-white shadow-[0_24px_64px_-48px_rgba(15,23,42,0.28)]">
-        <div className="grid min-h-[calc(100vh-15rem)] bg-[#F8FAFC] lg:grid-cols-[22rem_minmax(0,1fr)]">
+        <div className="grid min-h-[calc(100svh-15rem)] bg-[#F8FAFC] lg:grid-cols-[22rem_minmax(0,1fr)]">
           <aside
             className={cn(
               "border-r border-[#E5E7EB] bg-white",
@@ -556,7 +556,7 @@ export function MessagesClient() {
               onSearchChange={setSearch}
             />
 
-            <div className="h-[calc(100vh-20rem)] min-h-[28rem] overflow-y-auto p-3">
+            <div className="h-[calc(100svh-20rem)] min-h-[28rem] overflow-y-auto p-3">
               {threads.isLoading ? (
                 <ConversationSkeleton />
               ) : threads.error ? (
@@ -584,7 +584,7 @@ export function MessagesClient() {
 
           <main
             className={cn(
-              "flex min-h-[calc(100vh-15rem)] flex-col bg-[linear-gradient(180deg,#F8FBFF,#F9FAFB)]",
+              "flex min-h-[calc(100svh-15rem)] flex-col bg-[linear-gradient(180deg,#F8FBFF,#F9FAFB)]",
               !isMobileChatOpen && activeThread ? "hidden lg:flex" : "flex",
             )}
           >

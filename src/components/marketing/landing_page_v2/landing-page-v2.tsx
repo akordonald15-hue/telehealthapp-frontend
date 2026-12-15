@@ -17,7 +17,7 @@ import { WhyChoose } from "./why-choose";
 
 export function LandingPageV2() {
   return (
-    <div id="home" tabIndex={-1} className="min-h-screen overflow-x-clip bg-white font-inter-tight font-medium text-black-500 outline-none">
+    <div id="home" tabIndex={-1} className="min-h-svh overflow-x-clip bg-white font-inter-tight font-medium text-black-500 outline-none">
       {/* Hidden until a keyboard user tabs to it. */}
       <a
         href="#main-content"
