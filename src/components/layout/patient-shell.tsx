@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 import {
   ArrowRightIcon,
@@ -19,7 +19,7 @@ import {
   VerifiedUserIcon,
   ViewGridIcon,
 } from "@/components/ds";
-import { BRAND_NAME, BRAND_SUPPORT_EMAIL } from "@/lib/brand";
+import { BRAND_NAME } from "@/lib/brand";
 import type { User } from "@/lib/types/backend";
 import { cn } from "@/lib/utils";
 
@@ -28,25 +28,29 @@ import { cn } from "@/lib/utils";
 
 type IconType = React.ComponentType<{ className?: string }>;
 
+// Figma's My Care is Appointment, Care plan, Health Record and History; the other links stay so
+// home care requests, referrals and billing remain reachable.
 const myCareLinks = [
-  { href: "/appointments", label: "Appointments" },
-  { href: "/home-care/requests", label: "Home care requests" },
-  { href: "/care-plan", label: "Care plan" },
-  { href: "/records", label: "Medical records" },
-  { href: "/referrals", label: "Referrals" },
-  { href: "/payments", label: "Billing history" },
+  { href: "/appointments", label: "Appointments", title: "Appointments" },
+  { href: "/care-plan", label: "Care plan", title: "Care plan" },
+  { href: "/records", label: "Health Record", title: "Health record" },
+  { href: "/history", label: "History", title: "History" },
+  { href: "/home-care/requests", label: "Home care requests", title: "Home care requests" },
+  { href: "/referrals", label: "Referrals", title: "Referrals" },
+  { href: "/payments", label: "Billing history", title: "Billing history" },
 ] as const;
 
 const pageTitles: Array<[string, string]> = [
   ["/dashboard", "Dashboard"],
   ["/messages", "Messages"],
-  ["/refer", "Refer and Earn"],
+  ["/refer", "Earn"],
+  ["/help", "Help & Support"],
   ["/profile", "Profile & Settings"],
   ["/find-care/book", "Book consultation"],
   ["/find-care", "Find care"],
   ["/home-care/book", "Find Care"],
   ["/appointments/book", "Book Appointment"],
-  ...myCareLinks.map((item) => [item.href, item.label] as [string, string]),
+  ...myCareLinks.map((item) => [item.href, item.title] as [string, string]),
 ];
 
 function isActive(pathname: string, href: string) {
@@ -84,11 +88,67 @@ function NavGroup({ title, children }: { title: string; children: React.ReactNod
   );
 }
 
-export function PatientSidebar({ user, unreadCount, location }: { user: User; unreadCount: number; location?: string }) {
+/** The sidebar's links; the phone menu shows the same ones. */
+function PatientNavLinks({ unreadCount }: { unreadCount: number }) {
   const pathname = usePathname();
   const inMyCare = myCareLinks.some((item) => isActive(pathname, item.href));
   const [myCareOpen, setMyCareOpen] = useState(inMyCare);
+  const myCareId = useId();
 
+  return (
+    <div className="grid gap-6">
+      <NavGroup title="Main menu">
+        <NavItem href="/dashboard" label="Dashboard" icon={ViewGridIcon} active={isActive(pathname, "/dashboard")} />
+        <NavItem href="/find-care" label="Find Care" icon={HealthShieldIcon} active={isActive(pathname, "/find-care") || isActive(pathname, "/home-care/book")} />
+        <div>
+          <button
+            type="button"
+            aria-expanded={myCareOpen}
+            aria-controls={myCareId}
+            onClick={() => setMyCareOpen((open) => !open)}
+            className={cn(itemStyles, inMyCare && !myCareOpen && "bg-primary-50 text-primary-500")}
+          >
+            <HealthcareIcon className="size-6 shrink-0" />
+            <span className="flex-1 truncate text-left">My Care</span>
+            <NavArrowDownIcon className={cn("size-6 shrink-0 transition-transform", myCareOpen && "rotate-180")} />
+          </button>
+          {myCareOpen ? (
+            <div id={myCareId} className="grid gap-0.5 pb-1 pl-8">
+              {myCareLinks.map((item) => {
+                const active = isActive(pathname, item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "flex min-h-10 items-center rounded-[12px] px-3.5 font-inter-tight text-sm font-medium leading-4 text-grey-600 transition hover:bg-primary-50 hover:text-black-500 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus",
+                      active && "bg-primary-50 text-primary-500",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+          ) : null}
+        </div>
+        <NavItem href="/messages" label="Messages" icon={MessageTextIcon} active={isActive(pathname, "/messages")} count={unreadCount} />
+        <NavItem href="/refer" label="Refer and Earn" icon={GiftIcon} active={isActive(pathname, "/refer")} />
+      </NavGroup>
+
+      <NavGroup title="Support">
+        <NavItem href="/help" label="Help and Support" icon={HelpCircleIcon} active={isActive(pathname, "/help")} />
+      </NavGroup>
+
+      <NavGroup title="Account">
+        <NavItem href="/profile" label="Profile and Settings" icon={SettingsIcon} active={isActive(pathname, "/profile")} />
+      </NavGroup>
+    </div>
+  );
+}
+
+export function PatientSidebar({ user, unreadCount, location }: { user: User; unreadCount: number; location?: string }) {
   return (
     <nav
       aria-label="Main navigation"
@@ -98,58 +158,8 @@ export function PatientSidebar({ user, unreadCount, location }: { user: User; un
         <Image src="/img/logo-dashboard.png" alt={`${BRAND_NAME} home`} width={128} height={32} priority />
       </Link>
 
-      <div className="mt-6 grid gap-6 px-4">
-        <NavGroup title="Main menu">
-          <NavItem href="/dashboard" label="Dashboard" icon={ViewGridIcon} active={isActive(pathname, "/dashboard")} />
-          <NavItem href="/find-care" label="Find Care" icon={HealthShieldIcon} active={isActive(pathname, "/find-care") || isActive(pathname, "/home-care/book")} />
-          <div>
-            <button
-              type="button"
-              aria-expanded={myCareOpen}
-              aria-controls="my-care-links"
-              onClick={() => setMyCareOpen((open) => !open)}
-              className={cn(itemStyles, inMyCare && !myCareOpen && "bg-primary-50 text-primary-500")}
-            >
-              <HealthcareIcon className="size-6 shrink-0" />
-              <span className="flex-1 truncate text-left">My Care</span>
-              <NavArrowDownIcon className={cn("size-6 shrink-0 transition-transform", myCareOpen && "rotate-180")} />
-            </button>
-            {myCareOpen ? (
-              <div id="my-care-links" className="grid gap-0.5 pb-1 pl-8">
-                {myCareLinks.map((item) => {
-                  const active = isActive(pathname, item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "flex min-h-10 items-center rounded-[12px] px-3.5 font-inter-tight text-sm font-medium leading-4 text-grey-600 transition hover:bg-primary-50 hover:text-black-500 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus",
-                        active && "bg-primary-50 text-primary-500",
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </div>
-            ) : null}
-          </div>
-          <NavItem href="/messages" label="Messages" icon={MessageTextIcon} active={isActive(pathname, "/messages")} count={unreadCount} />
-          <NavItem href="/refer" label="Refer and Earn" icon={GiftIcon} active={isActive(pathname, "/refer")} />
-        </NavGroup>
-
-        <NavGroup title="Support">
-          {/* There is no help page yet; support is by email. */}
-          <a href={`mailto:${BRAND_SUPPORT_EMAIL}`} className={itemStyles}>
-            <HelpCircleIcon className="size-6 shrink-0" />
-            <span className="flex-1 truncate">Help and Support</span>
-          </a>
-        </NavGroup>
-
-        <NavGroup title="Account">
-          <NavItem href="/profile" label="Profile and Settings" icon={SettingsIcon} active={isActive(pathname, "/profile")} />
-        </NavGroup>
+      <div className="mt-6 px-4">
+        <PatientNavLinks unreadCount={unreadCount} />
       </div>
 
       <div className="mt-auto px-4 pb-4 pt-8">
@@ -216,5 +226,64 @@ export function PatientTopBar({ unreadCount }: { unreadCount: number }) {
         </Link>
       </div>
     </header>
+  );
+}
+
+/** Phones and tablets: the sidebar's links in a slide-in menu, opened from the top bar. */
+export function PatientMobileMenu({ unreadCount }: { unreadCount: number }) {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const [openedAt, setOpenedAt] = useState(pathname);
+  // Close once the patient has moved to another page.
+  if (open && pathname !== openedAt) setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-label="Open menu"
+        aria-expanded={open}
+        onClick={() => {
+          setOpenedAt(pathname);
+          setOpen(true);
+        }}
+        className="inline-flex size-11 items-center justify-center rounded-full bg-white text-black-500 ring-1 ring-grey-200 transition hover:text-primary-500 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus lg:hidden"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true" className="size-6">
+          <path d="M4 7h16M4 12h16M4 17h10" />
+        </svg>
+      </button>
+      {open ? (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button type="button" aria-label="Close menu" tabIndex={-1} onClick={() => setOpen(false)} className="absolute inset-0 bg-black-500/40" />
+          <nav aria-label="Main navigation" className="absolute inset-y-0 left-0 flex w-[min(320px,86vw)] flex-col overflow-y-auto bg-white pb-6 shadow-xl">
+            <div className="flex items-center justify-between px-6 pb-2 pt-6">
+              <Image src="/img/logo-dashboard.png" alt={BRAND_NAME} width={112} height={28} />
+              <button
+                type="button"
+                aria-label="Close menu"
+                autoFocus
+                onClick={() => setOpen(false)}
+                className="inline-flex size-10 items-center justify-center rounded-full text-black-500 hover:bg-grey-50 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true" className="size-6">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              </button>
+            </div>
+            <div className="mt-4 px-4">
+              <PatientNavLinks unreadCount={unreadCount} />
+            </div>
+          </nav>
+        </div>
+      ) : null}
+    </>
   );
 }

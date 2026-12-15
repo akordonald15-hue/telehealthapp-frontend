@@ -20,7 +20,7 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { BrandLockup } from "@/components/brand/brand-lockup";
-import { PatientSidebar, PatientTopBar } from "@/components/layout/patient-shell";
+import { PatientMobileMenu, PatientSidebar, PatientTopBar } from "@/components/layout/patient-shell";
 import { OfflineStatusBanner } from "@/components/pwa/offline-status-banner";
 import { ProviderHeartbeat } from "@/components/providers/provider-heartbeat";
 import { Badge } from "@/components/ui/badge";
@@ -206,6 +206,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <p className="text-sm font-semibold text-[#1F2937]">{user?.full_name || "Caretekk user"}</p>
                   <p className="text-xs text-slate-500">{user?.email || "Signed in securely"}</p>
                 </div>
+                {user?.role === "patient" ? <PatientMobileMenu unreadCount={unreadCount} /> : null}
                 {user?.role === "patient" ? (
                   <Link
                     href="/messages"
