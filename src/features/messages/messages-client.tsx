@@ -28,7 +28,7 @@ import { useThreadRealtime } from "./use-thread-realtime";
 import type { Message, Thread, UserRole } from "@/lib/types/backend";
 import { cn } from "@/lib/utils";
 
-import { Skeleton } from "@/features/patient/blocks";
+import { initials, Skeleton } from "@/features/patient/blocks";
 
 import { PatientConversationList, PatientNoConversationOpen } from "./patient-conversation-list";
 import { participantName, participantRole, relativeThreadTime, safeTextList, threadPreview } from "./thread-format";
@@ -973,7 +973,7 @@ function ConsultationHeader({
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <Avatar label={role === "patient" ? "Dr" : "Pt"} tone="blue" size="lg" />
+        <Avatar label={role === "patient" ? initials(title) || "Dr" : "Pt"} tone="blue" size="lg" />
         <div className="min-w-0 flex-1 pt-0.5">
           <h2 className="break-words font-heading text-lg font-semibold leading-6 text-[#1F2937] sm:text-xl">
             {title}

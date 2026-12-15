@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
+import { createPortal } from "react-dom";
 
 import {
   ArrowRightIcon,
@@ -260,7 +261,9 @@ export function PatientMobileMenu({ unreadCount }: { unreadCount: number }) {
           <path d="M4 7h16M4 12h16M4 17h10" />
         </svg>
       </button>
-      {open ? (
+      {/* Portalled to <body>: the phone header's backdrop blur would otherwise
+          trap this fixed overlay inside the header's own box. */}
+      {open ? createPortal(
         <div className="fixed inset-0 z-50 lg:hidden">
           <button type="button" aria-label="Close menu" tabIndex={-1} onClick={() => setOpen(false)} className="absolute inset-0 bg-black-500/40" />
           <nav aria-label="Main navigation" className="absolute inset-y-0 left-0 flex w-[min(320px,86vw)] flex-col overflow-y-auto bg-white pb-6 shadow-xl">
@@ -282,7 +285,8 @@ export function PatientMobileMenu({ unreadCount }: { unreadCount: number }) {
               <PatientNavLinks unreadCount={unreadCount} />
             </div>
           </nav>
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </>
   );
