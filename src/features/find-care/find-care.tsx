@@ -67,7 +67,7 @@ function DoctorCard({ doctor }: { doctor: ProviderDoctor }) {
             <span aria-hidden="true" className={cn("size-3 rounded-full", today ? "bg-success-500" : "bg-grey-300")} />
             {today ? "Available:" : "Next available:"}
           </p>
-          <p className="type-input-text w-fit rounded-[8px] bg-grey-50 px-3 py-2 text-black-500">{availabilityLabel(doctor)} (Video Call)</p>
+          <p className="type-input-text w-fit rounded-[8px] bg-grey-50 px-3 py-2 text-black-500">{availabilityLabel(doctor)} (Online chat)</p>
         </div>
         <Link
           href={bookingHref(doctor.id)}
@@ -258,7 +258,7 @@ export function FindCare() {
           <h2 id="find-care-results" className="type-page-title font-semibold! text-black">
             Recommended doctors
           </h2>
-          <p className="type-helper-text text-grey-400">Verified doctors you can see by video call.</p>
+          <p className="type-helper-text text-grey-400">Verified doctors you can consult by secure chat.</p>
         </div>
         {results}
         {visible.length ? (

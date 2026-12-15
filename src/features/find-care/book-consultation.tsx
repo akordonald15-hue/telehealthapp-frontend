@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils";
 import { canConsultNow, CONSULTATION_FROM, dayTimeLabel } from "./booking-utils";
 
 // The Figma Details, Payment and Confirmed steps, built on the existing booking API:
-// - Consultations are video only, so there is no consultation-type choice.
+// - Consultations are online chats in Messages (no video), so there is no consultation-type choice.
 // - The server prices the booking and chooses Paystack or bank transfer, so there is no
 //   payment-method choice and no fee breakdown; the exact amount is shown before paying.
 // - Rewards and repricing consent work as on the existing booking page.
@@ -139,7 +139,7 @@ function Summary({ doctor, name, time }: { doctor?: ProviderDoctor; name: string
       </div>
       <dl className="type-input-text grid gap-4">
         {[
-          ["Consultation", "Video call"],
+          ["Consultation", "Online chat"],
           ["Time", time ?? "Not chosen yet"],
         ].map(([label, value]) => (
           <div key={label} className="flex justify-between gap-4">
