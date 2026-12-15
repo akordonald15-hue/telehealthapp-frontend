@@ -1,10 +1,11 @@
 "use client";
 
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { Button, CalendarIcon, Dialog, GoogleDocsIcon, UserIcon } from "@/components/ds";
 import { doctorTitle, IconTile, Skeleton } from "@/features/patient/blocks";
+import { uploadToPresignedUrl } from "@/lib/api/client";
 import { appointmentsApi, profilesApi } from "@/lib/api/endpoints";
 import { getFriendlyErrorMessage } from "@/lib/ui/error-copy";
 import type { Appointment, MedicalFile, MedicalRecord, ProviderDoctor } from "@/lib/types/backend";
@@ -107,6 +108,63 @@ function Attachment({ file }: { file: MedicalFile }) {
   );
 }
 
+/** Patients can attach their own files (results, scans, letters) to a record, as on the previous page. */
+function AddFile({ recordId }: { recordId: number }) {
+  const queryClient = useQueryClient();
+  const [file, setFile] = useState<File | null>(null);
+  const [inputKey, setInputKey] = useState(0);
+  const upload = useMutation({
+    mutationFn: async (chosen: File) => {
+      const contentType = chosen.type || "application/octet-stream";
+      const init = await profilesApi.initMedicalFileUpload(recordId, { filename: chosen.name, content_type: contentType, size_bytes: chosen.size });
+      await uploadToPresignedUrl(init.upload_url, chosen, contentType);
+    },
+    onSuccess: async () => {
+      setFile(null);
+      setInputKey((key) => key + 1);
+      await queryClient.invalidateQueries({ queryKey: ["medical-records"] });
+    },
+  });
+
+  return (
+    <form
+      className="grid gap-3 border-t border-grey-200 pt-5"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (file) upload.mutate(file);
+      }}
+    >
+      <label htmlFor={`record-file-${recordId}`} className="type-input-text text-grey-500">
+        Add a file from your device
+      </label>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <input
+          key={inputKey}
+          id={`record-file-${recordId}`}
+          type="file"
+          onChange={(event) => {
+            upload.reset();
+            setFile(event.target.files?.[0] ?? null);
+          }}
+          className="type-body-sm min-w-0 flex-1 text-grey-500 file:mr-3 file:rounded-[12px] file:border-0 file:bg-primary-50 file:px-4 file:py-2.5 file:font-medium file:text-primary-500"
+        />
+        <Button type="submit" size="compact" disabled={!file || upload.isPending}>
+          {upload.isPending ? "Uploading…" : "Upload"}
+        </Button>
+      </div>
+      {upload.isError ? (
+        <p role="alert" className="type-body-sm text-danger-500">
+          {getFriendlyErrorMessage(upload.error, "recordUpload")}
+        </p>
+      ) : upload.isSuccess ? (
+        <p role="status" className="type-body-sm text-success-500">
+          File added to this record.
+        </p>
+      ) : null}
+    </form>
+  );
+}
+
 function RecordDialog({ view, onClose }: { view: RecordView; onClose: () => void }) {
   const { record, appointment } = view;
   const reason = appointment?.reason?.trim();
@@ -138,6 +196,7 @@ function RecordDialog({ view, onClose }: { view: RecordView; onClose: () => void
             </ul>
           </section>
         ) : null}
+        <AddFile recordId={record.id} />
       </div>
     </Dialog>
   );

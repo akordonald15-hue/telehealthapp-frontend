@@ -3,9 +3,13 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ records: vi.fn(), download: vi.fn(), appointments: vi.fn(), doctors: vi.fn() }));
+const mocks = vi.hoisted(() => ({ records: vi.fn(), download: vi.fn(), appointments: vi.fn(), doctors: vi.fn(), initUpload: vi.fn(), putFile: vi.fn() }));
+vi.mock("@/lib/api/client", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/client")>()),
+  uploadToPresignedUrl: mocks.putFile,
+}));
 vi.mock("@/lib/api/endpoints", () => ({
-  profilesApi: { medicalRecords: mocks.records, medicalFileDownload: mocks.download },
+  profilesApi: { medicalRecords: mocks.records, medicalFileDownload: mocks.download, initMedicalFileUpload: mocks.initUpload },
   appointmentsApi: { list: mocks.appointments, availableDoctors: mocks.doctors },
 }));
 
@@ -108,6 +112,26 @@ describe("PatientHealthRecords", () => {
 
     fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("lets the patient attach a file to a record", async () => {
+    mocks.records.mockResolvedValue(page([record({})]));
+    mocks.initUpload.mockResolvedValue({ upload_url: "https://upload.example/put" });
+    mocks.putFile.mockResolvedValue(undefined);
+    renderPage();
+
+    fireEvent.click(await screen.findByRole("button", { name: /View details/ }));
+    const dialog = screen.getByRole("dialog", { name: "Consultation record" });
+    const upload = within(dialog).getByRole("button", { name: "Upload" });
+    expect(upload).toBeDisabled();
+    const file = new File(["readings"], "readings.pdf", { type: "application/pdf" });
+    fireEvent.change(within(dialog).getByLabelText("Add a file from your device"), { target: { files: [file] } });
+    fireEvent.click(upload);
+
+    expect(await within(dialog).findByText("File added to this record.")).toBeInTheDocument();
+    expect(mocks.initUpload).toHaveBeenCalledWith(1, { filename: "readings.pdf", content_type: "application/pdf", size_bytes: file.size });
+    expect(mocks.putFile).toHaveBeenCalledWith("https://upload.example/put", file, "application/pdf");
+    expect(mocks.records).toHaveBeenCalledTimes(2);
   });
 
   it("shows the empty state", async () => {
