@@ -6,14 +6,14 @@ import {
   ElderlyCareIcon,
   HomeNursingIcon,
   MaternalCareIcon,
-} from "@/components/marketing/service-icons";
+} from "@/components/marketing/landing_page_v1/service-icons";
 import {
   DocumentsBadgeIcon,
   FastForwardBadgeIcon,
   HomeBadgeIcon,
   MoneyBadgeIcon,
   VideoBadgeIcon,
-} from "@/components/marketing/solution-icons";
+} from "@/components/marketing/landing_page_v1/solution-icons";
 
 export const marketingNavItems = [
   { label: "Home", href: "#home" },

@@ -1,0 +1,101 @@
+/* Distances use --u (one design pixel of the mock-up stage) so they scale with the card. */
+
+.swap {
+  transition:
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 500ms ease-out;
+}
+
+.swap > * {
+  transition: opacity 400ms ease-out 150ms;
+}
+
+.swap[data-stage="front"] {
+  z-index: 2;
+}
+
+/* The outgoing card drops away in front and stays visible for most of the trip. */
+.swap[data-stage="leaving"] {
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 64));
+  transition:
+    transform 700ms cubic-bezier(0.4, 0, 0.6, 1),
+    opacity 700ms cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+/* The next card waits behind the front one, peeking out below it. */
+.swap[data-stage="back"] {
+  z-index: 1;
+  border-color: transparent;
+  background-color: #dbeafe;
+  box-shadow: none;
+  transform: translate(calc(var(--u) * 9), calc(var(--u) * 26.5)) scale(0.77);
+  transition: opacity 450ms ease-out;
+}
+
+.swap[data-stage="back"] > * {
+  opacity: 0;
+  transition: none;
+}
+
+.message {
+  transition:
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 450ms ease-out;
+}
+
+.message[data-stage="queued"] {
+  opacity: 0;
+  transform: translateX(calc(var(--u) * -56));
+  transition: none;
+}
+
+.message[data-stage="loading"] {
+  opacity: 1;
+  transform: none;
+}
+
+.message[data-stage="top"] {
+  opacity: 1;
+  transform: translate(calc(var(--u) * 64), calc(var(--u) * -99));
+}
+
+.message[data-stage="gone"] {
+  opacity: 0;
+  transform: translate(calc(var(--u) * 64), calc(var(--u) * -127));
+}
+
+.dot {
+  animation: dot-bounce 1.2s ease-in-out infinite;
+}
+
+[data-idle] .dot {
+  animation-play-state: paused;
+}
+
+@keyframes dot-bounce {
+  0%,
+  60%,
+  100% {
+    opacity: 0.55;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-45%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swap,
+  .swap > *,
+  .message {
+    transition: none;
+  }
+
+  .dot {
+    animation: none;
+  }
+}

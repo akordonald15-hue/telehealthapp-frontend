@@ -1,0 +1,39 @@
+[data-intro] .drop {
+  animation: drop 600ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(100ms + var(--i, 0) * 70ms);
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+/* The heartbeat in the menu icon redraws itself every 4s, like a monitor trace. */
+.pulse {
+  stroke-dasharray: 1;
+  animation: beat 4s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite backwards;
+}
+
+@keyframes beat {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  30%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Open, the line is hidden, so it stops beating. */
+[aria-expanded="true"] .pulse {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-intro] .drop,
+  .pulse {
+    animation: none;
+  }
+}

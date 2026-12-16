@@ -1,0 +1,50 @@
+.root {
+  overflow-x: clip;
+}
+
+.row {
+  margin-left: calc(var(--marquee-offset, 0px) * -1);
+}
+
+.track {
+  animation: slide var(--marquee-duration, 60s) linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+.root:hover .track,
+.root[data-idle] .track {
+  animation-play-state: paused;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Nothing moves, so the row becomes a strip the visitor scrolls by hand, starting at the first card. */
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    overflow-x: auto;
+    margin-block: -12px;
+    scrollbar-width: thin;
+  }
+
+  /* A scrolling box cuts card shadows off at its edge; the fade lets them end softly instead. */
+  .row {
+    margin-left: 0;
+    padding: 12px 0 12px 1.25rem;
+    mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  }
+
+  .track {
+    animation: none;
+  }
+
+  .copy {
+    display: none;
+  }
+}

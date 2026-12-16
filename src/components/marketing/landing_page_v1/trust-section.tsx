@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { trustCards } from "@/features/marketing/data";
-import { DirectRightIcon, ForwardIcon, GalleryEditIcon, Note2Icon } from "@/components/marketing/trust-icons";
+import { DirectRightIcon, ForwardIcon, GalleryEditIcon, Note2Icon } from "@/components/marketing/landing_page_v1/trust-icons";
 
 const cardIcons = [Note2Icon, GalleryEditIcon, ForwardIcon, DirectRightIcon];
 

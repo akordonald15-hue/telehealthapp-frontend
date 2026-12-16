@@ -9,7 +9,7 @@ import Link from "next/link";
 import { HousePlus, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { ArrowLongRightIcon } from "@/components/marketing/marketing-icons";
+import { ArrowLongRightIcon } from "@/components/marketing/landing_page_v1/marketing-icons";
 import { heroSlides } from "@/features/marketing/data";
 import { cn } from "@/lib/utils";
 
