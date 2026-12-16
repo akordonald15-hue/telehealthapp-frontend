@@ -1,0 +1,81 @@
+/* Pops in with a small spin when it first appears. */
+.shown {
+  animation: pop-in 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.6) rotate(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The arrow lifts gently while the pointer is over the button. */
+.button:hover .arrow {
+  animation: bob 1s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* On click the arrow shoots out of the top and a fresh one rises from below. */
+.button .arrow.launch,
+.button:hover .arrow.launch {
+  animation: launch 650ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+@keyframes launch {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  45% {
+    transform: translateY(-34px);
+    opacity: 0;
+  }
+  46% {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* A soft ring spreads outward from the button on click. */
+.ripple {
+  animation: ripple 650ms ease-out forwards;
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shown,
+  .button:hover .arrow,
+  .button .arrow.launch,
+  .button:hover .arrow.launch,
+  .ripple {
+    animation: none;
+  }
+}

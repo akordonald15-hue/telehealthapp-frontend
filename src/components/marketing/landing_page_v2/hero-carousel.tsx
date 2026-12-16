@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { heroSlides, heroVideoCount, type HeroVideo } from "./content";
 import { HeroVideoDialog } from "./hero-video-dialog";
 import { usePrefersReducedMotion } from "./motion";
-import { ImageSlot } from "./ui";
+import { CONTAINER, ImageSlot } from "./ui";
 
 const COUNT = heroSlides.length;
 const HALF = Math.floor(COUNT / 2);
@@ -124,14 +124,14 @@ export function HeroCarousel() {
   };
 
   return (
-    <div onKeyDown={onKeyDown} className="relative mt-10 [--gap:12px] [--h:calc(var(--w)*5/4)] [--w:72vw] sm:mt-14 sm:[--gap:24px] sm:[--h:calc(var(--w)*3/4)] sm:[--w:min(560px,70vw)] lg:mt-[104px] lg:[--h:calc(var(--w)*414/811)] lg:[--w:min(811px,62vw)]">
+    <div onKeyDown={onKeyDown} className={cn(CONTAINER, "relative mt-10 [--gap:12px] [--h:calc(var(--w)*5/4)] [--w:72vw] sm:mt-14 sm:[--gap:24px] sm:[--h:calc(var(--w)*3/4)] sm:[--w:min(560px,70vw)] lg:mt-[104px] lg:[--h:calc(var(--w)*414/811)] lg:[--w:min(811px,62vw)]")}>
       <div
         ref={rootRef}
         role="region"
         aria-roledescription="carousel"
         aria-label="Caretekk videos"
         tabIndex={0}
-        className="relative h-[var(--h)] overflow-hidden select-none focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-primary-500"
+        className="relative h-[var(--h)] overflow-hidden select-none [mask-image:linear-gradient(to_right,transparent,#000_32px,#000_calc(100%_-_32px),transparent)] focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-primary-500"
       >
         {/* Screen readers hear the position here and use the arrow buttons. */}
         <p aria-live="polite" aria-atomic="true" className="sr-only">
