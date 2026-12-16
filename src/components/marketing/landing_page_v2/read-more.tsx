@@ -10,7 +10,7 @@ type ReadMoreProps = {
   buttonClassName?: string;
 };
 
-// Shows the first four lines, with a "Read more" button only when the text is actually longer than that.
+// Shows the first three lines, with a "Read more" button only when the text is actually longer than that.
 export function ReadMore({ text, className, buttonClassName }: ReadMoreProps) {
   const [open, setOpen] = useState(false);
   const [overflows, setOverflows] = useState(false);
@@ -28,8 +28,8 @@ export function ReadMore({ text, className, buttonClassName }: ReadMoreProps) {
   }, [open, text]);
 
   return (
-    <div className="flex flex-col items-start gap-2">
-      <p id={id} ref={ref} className={cn(className, !open && "line-clamp-4")}>
+    <div className="flex flex-1 flex-col items-start gap-2">
+      <p id={id} ref={ref} className={cn(className, !open && "line-clamp-3")}>
         {text}
       </p>
       {(overflows || open) && (
@@ -38,7 +38,8 @@ export function ReadMore({ text, className, buttonClassName }: ReadMoreProps) {
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen(!open)}
-          className={cn("text-sm font-semibold underline underline-offset-4", buttonClassName)}
+          // mt-auto keeps the button on the same line at the bottom of every card.
+          className={cn("mt-auto pt-1 text-sm font-semibold underline underline-offset-4", buttonClassName)}
         >
           {open ? "Show less" : "Read more"}
         </button>
