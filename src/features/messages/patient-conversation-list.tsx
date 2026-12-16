@@ -13,7 +13,7 @@ import { participantRole, relativeThreadTime, threadPreview } from "./thread-for
 
 // The patient's conversation list, built to the Figma "Messages" screen (FINAL DESIGN page).
 // Adapted to what the API offers:
-// - Unread chip and dots come from each thread's `unread_count`.
+// - Unread chip and count badges come from each thread's `unread_count`.
 // - "Mark all read" is left out: the API has no endpoint to mark threads read.
 // - Threads carry no practitioner photo, so rows show initials.
 
@@ -63,8 +63,8 @@ function ConversationRow({
           <span className="flex items-center justify-between gap-3">
             <span className="type-helper-text line-clamp-1 text-grey-500">{threadPreview(thread, "patient", latestMessage)}</span>
             {unread > 0 ? (
-              <span className="flex shrink-0 items-center">
-                <span aria-hidden="true" className="size-3 rounded-full bg-success-500" />
+              <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-success-500 px-1.5 font-manrope text-[11px] font-bold leading-none text-white">
+                <span aria-hidden="true">{unread > 99 ? "99+" : unread}</span>
                 <span className="sr-only">{unread === 1 ? "1 unread message" : `${unread} unread messages`}</span>
               </span>
             ) : null}

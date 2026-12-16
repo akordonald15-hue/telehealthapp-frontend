@@ -1061,7 +1061,7 @@ function ChatMessageBubble({
           </a>
         ) : null}
         <p className={cn("mt-2 text-[11px]", isMine ? "text-right text-white/75" : "text-slate-400")}>
-          {isMine ? messageTime(message.created_at) : `${senderName} · ${messageTime(message.created_at)}`}
+          {isMine ? `${messageTime(message.created_at)} · ${message.read_at ? "Read" : "Sent"}` : `${senderName} · ${messageTime(message.created_at)}`}
         </p>
       </div>
     </article>
