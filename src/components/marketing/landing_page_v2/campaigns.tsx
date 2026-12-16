@@ -69,8 +69,8 @@ export function Campaigns() {
         />
       </div>
 
-      {/* Phones and tablets step through the posts with arrows; desktop keeps the moving rows from the design. */}
-      <CardSlider label="Campaign posts" className={cn(CONTAINER, "mt-10 lg:hidden")} trackClassName="gap-6">
+      {/* Phones and tablets get a slider that plays by itself; desktop keeps the moving rows from the design. */}
+      <CardSlider label="Campaign posts" autoplayMs={3000} className={cn(CONTAINER, "mt-10 lg:hidden")} trackClassName="gap-6">
         {posts.map((post, postIndex) => (
           <PostCard key={postIndex} post={post} repeat={false} />
         ))}

@@ -103,8 +103,8 @@ export type CampaignPost = {
   alt: string;
 };
 
-const davidPost = (artwork: CampaignArtwork, alt: string): CampaignPost => ({
-  author: "David Johnson",
+const personPost = (author: string, artwork: CampaignArtwork, alt: string): CampaignPost => ({
+  author,
   avatar: "logo",
   artwork,
   alt,
@@ -117,11 +117,13 @@ const caretekkPost = (artwork: CampaignArtwork, alt: string): CampaignPost => ({
   alt,
 });
 
-const participatePost = davidPost(
+const participatePost = personPost(
+  "David Johnson",
   { src: images.campaigns.campaignDesign02, x: 0, y: -10, width: 299.33, height: 383 },
   "Caretekk campaign poster. Who can participate? Both new and existing Caretekk users, subject to the campaign terms.",
 );
-const founderPost = davidPost(
+const founderPost = personPost(
+  "Prosper Paul",
   { src: images.campaigns.founders50, x: -4.5, y: -37, width: 308.63, height: 394 },
   "Caretekk campaign poster. Is Founder 50 consultation for you? Founder 50 is open to eligible new and existing Caretekk users. New users can register on the platform and existing users can log in. Eligible users can redeem the offer and book an available doctor consultation.",
 );
