@@ -82,8 +82,8 @@ export const serviceOffers: Array<{
     text: "Access online healthcare consultations from wherever you are. Doctor consultations from ₦2,000 where applicable. Online consultations are subject to practitioner eligibility, applicable regulations, and appointment availability.",
     cta: "Talk to a Doctor",
     href: "/register",
-    image: "/img/services/doctor-visit.webp",
-    alt: "Doctor reviewing notes with a patient",
+    image: "/img/landing-v2/own/service-doctor-visit.webp",
+    alt: "Three Caretekk doctors in white coats",
     icon: DoctorVisitIcon,
   },
   {
@@ -91,8 +91,8 @@ export const serviceOffers: Array<{
     text: "Home nursing, mother & baby care from registered midwives, from ₦5,000. Home visits are currently available in Akwa Ibom State, Nigeria.",
     cta: "Book a Nursing Visit",
     href: "/register",
-    image: "/img/services/home-nursing.webp",
-    alt: "Doctor in a white coat speaking with a patient",
+    image: "/img/landing-v2/own/service-home-nursing.webp",
+    alt: "Smiling Caretekk nurse in pink scrubs with a stethoscope",
     icon: HomeNursingIcon,
   },
   {
@@ -100,8 +100,8 @@ export const serviceOffers: Array<{
     text: "Daily support for aging parents: check-ins, medication, mobility help matched to your family. Home visits are currently available in Akwa Ibom State, Nigeria.",
     cta: "Book Elderly Care",
     href: "/register",
-    image: "/img/services/elderly-care.webp",
-    alt: "Health worker checking an older woman's blood pressure",
+    image: "/img/landing-v2/own/service-elderly-care.webp",
+    alt: "Older man speaking during a Caretekk home visit",
     icon: ElderlyCareIcon,
   },
   {
@@ -109,8 +109,8 @@ export const serviceOffers: Array<{
     text: "Virtual doctor support, plus in-person mother and baby care from our registered midwives. Home visits are currently available in Akwa Ibom State, Nigeria.",
     cta: "Get Maternal Care Support",
     href: "/register",
-    image: "/img/services/maternal-care.webp",
-    alt: "Mother resting in bed with her newborn",
+    image: "/img/landing-v2/own/service-maternal-care.webp",
+    alt: "Caretekk nurse caring for a child on his mother's lap",
     icon: MaternalCareIcon,
   },
 ];

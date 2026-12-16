@@ -1,8 +1,7 @@
 import { cn } from "@/lib/utils";
-import { images } from "./content";
 import { NotificationChip } from "./notification-chip";
 import styles from "./intro-banner.module.css";
-import { CONTAINER, H3, ImageSlot } from "./ui";
+import { CONTAINER, H3 } from "./ui";
 
 // Each corner shows a different request, so the banner reads as many people asking for care.
 // Each card and its avatar share a delay so they float together, out of step with the other corners.
@@ -12,16 +11,16 @@ const chips = [
     card: "left-[calc(12px+var(--c)*39)] top-3 xl:left-[75px] xl:top-[34px]",
     avatar: "left-3 top-[calc(12px+var(--c)*34)] xl:left-[36px] xl:top-[68px]",
     delay: "0s",
-    body: "Can a doctor see my son today? He has a fever",
+    body: "Can a doctor see my son today? He has a fever", initials: "NE",
     compact: true,
   },
-  { card: "left-[103px] top-[262px]", avatar: "left-[348px] top-[229px]", delay: "-2s", body: "Postnatal check-up at home for me this week" },
-  { card: "right-[28px] top-[36px]", avatar: "right-[267px] top-[70px]", delay: "-1s", body: "I need a caregiver to take care of my sick mom" },
+  { card: "left-[103px] top-[262px]", avatar: "left-[348px] top-[229px]", delay: "-2s", body: "Postnatal check-up at home for me this week", initials: "IU" },
+  { card: "right-[28px] top-[36px]", avatar: "right-[267px] top-[70px]", delay: "-1s", body: "I need a caregiver to take care of my sick mom", initials: "BO" },
   {
     card: "right-3 bottom-[calc(12px+var(--c)*37)] xl:right-[58px] xl:bottom-auto xl:top-[235px]",
     avatar: "right-[calc(12px+var(--c)*239)] bottom-3 xl:right-[297px] xl:bottom-auto xl:top-[269px]",
     delay: "-3s",
-    body: "Nurse visit for my dad’s wound dressing, please",
+    body: "Nurse visit for my dad’s wound dressing, please", initials: "EA",
     compact: true,
   },
 ];
@@ -41,18 +40,19 @@ export function IntroBanner() {
         </div>
 
         <div aria-hidden="true" className="[--c:0.62px] [--float:-8px] sm:[--c:0.8px] xl:[--c:1px] xl:[--float:-12px]">
-          {chips.map((chip, index) => (
+          {chips.map((chip) => (
             <div key={chip.card} className={chip.compact ? undefined : "hidden xl:block"}>
-              <ImageSlot
-                src={images.introBanner.avatars[index]}
-                sizes="64px"
+              {/* The people asking are shown by initials, not stock photos of strangers. */}
+              <span
                 className={cn(
                   styles.float,
-                  "absolute size-[calc(var(--c)*64)] rounded-full border-[calc(var(--c)*3)] border-[#BFDBFE]",
+                  "absolute flex size-[calc(var(--c)*64)] items-center justify-center rounded-full border-[calc(var(--c)*3)] border-[#BFDBFE] bg-white font-manrope text-[length:calc(var(--c)*20)] font-bold text-primary-500",
                   chip.avatar,
                 )}
                 style={{ animationDelay: chip.delay }}
-              />
+              >
+                {chip.initials}
+              </span>
               <NotificationChip
                 title="New message"
                 body={chip.body}

@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { markRepeats, testimonialRows, type Testimonial } from "./content";
 import { CardSlider } from "./card-slider";
 import { Marquee } from "./marquee";
-import { CONTAINER, H3, ImageSlot, SECTION_GAP, SectionPill } from "./ui";
+import { CONTAINER, H3, SECTION_GAP, SectionPill } from "./ui";
 
 const rowSettings = [
   { durationSeconds: 50, offset: 234, reverse: false },
@@ -25,7 +25,18 @@ function TestimonialCard({ testimonial, repeat, className }: { testimonial: Test
       )}
     >
       <div className="flex items-center gap-4">
-        <ImageSlot src={testimonial.avatar} sizes="56px" className="size-12 shrink-0 rounded-full sm:size-14" />
+        {/* Patients are shown by initials, not stock photos of strangers. */}
+        <span
+          aria-hidden="true"
+          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-primary-400 to-primary-700 font-manrope text-base font-bold text-white ring-4 ring-primary-50 sm:size-14 sm:text-lg"
+        >
+          {testimonial.name
+            .split(/\s+/)
+            .map((part) => part[0])
+            .join("")
+            .slice(0, 2)
+            .toUpperCase()}
+        </span>
         <div className="min-w-0 flex-1">
           <p className="text-[18px] leading-6 font-medium text-black">{testimonial.name}</p>
           <p className="mt-0.5 text-base leading-5 font-medium text-[#888888] contrast-more:text-grey-700">{testimonial.detail}</p>
