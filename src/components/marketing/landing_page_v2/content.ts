@@ -3,20 +3,13 @@ import { BRAND_SUPPORT_EMAIL } from "@/lib/brand";
 export type ImageSrc = string | null;
 
 export const images = {
+  // Caretekk's own doctors (face crops of their portraits).
   hero: {
     avatars: [
-      "/img/landing-v2/hero/avatar-1.webp",
-      "/img/landing-v2/hero/avatar-2.webp",
-      "/img/landing-v2/hero/avatar-3.webp",
-      "/img/landing-v2/hero/avatar-4.webp",
-    ],
-  },
-  introBanner: {
-    avatars: [
-      "/img/landing-v2/intro-banner/avatar-nurse.webp",
-      "/img/landing-v2/intro-banner/avatar-man-with-cap.webp",
-      "/img/landing-v2/intro-banner/avatar-woman-on-phone.webp",
-      "/img/landing-v2/intro-banner/avatar-smiling-woman.webp",
+      "/img/landing-v2/own/avatar-ekene.webp",
+      "/img/landing-v2/own/avatar-chinonso.webp",
+      "/img/landing-v2/own/avatar-effiong.webp",
+      "/img/landing-v2/own/avatar-idam.webp",
     ],
   },
   whyChoose: {
@@ -35,14 +28,9 @@ export const images = {
     worldMenopauseDay: "/img/landing-v2/campaigns/world-menopause-day.webp",
     worldPolioDay: "/img/landing-v2/campaigns/world-polio-day.webp",
   },
-  testimonials: {
-    amaraJohnson: "/img/landing-v2/testimonials/amara-johnson.webp",
-    sarahBenson: "/img/landing-v2/testimonials/sarah-benson.webp",
-    jamesWilliams: "/img/landing-v2/testimonials/james-williams.webp",
-    gregUdo: "/img/landing-v2/testimonials/greg-udo.webp",
-  },
   appCta: {
-    photo: "/img/landing-v2/app-cta/hands.webp",
+    // Caretekk's own branded stationery photo.
+    photo: "/img/hero/bg-consult.webp",
   },
 };
 
@@ -161,14 +149,12 @@ export function markRepeats<T>(rows: T[][]) {
 export type Testimonial = {
   name: string;
   detail: string;
-  avatar: ImageSrc;
   quote: string;
 };
 
 const amaraJohnson: Testimonial = {
   name: "Amara Johnson",
   detail: "Eket, Akwa Ibom",
-  avatar: images.testimonials.amaraJohnson,
   quote:
     "The nurse that came to attend to my mum was very professional and patient with her. We really appreciate the service. Very affordable consultation and the doctor was attentive. Money well spent.",
 };
@@ -176,7 +162,6 @@ const amaraJohnson: Testimonial = {
 const sarahBenson: Testimonial = {
   name: "Sarah Benson",
   detail: "Ikot Ekpene, Akwa Ibom",
-  avatar: images.testimonials.sarahBenson,
   quote:
     "The homecare service is really helpful especially for those of us with elderly parents. At first I was skeptical about consulting a doctor online but the experience was surprisingly good.",
 };
@@ -184,7 +169,6 @@ const sarahBenson: Testimonial = {
 const jamesWilliams: Testimonial = {
   name: "James Williams",
   detail: "Eket, Akwa Ibom",
-  avatar: images.testimonials.jamesWilliams,
   quote:
     "Having access to nursing and caregiving services through one platform gives our family more confidence in arranging her care",
 };
@@ -192,7 +176,6 @@ const jamesWilliams: Testimonial = {
 const gregUdo: Testimonial = {
   name: "Greg Udo",
   detail: "Uyo, Akwa Ibom",
-  avatar: images.testimonials.gregUdo,
   quote: "Honestly this is something we need more of in Nigeria. Not every time somebody will be running to the hospital.",
 };
 
