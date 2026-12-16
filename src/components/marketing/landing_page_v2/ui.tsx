@@ -15,9 +15,9 @@ export const CARD_TITLE = "font-manrope text-2xl leading-[1.37] font-bold sm:tex
 export const BODY = "text-base leading-6 font-medium sm:text-[18px]";
 
 const pillTones = {
-  default: "bg-[#DBEAFE] text-[#1E40AF]",
+  default: "bg-[#DBEAFE] text-primary-500",
   primary: "bg-[#DBEAFE] text-primary-500",
-  onTint: "bg-[#BFDBFE] text-[#1E40AF]",
+  onTint: "bg-[#BFDBFE] text-primary-600",
 };
 
 export function SectionPill({ children, tone = "default" }: { children: ReactNode; tone?: keyof typeof pillTones }) {

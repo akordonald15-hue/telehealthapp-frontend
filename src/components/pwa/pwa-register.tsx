@@ -179,13 +179,13 @@ export function PwaRegister() {
         </svg>
         <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 size-36 rounded-full bg-white/10" />
 
-        <div className="relative flex items-center gap-4">
-          <span className={cn(styles.icon, "flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white shadow-[0_10px_20px_-8px_rgb(0_0_0/0.35)]")}>
+        <div className="relative flex items-center gap-3 min-[360px]:gap-4">
+          <span className={cn(styles.icon, "flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white min-[360px]:size-14 shadow-[0_10px_20px_-8px_rgb(0_0_0/0.35)]")}>
             {/* eslint-disable-next-line @next/next/no-img-element -- a tiny static icon; next/image adds nothing here. */}
-            <img src="/img/footer/logo-mark.png" alt="" width={63} height={44} className="h-8 w-[46px] object-contain" />
+            <img src="/img/footer/logo-mark.png" alt="" width={63} height={44} className="h-7 w-10 object-contain min-[360px]:h-8 min-[360px]:w-[46px]" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="font-manrope text-lg leading-6 font-bold">Get the Caretekk app</p>
+            <p className="font-manrope text-base leading-6 font-bold min-[360px]:text-lg">Get the Caretekk app</p>
             <p className="mt-1 flex items-center gap-1.5 text-sm leading-5 text-white/80">
               {showIosHint && <Smartphone aria-hidden="true" className="size-4 shrink-0" />}
               {showIosHint ? iosInstallCopy : showManualHint ? "Use your browser menu to install." : "One tap from your home screen."}
@@ -208,16 +208,16 @@ export function PwaRegister() {
               onClick={handleInstall}
               className={cn(
                 styles.shine,
-                "flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-primary-600 outline-none transition-transform active:scale-[0.98] focus-visible:shadow-[0_0_0_3px_#AEB6FB]",
+                "flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-white px-4 text-sm whitespace-nowrap font-bold text-primary-600 outline-none transition-transform active:scale-[0.98] focus-visible:shadow-[0_0_0_3px_#AEB6FB]",
               )}
             >
-              <Download aria-hidden="true" className="size-4" strokeWidth={2.5} />
+              <Download aria-hidden="true" className="size-4 max-[319px]:hidden" strokeWidth={2.5} />
               Install app
             </button>
             <button
               type="button"
               onClick={dismiss}
-              className="flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-semibold text-white/85 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:shadow-[0_0_0_3px_#AEB6FB]"
+              className="flex min-h-11 items-center justify-center rounded-full px-3 text-sm font-semibold whitespace-nowrap text-white/85 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:shadow-[0_0_0_3px_#AEB6FB]"
             >
               Not now
             </button>

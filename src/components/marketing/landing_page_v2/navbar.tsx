@@ -10,7 +10,7 @@ import { navLinks } from "./content";
 import styles from "./navbar.module.css";
 import { CONTAINER, PillLink } from "./ui";
 
-const linkColor = (index: number) => (index === 0 ? "text-[#1E40AF]" : "text-grey-500");
+const linkColor = (index: number) => (index === 0 ? "text-primary-500" : "text-grey-500");
 
 // The lines of the menu icon. When the button is expanded the outer two meet in the middle as an X.
 const BAR =
@@ -82,7 +82,7 @@ export function Navbar() {
                 <a
                   href={link.href}
                   aria-current={index === 0 ? "page" : undefined}
-                  className={cn("text-base leading-5 font-medium transition-colors hover:text-[#1E40AF]", linkColor(index))}
+                  className={cn("text-base leading-5 font-medium transition-colors hover:text-primary-500", linkColor(index))}
                 >
                   {link.label}
                 </a>
