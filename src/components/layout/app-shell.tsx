@@ -249,10 +249,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <nav
               className={cn(
                 "fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/98 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-18px_54px_-42px_rgba(15,23,42,0.5)] backdrop-blur lg:hidden",
-                // gap-x keeps "Book Doctor" and "Appointments" from touching at 375px, where
-                // each label fills its column exactly.
+                // "Book Doctor" and "Appointments" columns are never narrower than their words, so the
+                // labels show in full on small phones; Home, Messages and Profile share the rest.
                 user.role === "patient"
-                  ? "grid grid-cols-[1fr_1fr_1.25fr_1fr_1fr] items-end gap-x-1"
+                  ? "grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(max-content,1.25fr)_minmax(max-content,1fr)_minmax(0,1fr)] items-end gap-x-1 max-[389px]:px-1 max-[389px]:gap-x-0.5"
                   : "flex gap-2 overflow-x-auto",
               )}
               aria-label="Bottom navigation"
@@ -265,7 +265,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     key={`${item.href}-${item.label}`}
                     href={item.href}
                     className={cn(
-                      "flex min-w-0 flex-col items-center gap-1 rounded-[8px] px-1 py-2 text-[11px] font-semibold text-slate-500 transition-all duration-200 active:scale-[0.97]",
+                      "flex min-w-0 flex-col items-center gap-1 rounded-[8px] px-1 py-2 text-[11px] max-[389px]:px-0 font-semibold text-slate-500 transition-all duration-200 active:scale-[0.97]",
                       user.role !== "patient" && "min-w-[92px]",
                       active && "text-[#2563EB]",
                       item.primary && "-mt-5 text-[#2563EB]",
@@ -280,7 +280,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     >
                       <Icon className={item.primary ? "h-6 w-6" : "h-5 w-5"} />
                     </span>
-                    <span className="truncate">{item.label}</span>
+                    {/* max-w-full lets the label shorten inside its column instead of running into the next one. */}
+                    <span className="max-w-full truncate max-[389px]:text-[10px] max-[389px]:tracking-[-0.02em]">{item.label}</span>
                   </Link>
                 );
               })}

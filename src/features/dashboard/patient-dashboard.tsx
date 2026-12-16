@@ -352,10 +352,11 @@ function ServiceCard({
   return (
     <div className="grid content-between gap-6 rounded-[20px] bg-grey-50 p-5">
       <div className="grid gap-6">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-[9px]">
+        {/* Wraps so the "Available now" pill drops below the title on narrow phones instead of covering it. */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-[9px]">
             <IconTile icon={icon} />
-            <h3 className="type-body-giant text-black-500">{title}</h3>
+            <h3 className="type-body-giant min-w-0 text-black-500">{title}</h3>
           </div>
           <Pill tone="success" size="md">
             Available now
