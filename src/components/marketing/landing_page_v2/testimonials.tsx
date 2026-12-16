@@ -60,7 +60,8 @@ export function Testimonials() {
         ))}
       </CardSlider>
 
-      <div className="mt-[60px] hidden flex-col gap-6 pb-[60px] lg:flex">
+      {/* Kept inside the page width, with the cards fading in and out at the edges. */}
+      <div className={cn(CONTAINER, "mt-[60px] hidden flex-col gap-6 pb-[60px] lg:flex", "[mask-image:linear-gradient(to_right,transparent,#000_48px,#000_calc(100%_-_48px),transparent)]")}>
         {rows.map((row, index) => (
           <Marquee
             key={index}

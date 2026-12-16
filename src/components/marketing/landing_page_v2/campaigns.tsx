@@ -76,7 +76,8 @@ export function Campaigns() {
         ))}
       </CardSlider>
 
-      <div className="mt-[59px] hidden flex-col gap-10 pb-10 lg:flex">
+      {/* Kept inside the page width, with the cards fading in and out at the edges. */}
+      <div className={cn(CONTAINER, "mt-[59px] hidden flex-col gap-10 pb-10 lg:flex", "[mask-image:linear-gradient(to_right,transparent,#000_48px,#000_calc(100%_-_48px),transparent)]")}>
         {rows.map((row, index) => (
           <Marquee
             key={index}
