@@ -52,8 +52,8 @@ export function Testimonials() {
         </h2>
       </div>
 
-      {/* Phones and tablets step through the stories with arrows; desktop keeps the moving rows from the design. */}
-      <CardSlider label="Testimonials" className={cn(CONTAINER, "mt-10 lg:hidden")} trackClassName="gap-6">
+      {/* Phones and tablets get a slider that plays by itself; desktop keeps the moving rows from the design. */}
+      <CardSlider label="Testimonials" autoplayMs={4000} className={cn(CONTAINER, "mt-10 lg:hidden")} trackClassName="gap-6">
         {stories.map((story, storyIndex) => (
           // The slider clips its edges, which would cut the wide soft shadow into a grey box.
           <TestimonialCard key={storyIndex} testimonial={story} repeat={false} className="border border-grey-200 shadow-none!" />
