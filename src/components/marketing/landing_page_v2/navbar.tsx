@@ -138,32 +138,78 @@ export function Navbar() {
         <div
           id="lp2-mobile-menu"
           className={cn(
-            "absolute inset-x-0 top-full mt-2 origin-top rounded-3xl bg-white p-5 shadow-300 transition-[opacity,translate,scale,display] transition-discrete motion-reduce:transition-none lg:hidden",
+            "absolute inset-x-0 top-full mt-2 origin-top rounded-[28px] bg-white p-3 shadow-[0_24px_48px_-16px_rgb(19_25_39/0.25)] transition-[opacity,translate,scale,display] transition-discrete motion-reduce:transition-none lg:hidden",
             open
               ? "block duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] starting:-translate-y-3 starting:scale-[0.97] starting:opacity-0"
               : "hidden -translate-y-3 scale-[0.97] opacity-0 duration-200 ease-in",
           )}
         >
-          <ul className="flex flex-col">
+          {/* Numbered rows with an arrow that slides on tap; the current page is highlighted with a pulsing dot. */}
+          <ul className="flex flex-col divide-y divide-grey-100">
             {navLinks.map((link, index) => (
               <li key={link.href} className={ROW} style={rowDelay(index)}>
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={cn("block rounded-xl px-3 py-3 text-base leading-5 font-medium hover:bg-primary-50", linkColor(index))}
+                  aria-current={index === 0 ? "page" : undefined}
+                  className={cn(
+                    "group/row my-1 flex items-center gap-4 rounded-2xl px-3 py-3 outline-none transition-colors hover:bg-primary-50 focus-visible:shadow-[0_0_0_3px_#AEB6FB] active:bg-primary-100",
+                    index === 0 && "bg-primary-50",
+                  )}
                 >
-                  {link.label}
+                  <span className="w-6 font-manrope text-xs font-bold text-primary-400 tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="flex flex-1 items-center gap-2 font-manrope text-lg leading-6 font-bold text-black-500">
+                    {link.label}
+                    {index === 0 && (
+                      <span aria-hidden="true" className="relative flex size-2">
+                        <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary-400 opacity-60 motion-reduce:animate-none" />
+                        <span className="relative inline-flex size-2 rounded-full bg-primary-500" />
+                      </span>
+                    )}
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="size-5 text-primary-500 transition-transform duration-200 group-hover/row:translate-x-1 group-active/row:translate-x-1 motion-reduce:transition-none"
+                  >
+                    <path d="M4 12h14M13 6.5 18.5 12 13 17.5" />
+                  </svg>
                 </a>
               </li>
             ))}
           </ul>
-          <div className={cn(ROW, "mt-3 flex gap-2")} style={rowDelay(navLinks.length)}>
-            <PillLink href="/register" variant="clear" className="flex-1" onClick={() => setOpen(false)}>
-              Signup
-            </PillLink>
-            <PillLink href="/login" className="flex-1" onClick={() => setOpen(false)}>
-              Login
-            </PillLink>
+
+          {/* The account buttons sit on a brand-blue panel, like the install prompt. */}
+          <div
+            className={cn(ROW, "relative mt-4 overflow-hidden rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 p-4 text-white")}
+            style={rowDelay(navLinks.length)}
+          >
+            <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 size-24 rounded-full bg-white/10" />
+            <p className="relative font-manrope text-base leading-6 font-bold">Care, when you need it</p>
+            <p className="relative text-sm leading-5 text-white/75">See a doctor online or book a nurse at home.</p>
+            <div className="relative mt-4 flex gap-2">
+              <Link
+                href="/register"
+                prefetch={false}
+                onClick={() => setOpen(false)}
+                className="flex h-11 flex-1 items-center justify-center rounded-full border border-white/50 text-sm font-semibold text-white outline-none transition-colors hover:bg-white/10 focus-visible:shadow-[0_0_0_3px_#AEB6FB]"
+              >
+                Signup
+              </Link>
+              <Link
+                href="/login"
+                prefetch={false}
+                onClick={() => setOpen(false)}
+                className="flex h-11 flex-1 items-center justify-center rounded-full bg-white text-sm font-bold text-primary-600 outline-none transition-transform active:scale-[0.98] focus-visible:shadow-[0_0_0_3px_#AEB6FB]"
+              >
+                Login
+              </Link>
+            </div>
           </div>
         </div>
       </div>
