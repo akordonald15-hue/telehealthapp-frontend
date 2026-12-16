@@ -4,6 +4,7 @@ import { ArrowDownUp, ArrowLeft, BadgeCheck, Check, EllipsisVertical, MessageSqu
 import { cn } from "@/lib/utils";
 import { ChatThread, SwapChips, type ChatItem } from "./chat-animations";
 import { NotificationChip } from "./notification-chip";
+import { ReadMore } from "./read-more";
 import { images } from "./content";
 import { Accent, BODY, CARD_TITLE, CONTAINER, ImageSlot, SECTION_GAP, SectionHeader } from "./ui";
 
@@ -213,25 +214,21 @@ function ConsultCard() {
   );
 }
 
-type TextCardProps = { title: string; copy: string; copyClassName: string; Icon: LucideIcon; checks: string[]; wide?: boolean };
+type TextCardProps = { title: string; copy: string; Icon: LucideIcon; checks: string[] };
 
-// The checks repeat what the copy already promises, as quick badges that fill the card on wide screens.
-function TextCard({ title, copy, copyClassName, Icon, checks, wide = false }: TextCardProps) {
+// Both cards are the same width and height: the copy shows three lines with "Read more" for the rest, and the checks,
+// which repeat what the copy promises, sit along the bottom.
+function TextCard({ title, copy, Icon, checks }: TextCardProps) {
   return (
-    <article
-      className={cn(
-        "flex flex-col gap-6 rounded-3xl bg-grey-50 p-6 sm:p-7 lg:p-8",
-        wide && "lg:flex-row lg:items-center lg:justify-between lg:gap-10",
-      )}
-    >
-      <div>
+    <article className="flex flex-col gap-6 rounded-3xl bg-grey-50 p-6 sm:p-7 lg:p-8">
+      <div className="flex flex-1 flex-col">
         <span aria-hidden="true" className="mb-4 flex size-11 items-center justify-center rounded-full bg-primary-50 text-primary-500 lg:mb-5 lg:size-12">
           <Icon className="size-5 lg:size-6" strokeWidth={1.75} />
         </span>
-        <h3 className={cn(CARD_TITLE, "text-black-500 max-lg:text-[22px]!")}>{title}</h3>
-        <p className={cn(BODY, "mt-2 text-grey-500 max-lg:text-base! lg:mt-3", copyClassName)}>{copy}</p>
+        <h3 className={cn(CARD_TITLE, "mb-2 text-black-500 max-lg:text-[22px]! lg:mb-3")}>{title}</h3>
+        <ReadMore text={copy} className={cn(BODY, "text-grey-500 max-lg:text-base!")} buttonClassName="text-primary-500" />
       </div>
-      <ul className={cn("flex flex-wrap gap-2", wide && "lg:shrink-0 lg:flex-col lg:items-start lg:gap-3")}>
+      <ul className="flex flex-wrap gap-2">
         {checks.map((check) => (
           <li
             key={check}
@@ -267,21 +264,18 @@ export function WhyChoose() {
           <DashboardCard />
           <ConsultCard />
         </div>
-        <div className="grid gap-4 max-lg:mx-auto max-lg:w-full max-lg:max-w-[640px] sm:grid-cols-2 sm:gap-6 lg:grid-cols-[461fr_819fr] lg:gap-8">
+        <div className="grid auto-rows-fr gap-4 max-lg:mx-auto max-lg:w-full max-lg:max-w-[640px] sm:grid-cols-2 sm:gap-6 lg:gap-8">
           <TextCard
             Icon={ShieldCheck}
             title="Safety First"
             copy="Identity verification and strict clinical protocols on every visit."
-            copyClassName="max-w-[405px]"
             checks={["ID verified", "Clinical protocols"]}
           />
           <TextCard
             Icon={BadgeCheck}
             title="Vetted Professionals"
             copy="Licensed, credential-checked, and interviewed before joining Caretekk."
-            copyClassName="max-w-[520px]"
             checks={["Licensed", "Credential-checked", "Interviewed"]}
-            wide
           />
         </div>
       </div>
