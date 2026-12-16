@@ -1,6 +1,5 @@
 import { AppCta } from "./app-cta";
 import { Campaigns } from "./campaigns";
-import { Doctors, Technology } from "./doctors";
 import { Faq } from "./faq";
 import { Footer } from "./footer";
 import { Hero } from "./hero";
@@ -33,8 +32,6 @@ export function LandingPageV2() {
         <WhyChoose />
         <Services />
         <Steps />
-        <Technology />
-        <Doctors />
         <HowWeCanHelp />
         <Campaigns />
         <Testimonials />
