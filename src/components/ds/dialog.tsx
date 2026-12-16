@@ -100,7 +100,7 @@ export function Dialog({
   return (
     <div
       role="presentation"
-      className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-black-500/30 p-4"
+      className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-black-500/30 p-4 max-sm:items-end max-sm:overflow-hidden max-sm:p-0"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -114,9 +114,11 @@ export function Dialog({
         tabIndex={-1}
         className={cn(
           "relative my-auto w-full max-w-[647px] rounded-[16px] border-[10px] border-black-500/14 bg-white bg-clip-padding px-5 pb-8 pt-12 outline-none sm:px-[43px] sm:pb-[43px] sm:pt-[55px]",
+          "max-sm:my-0 max-sm:max-h-[92dvh] max-sm:overflow-y-auto max-sm:overscroll-contain max-sm:rounded-b-none max-sm:rounded-t-[28px] max-sm:border-0 max-sm:pb-[calc(1.5rem+env(safe-area-inset-bottom))] max-sm:pt-9 max-sm:shadow-800 max-sm:animate-[sheet-up_280ms_cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:animate-none",
           className,
         )}
       >
+        <span aria-hidden="true" className="absolute left-1/2 top-2.5 h-1 w-10 -translate-x-1/2 rounded-full bg-grey-200 sm:hidden" />
         <button
           type="button"
           aria-label="Close"
@@ -129,15 +131,15 @@ export function Dialog({
         </button>
         <div className="mx-auto grid max-w-[394px] justify-items-center gap-2.5 text-center">
           {Icon ? (
-            <span className={cn("mb-1 flex size-[94px] items-center justify-center rounded-full", iconTones[iconTone])}>
-              <Icon className="size-10" />
+            <span className={cn("mb-1 flex size-16 items-center justify-center rounded-full sm:size-[94px]", iconTones[iconTone])}>
+              <Icon className="size-8 sm:size-10" />
             </span>
           ) : null}
-          <h2 id={titleId} className="type-page-title text-black-500">
+          <h2 id={titleId} className="type-page-title text-black-500 max-sm:text-[22px]! max-sm:leading-7!">
             {title}
           </h2>
           {description ? (
-            <p id={descriptionId} className="type-card-title text-grey-500">
+            <p id={descriptionId} className="type-card-title text-grey-500 max-sm:text-sm!">
               {description}
             </p>
           ) : null}

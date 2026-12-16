@@ -24,6 +24,7 @@ import { appointmentsApi, paymentsApi } from "@/lib/api/endpoints";
 import { getFriendlyErrorMessage } from "@/lib/ui/error-copy";
 import type { Appointment, AppointmentStatus, Payment, ProviderDoctor } from "@/lib/types/backend";
 
+import { cn } from "@/lib/utils";
 import { Chip, DoctorAvatar, doctorTitle, FilterChip, IconTile, Skeleton, StatCard } from "@/features/patient/blocks";
 
 import { upcomingConsultationSlots } from "./consultation-slots";
@@ -193,6 +194,32 @@ function Fact({ label, value }: { label: string; value: string }) {
 
 // ---------- appointment card ----------
 
+/** The review form, folded behind a "Rate" button on phones so past visits don't fill the screen; always open from sm up. */
+function PhoneReview({ appointmentId }: { appointmentId: number }) {
+  const [open, setOpen] = useState(false);
+  const id = `review-${appointmentId}`;
+  return (
+    <div className="grid gap-3">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((value) => !value)}
+        className="flex items-center justify-between gap-3 rounded-2xl border border-primary-100 bg-primary-50 px-4 py-3 text-left transition hover:bg-primary-100 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus sm:hidden"
+      >
+        <span className="grid gap-0.5">
+          <span className="font-manrope text-sm font-bold text-black-500">How was this consultation?</span>
+          <span aria-hidden="true" className="text-base leading-none tracking-[0.2em] text-warning-400">★★★★★</span>
+        </span>
+        <span className="font-manrope text-sm font-semibold text-primary-500">{open ? "Close" : "Rate"}</span>
+      </button>
+      <div id={id} className={cn(!open && "max-sm:hidden")}>
+        <ConsultationReviewForm appointmentId={appointmentId} />
+      </div>
+    </div>
+  );
+}
+
 function AppointmentCard({
   item,
   doctor,
@@ -212,14 +239,14 @@ function AppointmentCard({
   const unpaid = item.status === "pending_payment" || item.status === "payment_rejected";
 
   return (
-    <article className="grid gap-3 rounded-[20px] border border-grey-200 bg-white px-5 pb-6 pt-6 sm:px-[49px] sm:pt-[31px]">
-      <div className="grid gap-[34px]">
-        <div className="flex flex-col-reverse items-start gap-4 sm:flex-row sm:justify-between">
-          <div className="flex min-w-0 items-center gap-5 sm:gap-[29px]">
+    <article className="grid gap-3 rounded-[20px] border border-grey-200 bg-white p-4 sm:px-[49px] sm:pb-6 sm:pt-[31px]">
+      <div className="grid gap-4 sm:gap-[34px]">
+        <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-[29px]">
             <DoctorAvatar name={name} imageUrl={doctor?.profile_image_url} />
-            <div className="grid min-w-0 gap-3">
-              <div className="grid justify-items-start gap-[9px]">
-                <h3 className="type-section-heading truncate text-black">{name}</h3>
+            <div className="grid min-w-0 gap-1.5 sm:gap-3">
+              <div className="grid justify-items-start gap-1.5 sm:gap-[9px]">
+                <h3 className="type-section-heading truncate text-black max-sm:text-lg! max-sm:leading-6!">{name}</h3>
                 <Pill tone="verified" size="card">
                   Verified License
                 </Pill>
@@ -231,17 +258,17 @@ function AppointmentCard({
             {pill.label}
           </Pill>
         </div>
-        <dl className="grid grid-cols-2 gap-x-[30px] gap-y-4 sm:max-w-[680px] sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-2xl bg-grey-50 p-3 sm:max-w-[680px] sm:grid-cols-4 sm:gap-x-[30px] sm:gap-y-4 sm:bg-transparent sm:p-0">
           <Fact label="When" value={whenLabel(item.scheduled_at)} />
           <Fact label="Type" value="Virtual consultation" />
           <Fact label="Reference" value={reference(item)} />
           <Fact label="Paid" value={paid} />
         </dl>
       </div>
-      <div className="grid gap-[22px] border-t border-grey-200 pt-[22px]">
+      <div className="grid gap-4 border-t border-grey-200 pt-4 sm:gap-[22px] sm:pt-[22px]">
         {item.rating ? <ConsultationReviewSummary rating={item.rating} /> : null}
-        {canRateAppointment(item) ? <ConsultationReviewForm appointmentId={item.id} /> : null}
-        <div className="flex flex-wrap justify-end gap-3 sm:gap-[21px]">
+        {canRateAppointment(item) ? <PhoneReview appointmentId={item.id} /> : null}
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-end sm:gap-[21px] [&>:only-child]:col-span-2 [&>:nth-child(3)]:col-span-2">
           {upcoming && reschedulable.includes(item.status) ? (
             <Button type="button" variant="soft" size="compact" onClick={onReschedule}>
               Reschedule
@@ -283,9 +310,9 @@ function DetailsDialog({ item, paid, onClose, onCancel }: { item: Appointment; p
   const upcoming = group(item) === "upcoming";
   return (
     <Dialog open onClose={onClose} title="Appointment details" icon={CheckIcon}>
-      <div className="mt-[50px] grid gap-10">
+      <div className="mt-6 grid gap-6 sm:mt-[50px] sm:gap-10">
         <div className="grid gap-2.5 sm:px-2">
-          <dl className="grid gap-[30px]">
+          <dl className="grid gap-4 sm:gap-[30px]">
             <DetailRow label="Practitioner" value={doctorName(item)} />
             <DetailRow label="When" value={whenLabel(item.scheduled_at)} />
             <DetailRow label="Type" value="Virtual consultation" />
@@ -339,8 +366,8 @@ function RescheduleDialog({ item, doctor, onClose }: { item: Appointment; doctor
       icon={CheckIcon}
       description={`${doctorName(item)} · currently ${whenLabel(item.scheduled_at)}. Pick a new time below.`}
     >
-      <div className="mt-[53px] grid gap-[45px]">
-        <div role="radiogroup" aria-label="New time" className="grid grid-cols-2 gap-x-5 gap-y-[21px] sm:mx-auto sm:grid-cols-3">
+      <div className="mt-6 grid gap-6 sm:mt-[53px] sm:gap-[45px]">
+        <div role="radiogroup" aria-label="New time" className="grid grid-cols-2 gap-2 sm:mx-auto sm:grid-cols-3 sm:gap-x-5 sm:gap-y-[21px]">
           {slots.map((slot) => (
             <Chip key={slot} selected={selected === slot} onClick={() => setSelected(slot)}>
               {slotLabel(slot)}
@@ -352,7 +379,7 @@ function RescheduleDialog({ item, doctor, onClose }: { item: Appointment; doctor
             {getFriendlyErrorMessage(reschedule.error, "appointments")}
           </p>
         ) : null}
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-2 max-sm:flex max-sm:flex-col-reverse sm:grid-cols-2 sm:gap-5">
           <Button type="button" variant="secondary" size="lg" onClick={onClose}>
             Keep Current time
           </Button>
@@ -497,7 +524,7 @@ export function PatientAppointments() {
     );
   } else if (visible.length) {
     body = (
-      <div className="grid gap-[15px]">
+      <div className="grid gap-3 sm:gap-[15px]">
         {visible.map((item) => (
           <AppointmentCard
             key={item.id}
@@ -536,16 +563,16 @@ export function PatientAppointments() {
   }
 
   return (
-    <div className="grid gap-[28px] lg:-mt-1">
+    <div className="grid gap-4 sm:gap-[28px] lg:-mt-1">
       <div className="flex justify-end">{bookButton}</div>
-      <div className="grid gap-[30px]">
-        <div className="grid gap-5">
-          <div className="grid gap-4 md:grid-cols-3">
-            <StatCard icon={GoogleDocsIcon} tone="primary" label="Upcoming" value={counts.upcoming} loading={appointments.isLoading} />
-            <StatCard icon={CalendarIcon} tone="warning" label="Past" value={counts.past} loading={appointments.isLoading} />
-            <StatCard icon={CancelIcon} tone="danger" label="Cancelled" value={counts.cancelled} loading={appointments.isLoading} />
+      <div className="grid gap-4 sm:gap-[30px]">
+        <div className="grid gap-3 sm:gap-5">
+          <div className="grid grid-cols-3 gap-2 sm:gap-4">
+            <StatCard icon={GoogleDocsIcon} tone="primary" label="Upcoming" value={counts.upcoming} loading={appointments.isLoading} compact />
+            <StatCard icon={CalendarIcon} tone="warning" label="Past" value={counts.past} loading={appointments.isLoading} compact />
+            <StatCard icon={CancelIcon} tone="danger" label="Cancelled" value={counts.cancelled} loading={appointments.isLoading} compact />
           </div>
-          <div className="grid gap-[26px] rounded-[20px] border border-grey-200 bg-white px-5 py-6 sm:px-11 sm:py-10">
+          <div className="grid gap-3 overflow-hidden rounded-[20px] border border-grey-200 bg-white p-4 [--row-bleed:1rem] sm:gap-[26px] sm:px-11 sm:py-10">
             <label className="relative block max-w-[546px]">
               <span className="sr-only">Search appointments</span>
               <StarIcon className="pointer-events-none absolute left-3 top-1/2 size-6 -translate-y-1/2 text-grey-400" />
@@ -555,10 +582,10 @@ export function PatientAppointments() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search names or reference"
-                className="min-h-[52px]! pl-12!"
+                className="min-h-12! pl-12! sm:min-h-[52px]!"
               />
             </label>
-            <div role="group" aria-label="Filter appointments" className="flex flex-wrap gap-2.5">
+            <div role="group" aria-label="Filter appointments" className="scroll-row flex sm:flex-wrap gap-2 sm:gap-2.5">
               {filters.map((option) => (
                 <FilterChip key={option.value} selected={filter === option.value} onClick={() => setFilter(option.value)}>
                   {option.label}

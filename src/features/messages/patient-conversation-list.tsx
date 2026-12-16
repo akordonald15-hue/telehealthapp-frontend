@@ -45,19 +45,19 @@ function ConversationRow({
         onClick={onSelect}
         aria-current={isActive ? "true" : undefined}
         className={cn(
-          "flex w-full items-start gap-3 rounded-[12px] px-2 py-5 text-left transition hover:bg-grey-50 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus sm:gap-4",
+          "flex w-full items-center gap-3 rounded-[12px] px-2 py-3.5 text-left sm:items-start sm:py-5 transition hover:bg-grey-50 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus sm:gap-4",
           isActive && "bg-primary-50 hover:bg-primary-50",
         )}
       >
         <span
           aria-hidden="true"
-          className="flex size-[50px] shrink-0 items-center justify-center rounded-full bg-primary-100 font-manrope text-base font-bold text-primary-500"
+          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-100 font-manrope text-base font-bold text-primary-500 sm:size-[50px]"
         >
           {initials(name)}
         </span>
         <span className="grid min-w-0 flex-1 gap-1">
           <span className="flex items-start justify-between gap-3">
-            <span className="type-section-heading truncate text-black-500">{name}</span>
+            <span className="type-section-heading truncate text-black-500 max-sm:text-base! max-sm:leading-6!">{name}</span>
             {time ? <span className="type-body-sm shrink-0 pt-0.5 text-grey-400">{time}</span> : null}
           </span>
           <span className="flex items-center justify-between gap-3">
@@ -182,8 +182,8 @@ export function PatientConversationList({
   }
 
   return (
-    <div className={cn("min-w-0 flex-col gap-6 rounded-[20px] border border-grey-200 bg-white p-4 sm:p-[25px] lg:h-[760px]", className)}>
-      <div className="grid gap-5">
+    <div className={cn("min-w-0 flex-col gap-4 bg-white [--row-bleed:1rem] sm:gap-6 lg:h-[760px] lg:rounded-[20px] lg:border lg:border-grey-200 lg:p-[25px]", className)}>
+      <div className="grid gap-3 sm:gap-5">
         <label className="relative block">
           <span className="sr-only">Search conversations</span>
           <SearchIcon className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-grey-400" />
@@ -195,7 +195,7 @@ export function PatientConversationList({
             className="rounded-[8px]! pl-12!"
           />
         </label>
-        <div role="group" aria-label="Filter conversations" className="flex flex-wrap gap-3">
+        <div role="group" aria-label="Filter conversations" className="scroll-row flex sm:flex-wrap gap-2 sm:gap-3">
           <Chip selected={filter === "all"} onClick={() => setFilter("all")}>
             All
           </Chip>

@@ -106,7 +106,7 @@ const steps = [
 
 function BookingSteps({ current }: { current: 0 | 1 | 2 }) {
   return (
-    <ol aria-label="Booking steps" className="flex w-fit max-w-full flex-wrap gap-2 rounded-[20px] border border-grey-200 bg-white p-3.5 sm:gap-6 sm:px-7">
+    <ol aria-label="Booking steps" className="grid w-full grid-cols-3 gap-1 rounded-full border border-grey-200 bg-white p-1.5 sm:flex sm:w-fit sm:max-w-full sm:flex-wrap sm:gap-6 sm:rounded-[20px] sm:p-3.5 sm:px-7">
       {steps.map((step, index) => {
         const Icon = step.icon;
         return (
@@ -114,12 +114,12 @@ function BookingSteps({ current }: { current: 0 | 1 | 2 }) {
             key={step.label}
             aria-current={index === current ? "step" : undefined}
             className={cn(
-              "type-card-title inline-flex min-h-10 items-center gap-2.5 rounded-full px-4 sm:px-5",
+              "type-card-title inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full px-2 max-sm:text-sm! sm:gap-2.5 sm:px-5",
               index <= current ? "bg-primary-500 text-white" : "text-primary-500",
             )}
           >
             {step.label}
-            <Icon className="size-5" />
+            <Icon className="size-4 shrink-0 max-[359px]:hidden sm:size-5" />
           </li>
         );
       })}
@@ -129,7 +129,7 @@ function BookingSteps({ current }: { current: 0 | 1 | 2 }) {
 
 function Summary({ doctor, name, time }: { doctor?: ProviderDoctor; name: string; time: string | null }) {
   return (
-    <aside aria-label="Booking summary" className="grid content-start gap-6 rounded-[20px] border border-grey-200 bg-white px-5 py-6 sm:p-8">
+    <aside aria-label="Booking summary" className="grid content-start gap-4 rounded-[20px] border border-grey-200 bg-white p-4 max-lg:order-first sm:gap-6 sm:p-8">
       <div className="flex items-center gap-4">
         <DoctorAvatar name={name} imageUrl={doctor?.profile_image_url} />
         <div className="min-w-0">
@@ -158,7 +158,7 @@ function Summary({ doctor, name, time }: { doctor?: ProviderDoctor; name: string
 }
 
 function Panel({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <section className={cn("grid content-start gap-8 rounded-[20px] border border-grey-200 bg-white px-5 py-6 sm:p-8", className)}>{children}</section>;
+  return <section className={cn("grid content-start gap-6 rounded-[20px] border border-grey-200 bg-white p-4 sm:gap-8 sm:p-8", className)}>{children}</section>;
 }
 
 function Message({ title, children, action }: { title: string; children: React.ReactNode; action?: React.ReactNode }) {
@@ -277,7 +277,7 @@ function PaystackReturn({ checkout, doctor }: { checkout: StoredCheckout | null;
   }
 
   return (
-    <div className="grid gap-[30px] lg:mt-5">
+    <div className="grid gap-4 sm:gap-[30px] lg:mt-5">
       <BookingSteps current={status === "success" ? 2 : 1} />
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,450px)]">
         {body ?? <Message title="Booking confirmed">Reference {reference(checkout.appointmentId)}.</Message>}
@@ -460,14 +460,14 @@ export function BookConsultation() {
   const transferConfirmed = transferStatus === "success";
 
   return (
-    <div className="grid gap-[30px] lg:mt-5">
+    <div className="grid gap-4 sm:gap-[30px] lg:mt-5">
       <BookingSteps current={transferConfirmed ? 2 : step === "details" ? 0 : 1} />
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,450px)]">
         {step === "details" ? (
           <Panel>
             <fieldset className="grid gap-5">
-              <legend className="type-section-heading mb-5 text-black">Pick a time</legend>
-              <div className="flex flex-wrap gap-2.5">
+              <legend className="type-section-heading mb-4 text-black sm:mb-5">Pick a time</legend>
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
                 {consultNow ? (
                   <Chip selected={slot === NOW} onClick={() => setSlot(NOW)}>
                     Now
@@ -501,7 +501,7 @@ export function BookConsultation() {
                 maxLength={1000}
                 onChange={(event) => setReason(event.target.value)}
                 placeholder="Describe your symptoms or what you need help with."
-                className="min-h-[210px]"
+                className="min-h-[140px] sm:min-h-[210px]"
               />
             </div>
 

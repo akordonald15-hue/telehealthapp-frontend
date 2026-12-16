@@ -608,12 +608,12 @@ export function MessagesClient() {
     const showConversation = Boolean(activeThread && isMobileChatOpen);
     return (
       <section aria-labelledby="patient-messages-title" className="overflow-hidden rounded-[20px] border border-grey-200 bg-white lg:mt-5">
-        <div className="flex min-h-[72px] items-center border-b border-grey-200 bg-primary-50 px-5 py-4 sm:px-6">
-          <h2 id="patient-messages-title" className="type-page-title text-black">
+        <div className="flex min-h-14 items-center border-b border-grey-200 bg-primary-50 px-4 py-3 sm:min-h-[72px] sm:px-6 sm:py-4">
+          <h2 id="patient-messages-title" className="type-page-title text-black max-sm:text-[22px]! max-sm:leading-7!">
             Messages
           </h2>
         </div>
-        <div className="grid gap-6 p-3 sm:p-[30px] lg:grid-cols-[minmax(280px,5fr)_minmax(0,6fr)] lg:items-start">
+        <div className="grid gap-6 p-4 sm:p-[30px] lg:grid-cols-[minmax(280px,5fr)_minmax(0,6fr)] lg:items-start">
           <PatientConversationList
             className={showConversation ? "hidden lg:flex" : "flex"}
             threads={threadItems}
@@ -630,7 +630,7 @@ export function MessagesClient() {
               className={cn(
                 // When banners (e.g. the dispute form) leave too little room, the whole pane scrolls
                 // rather than hiding the composer.
-                "h-[calc(100dvh-16rem)] min-h-[480px] flex-col overflow-y-auto rounded-[20px] border border-grey-200 bg-white lg:h-[760px]",
+                "h-[calc(100dvh-16rem)] min-h-[480px] flex-col overflow-y-auto rounded-[20px] border-grey-200 bg-white max-lg:-m-4 max-lg:rounded-none sm:max-lg:-m-[30px] lg:h-[760px] lg:border",
                 showConversation ? "flex" : "hidden lg:flex",
               )}
             >

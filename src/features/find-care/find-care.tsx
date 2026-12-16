@@ -43,7 +43,7 @@ function DoctorCard({ doctor }: { doctor: ProviderDoctor }) {
   const today = isAvailableToday(doctor);
 
   return (
-    <article className="grid content-between gap-6 rounded-[20px] border border-grey-200 bg-white px-5 py-6 sm:px-8 sm:py-7">
+    <article className="grid content-between gap-4 rounded-[20px] border border-grey-200 bg-white p-4 sm:gap-6 sm:px-8 sm:py-7">
       <div className="flex items-start gap-4 sm:gap-7">
         <DoctorAvatar name={name} imageUrl={doctor.profile_image_url} />
         <div className="grid min-w-0 flex-1 gap-2">
@@ -61,8 +61,8 @@ function DoctorCard({ doctor }: { doctor: ProviderDoctor }) {
           <p className="type-helper-text text-grey-400">{specialtyLabel(doctor)}</p>
         </div>
       </div>
-      <div className="flex flex-col gap-4 border-t border-grey-200 pt-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="grid gap-2">
+      <div className="flex flex-col gap-3 border-t border-grey-200 pt-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:pt-5">
+        <div className="flex flex-wrap items-center gap-2 sm:grid">
           <p className="type-helper-text flex items-center gap-2 text-grey-400">
             <span aria-hidden="true" className={cn("size-3 rounded-full", today ? "bg-success-500" : "bg-grey-300")} />
             {today ? "Available:" : "Next available:"}
@@ -200,8 +200,8 @@ export function FindCare() {
   }
 
   return (
-    <div className="grid gap-[30px] lg:mt-5">
-      <section aria-label="Search and filters" className="grid gap-6 rounded-[20px] border border-grey-200 bg-white px-5 py-6 sm:px-11 sm:py-10">
+    <div className="grid gap-6 sm:gap-[30px] lg:mt-5">
+      <section aria-label="Search and filters" className="grid gap-4 overflow-hidden rounded-[20px] border border-grey-200 bg-white px-4 py-4 [--row-bleed:1rem] sm:gap-6 sm:px-11 sm:py-10">
         <label className="relative block max-w-[546px]">
           <span className="sr-only">Search doctors</span>
           <SearchIcon className="pointer-events-none absolute left-3 top-1/2 size-6 -translate-y-1/2 text-grey-400" />
@@ -211,12 +211,12 @@ export function FindCare() {
             value={search}
             onChange={(event) => change(setSearch)(event.target.value)}
             placeholder="Search name or speciality"
-            className="min-h-[52px]! pl-12!"
+            className="min-h-12! pl-12! sm:min-h-[52px]!"
           />
         </label>
-        <div className="grid gap-3 sm:flex sm:items-start sm:gap-5">
-          <p className="type-helper-text shrink-0 uppercase text-black-500 sm:mt-2.5">Specialities:</p>
-          <div role="group" aria-label="Specialities" className="flex flex-wrap gap-2.5">
+        <div className="grid gap-2 sm:flex sm:items-start sm:gap-5">
+          <p className="type-helper-text shrink-0 uppercase text-black-500 max-sm:text-xs max-sm:tracking-wide max-sm:text-grey-400 sm:mt-2.5">Specialities:</p>
+          <div role="group" aria-label="Specialities" className="scroll-row flex sm:flex-wrap gap-2 sm:gap-2.5">
             <Chip selected={specialty === ALL} onClick={() => change(setSpecialty)(ALL)}>
               All Care
             </Chip>
@@ -227,15 +227,15 @@ export function FindCare() {
             ))}
             <Link
               href="/home-care/book"
-              className="type-card-title inline-flex min-h-10 items-center justify-center rounded-[20px] bg-grey-50 px-[23px] py-2.5 text-grey-500 transition hover:bg-primary-50 hover:text-primary-500 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus"
+              className="type-card-title inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-[20px] bg-grey-50 px-[23px] py-2.5 text-grey-500 max-sm:min-h-9 max-sm:px-4 max-sm:py-2 max-sm:text-sm! transition hover:bg-primary-50 hover:text-primary-500 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus"
             >
               Home Care Nurses
             </Link>
           </div>
         </div>
-        <div className="grid gap-3 border-t border-grey-200 pt-6 sm:flex sm:items-center sm:gap-5">
-          <p className="type-helper-text shrink-0 uppercase text-black-500">Quick filters:</p>
-          <div role="group" aria-label="Quick filters" className="flex flex-wrap gap-2.5">
+        <div className="grid gap-2 border-t border-grey-200 pt-4 sm:flex sm:items-center sm:gap-5 sm:pt-6">
+          <p className="type-helper-text shrink-0 uppercase text-black-500 max-sm:text-xs max-sm:tracking-wide max-sm:text-grey-400">Quick filters:</p>
+          <div role="group" aria-label="Quick filters" className="scroll-row flex sm:flex-wrap gap-2 sm:gap-2.5">
             <FilterChip selected={todayOnly} onClick={() => change(setTodayOnly)(!todayOnly)}>
               Available Today
             </FilterChip>
@@ -244,7 +244,7 @@ export function FindCare() {
             </FilterChip>
             <Link
               href="/home-care/book"
-              className="type-card-title inline-flex min-h-11 items-center gap-2 rounded-[20px] bg-grey-50 px-5 py-2.5 text-grey-500 transition hover:bg-primary-50 hover:text-primary-500 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus"
+              className="type-card-title inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-[20px] bg-grey-50 px-5 py-2.5 text-grey-500 max-sm:min-h-9 max-sm:px-4 max-sm:py-2 max-sm:text-sm! transition hover:bg-primary-50 hover:text-primary-500 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus"
             >
               Home Visit
               <ArrowRightIcon className="size-5" />
@@ -253,9 +253,9 @@ export function FindCare() {
         </div>
       </section>
 
-      <section aria-labelledby="find-care-results" className="grid gap-6">
+      <section aria-labelledby="find-care-results" className="grid gap-4 sm:gap-6">
         <div className="grid gap-1">
-          <h2 id="find-care-results" className="type-page-title font-semibold! text-black">
+          <h2 id="find-care-results" className="type-page-title font-semibold! text-black max-sm:text-[22px]! max-sm:leading-7!">
             Recommended doctors
           </h2>
           <p className="type-helper-text text-grey-400">Verified doctors you can consult by secure chat.</p>

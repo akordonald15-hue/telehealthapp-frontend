@@ -84,8 +84,8 @@ function PlanCard({ plan, imageUrl }: { plan: CarePlan; imageUrl?: string | null
     .join(" · ");
 
   return (
-    <article className="grid gap-6 rounded-[20px] border border-grey-200 bg-white px-5 py-6 sm:px-11 sm:py-9">
-      <div className="flex items-start gap-4 sm:gap-8">
+    <article className="grid gap-4 rounded-[20px] border border-grey-200 bg-white p-4 sm:gap-6 sm:px-11 sm:py-9">
+      <div className="flex items-start gap-3 sm:gap-8">
         <DoctorAvatar name={doctor} imageUrl={imageUrl} />
         <div className="grid min-w-0 flex-1 gap-2 pt-2">
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -100,7 +100,7 @@ function PlanCard({ plan, imageUrl }: { plan: CarePlan; imageUrl?: string | null
           {summary ? <p className="type-body-sm text-grey-400">{summary}</p> : null}
         </div>
       </div>
-      <div className="flex flex-col gap-4 border-t border-grey-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-t border-grey-200 pt-4 sm:flex-row sm:gap-4 sm:pt-5 sm:items-center sm:justify-between">
         <p className="type-body-sm text-grey-500">
           {plan.follow_up_date
             ? active
@@ -123,7 +123,7 @@ function PlanCard({ plan, imageUrl }: { plan: CarePlan; imageUrl?: string | null
 function ItemList({ items, marker, tone = "primary" }: { items: string[]; marker: "number" | "dot"; tone?: "primary" | "warning" }) {
   const List = marker === "number" ? "ol" : "ul";
   return (
-    <List className="grid gap-4">
+    <List className="grid gap-3 sm:gap-4">
       {items.map((item, index) => (
         <li key={`${index}-${item}`} className="flex items-start gap-4">
           <span
@@ -144,11 +144,11 @@ function ItemList({ items, marker, tone = "primary" }: { items: string[]; marker
 
 function DetailSection({ title, children, tone = "plain" }: { title: string; children: React.ReactNode; tone?: "plain" | "warning" }) {
   return (
-    <section className="grid gap-5">
-      <h2 className="type-section-heading text-black">{title}</h2>
+    <section className="grid gap-3 sm:gap-5">
+      <h2 className="type-section-heading text-black max-sm:text-lg! max-sm:leading-6!">{title}</h2>
       <div
         className={cn(
-          "rounded-[20px] border px-5 py-7 sm:px-11 sm:py-12",
+          "rounded-[20px] border p-4 sm:px-11 sm:py-12",
           tone === "warning" ? "border-warning-200 bg-warning-50" : "border-grey-200 bg-white",
         )}
       >
@@ -168,15 +168,15 @@ function PlanDetail({ plan }: { plan: CarePlan }) {
   const facts = [doctor, `started ${startedOn(plan)}`, plan.follow_up_date ? `Review: ${followUpLabel(plan.follow_up_date)}` : null].filter(Boolean);
 
   return (
-    <div className="grid gap-10">
+    <div className="grid gap-5 sm:gap-10">
       <Link href="/care-plan" className="type-input-text flex w-fit items-center gap-2 font-medium text-primary-500 hover:underline">
         <ArrowLeftIcon className="size-5" />
         All care plans
       </Link>
 
-      <header className="grid gap-2 rounded-[20px] border border-grey-200 bg-white px-5 py-7 sm:px-14 sm:py-12">
+      <header className="grid gap-2 rounded-[20px] border border-grey-200 bg-white p-4 sm:px-14 sm:py-12">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="font-manrope text-2xl font-bold leading-8 text-black">{planTitle(plan)}</h1>
+          <h1 className="font-manrope text-xl font-bold leading-7 text-black sm:text-2xl sm:leading-8">{planTitle(plan)}</h1>
           <Pill tone={isActivePlan(plan) ? "brand" : "neutral"} size="card">
             {isActivePlan(plan) ? "Active" : "Past"}
           </Pill>
@@ -292,17 +292,17 @@ export function PatientCarePlans() {
   const activeCount = items.filter((plan) => isActivePlan(plan)).length;
 
   return (
-    <div className="grid gap-[30px] lg:mt-5">
+    <div className="grid gap-4 sm:gap-[30px] lg:mt-5">
       {openId > 0 ? (
         <p role="status" className="type-input-text rounded-[12px] border border-warning-200 bg-warning-50 px-4 py-3 text-warning-800">
           That care plan isn’t available. Here are all your care plans.
         </p>
       ) : null}
-      <div className="grid gap-4 md:grid-cols-2">
-        <StatCard icon={GoogleDocsIcon} tone="primary" label="Active" value={activeCount} loading={false} />
-        <StatCard icon={CalendarIcon} tone="warning" label="Past" value={items.length - activeCount} loading={false} />
+      <div className="grid grid-cols-2 gap-2 sm:gap-4">
+        <StatCard icon={GoogleDocsIcon} tone="primary" label="Active" value={activeCount} loading={false} compact />
+        <StatCard icon={CalendarIcon} tone="warning" label="Past" value={items.length - activeCount} loading={false} compact />
       </div>
-      <div className="grid gap-[15px]">
+      <div className="grid gap-3 sm:gap-[15px]">
         {items.map((plan) => (
           <PlanCard key={plan.id} plan={plan} imageUrl={imageFor(plan)} />
         ))}

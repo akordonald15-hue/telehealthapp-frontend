@@ -17,9 +17,9 @@ const tileTones = {
 
 export type TileTone = keyof typeof tileTones;
 
-export function IconTile({ icon: Icon, tone }: { icon: React.ComponentType<{ className?: string }>; tone: TileTone }) {
+export function IconTile({ icon: Icon, tone, className }: { icon: React.ComponentType<{ className?: string }>; tone: TileTone; className?: string }) {
   return (
-    <span className={cn("flex size-[52px] shrink-0 items-center justify-center rounded-[8px]", tileTones[tone])}>
+    <span className={cn("flex size-[52px] shrink-0 items-center justify-center rounded-[8px]", tileTones[tone], className)}>
       <Icon className="size-6" />
     </span>
   );
@@ -31,19 +31,31 @@ export function StatCard({
   label,
   value,
   loading,
+  compact = false,
 }: {
   icon: React.ComponentType<{ className?: string }>;
   tone: TileTone;
   label: string;
   value: number;
   loading: boolean;
+  /** Below md, a small tile meant to sit in a row of two or three, instead of a full-width card. */
+  compact?: boolean;
 }) {
   return (
-    <div className="flex items-center gap-4 rounded-[20px] border border-grey-200 bg-white px-[29px] py-[33px]">
-      <IconTile icon={icon} tone={tone} />
-      <div className="grid gap-2">
-        <p className="type-input-text text-grey-500">{label}</p>
-        {loading ? <Skeleton className="h-7 w-10" /> : <p className="type-page-title text-black-500">{value}</p>}
+    <div
+      className={cn(
+        "flex items-center gap-4 rounded-[20px] border border-grey-200 bg-white px-[29px] py-[33px]",
+        compact && "max-md:min-w-0 max-md:flex-col max-md:items-start max-md:gap-2.5 max-md:rounded-2xl max-md:p-3",
+      )}
+    >
+      <IconTile icon={icon} tone={tone} className={cn(compact && "max-md:size-9 max-md:[&>svg]:size-5")} />
+      <div className={cn("grid gap-2", compact && "max-md:w-full max-md:min-w-0 max-md:gap-0.5")}>
+        <p className={cn("type-input-text text-grey-500", compact && "max-md:truncate max-md:text-[13px]! max-md:leading-4!")}>{label}</p>
+        {loading ? (
+          <Skeleton className="h-7 w-10" />
+        ) : (
+          <p className={cn("type-page-title text-black-500", compact && "max-md:text-[22px]! max-md:leading-7!")}>{value}</p>
+        )}
       </div>
     </div>
   );
@@ -94,7 +106,7 @@ export function Chip({ selected, onClick, children }: { selected: boolean; onCli
       aria-pressed={selected}
       onClick={onClick}
       className={cn(
-        "type-card-title inline-flex min-h-10 items-center justify-center rounded-[20px] px-[23px] py-2.5 transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus",
+        "type-card-title inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-[20px] px-[23px] py-2.5 transition max-sm:min-h-9 max-sm:px-4 max-sm:py-2 max-sm:text-sm! focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus",
         selected ? "bg-primary-500 text-white" : "bg-grey-50 text-grey-500 hover:bg-primary-50 hover:text-primary-500",
       )}
     >
@@ -110,7 +122,7 @@ export function FilterChip({ selected, onClick, children }: { selected: boolean;
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className="type-card-title inline-flex min-h-11 items-center gap-[15px] rounded-[20px] bg-grey-50 py-2.5 pl-[18px] pr-5 text-grey-500 transition hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus"
+      className="type-card-title inline-flex min-h-11 items-center gap-[15px] whitespace-nowrap rounded-[20px] bg-grey-50 py-2.5 pl-[18px] pr-5 text-grey-500 max-sm:min-h-9 max-sm:gap-2 max-sm:py-2 max-sm:pl-3 max-sm:pr-4 max-sm:text-sm! transition hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus"
     >
       <span
         aria-hidden="true"

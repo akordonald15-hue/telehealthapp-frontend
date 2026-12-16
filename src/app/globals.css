@@ -164,6 +164,38 @@
   --shadow-800: 0 18px 88px -4px rgb(19 25 39 / 0.14), 0 8px 28px -6px rgb(19 25 39 / 0.12);
 }
 
+/* Phone bottom sheets (ds Dialog) slide up from the bottom edge. */
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* On phones, a row of chips scrolls sideways in one line (edge to edge) instead of wrapping into a tall stack. */
+@utility scroll-row {
+  @media (width < 40rem) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    margin-inline: calc(var(--row-bleed, 1rem) * -1);
+    padding-inline: var(--row-bleed, 1rem);
+    /* room for the focus ring, which overflow would otherwise clip */
+    padding-block: 4px;
+    margin-block: -4px;
+    scroll-padding-inline: var(--row-bleed, 1rem);
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    & > * {
+      flex-shrink: 0;
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+  }
+}
+
 /* Text styles: one class sets font, size, weight, line height and letter spacing. */
 @utility type-heading-1 {
   font-family: var(--font-manrope);
