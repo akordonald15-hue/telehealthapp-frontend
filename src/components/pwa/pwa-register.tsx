@@ -156,14 +156,15 @@ export function PwaRegister() {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[70] flex justify-center px-4">
-      <div className="pointer-events-auto w-full max-w-sm rounded-[20px] border border-white/80 bg-white/95 p-3 shadow-[0_24px_72px_-40px_rgba(15,23,42,0.34)] backdrop-blur sm:max-w-md sm:p-4">
+      <div // Uses the landing page redesign's colours: brand blue, pill buttons, Manrope titles.
+        className="pointer-events-auto w-full max-w-sm rounded-3xl border border-grey-200 bg-white p-4 shadow-400 sm:max-w-md sm:p-5">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-[var(--primary-soft)] text-[var(--primary)]">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-500">
             {showIosHint ? <Smartphone className="h-5 w-5" /> : <Download className="h-5 w-5" />}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold leading-5 text-[#1F2937]">Install Caretekk</p>
-            <p className="mt-0.5 text-xs leading-5 text-slate-600 sm:text-sm">
+            <p className="font-manrope text-base leading-6 font-bold text-black-500">Install Caretekk</p>
+            <p className="mt-0.5 text-sm leading-5 text-grey-500">
               {showIosHint ? iosInstallCopy : showManualHint ? "Use your browser menu to install." : "Add Caretekk to your device."}
             </p>
           </div>
@@ -173,7 +174,7 @@ export function PwaRegister() {
             <button
               type="button"
               onClick={() => setDismissed(true)}
-              className="lf-btn lf-btn-secondary min-h-11 w-full px-4"
+              className="flex min-h-11 w-full items-center justify-center rounded-full border border-primary-500 bg-white px-5 text-sm font-semibold text-primary-500 outline-none transition-colors hover:bg-primary-50 focus-visible:shadow-[0_0_0_3px_#AEB6FB]"
             >
               Got it
             </button>
@@ -183,7 +184,7 @@ export function PwaRegister() {
             <button
               type="button"
               onClick={handleInstall}
-              className="lf-btn lf-btn-primary min-h-11 flex-1"
+              className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-primary-500 px-5 text-sm font-semibold text-white outline-none transition-colors hover:bg-primary-600 active:bg-primary-700 focus-visible:shadow-[0_0_0_3px_#AEB6FB]"
             >
               Install app
             </button>
@@ -194,7 +195,7 @@ export function PwaRegister() {
                 setShowManualHint(false);
                 setDismissed(true);
               }}
-              className="lf-btn lf-btn-secondary min-h-11 px-4 sm:w-auto"
+              className="flex min-h-11 items-center justify-center rounded-full border border-primary-500 bg-white px-5 text-sm font-semibold text-primary-500 outline-none transition-colors hover:bg-primary-50 focus-visible:shadow-[0_0_0_3px_#AEB6FB] sm:w-auto"
             >
               Not now
             </button>
