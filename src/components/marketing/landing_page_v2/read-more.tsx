@@ -39,7 +39,7 @@ export function ReadMore({ text, className, buttonClassName }: ReadMoreProps) {
           aria-controls={id}
           onClick={() => setOpen(!open)}
           // mt-auto keeps the button on the same line at the bottom of every card.
-          className={cn("mt-auto pt-1 text-sm font-semibold underline underline-offset-4", buttonClassName)}
+          className={cn("mt-auto pt-1 text-sm font-semibold transition-opacity hover:opacity-80", buttonClassName)}
         >
           {open ? "Show less" : "Read more"}
         </button>
