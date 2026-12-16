@@ -10,7 +10,6 @@ import { navLinks } from "./content";
 import styles from "./navbar.module.css";
 import { CONTAINER, PillLink } from "./ui";
 
-const linkColor = (index: number) => (index === 0 ? "text-primary-500" : "text-grey-500");
 
 // The lines of the menu icon. When the button is expanded the outer two meet in the middle as an X.
 const BAR =
@@ -26,8 +25,42 @@ const rowDelay = (index: number) => ({ transitionDelay: `${60 + index * 30}ms` }
 const INTRO_MS = 1500;
 const dropOrder = (index: number) => ({ "--i": index }) as CSSProperties;
 
+// The section the reader is in: the last one whose top has passed 40% of the screen, or Home before any of them.
+function useActiveSection() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4;
+      let current = 0;
+      navLinks.forEach((link, index) => {
+        if (index === 0) return;
+        const section = document.querySelector(link.href);
+        if (section && section.getBoundingClientRect().top <= line) current = index;
+      });
+      setActive(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return active;
+}
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const active = useActiveSection();
   const [intro, setIntro] = useState(true);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -44,13 +77,13 @@ export function Navbar() {
           toggleRef.current?.focus();
         }
       }}
-      className="relative z-30 bg-info-100 pt-5 lg:pt-10"
+      className="relative z-30 bg-info-100 pt-5 lg:pt-8"
     >
       <div className={cn(CONTAINER, "relative")}>
         <nav
           aria-label="Main"
           data-intro={intro ? "" : undefined}
-          className="flex h-[76px] items-center justify-between rounded-[50px] bg-white pl-6 pr-3 shadow-[0_2px_6px_-2px_rgb(19_25_39/0.08),0_2px_4px_-2px_rgb(19_25_39/0.12)] lg:h-[101px] lg:px-8 xl:px-[50px]"
+          className="flex h-[76px] items-center justify-between rounded-[50px] bg-white pl-6 pr-3 shadow-[0_2px_6px_-2px_rgb(19_25_39/0.08),0_2px_4px_-2px_rgb(19_25_39/0.12)] lg:mx-auto lg:h-[76px] lg:max-w-[1120px] lg:pl-7 lg:pr-3"
         >
           <Link
             href="/"
@@ -64,7 +97,7 @@ export function Navbar() {
               width={63}
               height={44}
               priority
-              className="h-9 w-[38px] object-cover lg:h-11 lg:w-[46px]"
+              className="h-9 w-[38px] object-cover"
             />
             <Image
               src="/img/footer/logo-name.png"
@@ -72,17 +105,23 @@ export function Navbar() {
               width={173}
               height={44}
               priority
-              className="h-9 w-[99px] object-cover object-left lg:h-11 lg:w-[121px]"
+              className="h-9 w-[99px] object-cover object-left"
             />
           </Link>
 
-          <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
+          {/* The links sit in a soft track; the section being read gets a white pill that follows the scroll. */}
+          <ul className="hidden items-center gap-0.5 rounded-full bg-grey-50 p-1 lg:flex xl:gap-1">
             {navLinks.map((link, index) => (
               <li key={link.href} className={styles.drop} style={dropOrder(index + 1)}>
                 <a
                   href={link.href}
-                  aria-current={index === 0 ? "page" : undefined}
-                  className={cn("text-base leading-5 font-medium transition-colors hover:text-primary-500", linkColor(index))}
+                  aria-current={index === active ? "location" : undefined}
+                  className={cn(
+                    "block rounded-full px-3 py-2 text-[15px] leading-5 font-medium whitespace-nowrap outline-none transition-[background-color,color,box-shadow] duration-300 focus-visible:shadow-[0_0_0_3px_#AEB6FB] xl:px-4 xl:text-base",
+                    index === active
+                      ? "bg-white text-primary-500 shadow-[0_2px_8px_-2px_rgb(19_25_39/0.12)]"
+                      : "text-grey-500 hover:bg-white/70 hover:text-black-500",
+                  )}
                 >
                   {link.label}
                 </a>
@@ -91,11 +130,14 @@ export function Navbar() {
           </ul>
 
           <div className="hidden items-center gap-2 lg:flex">
-            <PillLink href="/register" variant="clear" className={cn(styles.drop, "[--i:6]")}>
+            <PillLink href="/register" variant="clear" className={cn(styles.drop, "h-10! border-[1.5px] border-primary-500 px-5! text-base! hover:bg-primary-50 [--i:6]")}>
               Signup
             </PillLink>
-            <PillLink href="/login" className={cn(styles.drop, "[--i:7]")}>
+            <PillLink href="/login" className={cn(styles.drop, "group h-10! gap-1.5 px-5! text-base! [--i:7]")}>
               Login
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none">
+                <path d="M4 12h14M13 6.5 18.5 12 13 17.5" />
+              </svg>
             </PillLink>
           </div>
 
@@ -151,16 +193,16 @@ export function Navbar() {
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  aria-current={index === 0 ? "page" : undefined}
+                  aria-current={index === active ? "location" : undefined}
                   className={cn(
                     "group/row my-1 flex items-center gap-4 rounded-2xl px-3 py-3 outline-none transition-colors hover:bg-primary-50 focus-visible:shadow-[0_0_0_3px_#AEB6FB] active:bg-primary-100",
-                    index === 0 && "bg-primary-50",
+                    index === active && "bg-primary-50",
                   )}
                 >
                   <span className="w-6 font-manrope text-xs font-bold text-primary-400 tabular-nums">{String(index + 1).padStart(2, "0")}</span>
                   <span className="flex flex-1 items-center gap-2 font-manrope text-lg leading-6 font-bold text-black-500">
                     {link.label}
-                    {index === 0 && (
+                    {index === active && (
                       <span aria-hidden="true" className="relative flex size-2">
                         <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary-400 opacity-60 motion-reduce:animate-none" />
                         <span className="relative inline-flex size-2 rounded-full bg-primary-500" />

@@ -3,10 +3,38 @@ import { images } from "./content";
 import { HeroCarousel } from "./hero-carousel";
 import { BODY, CONTAINER, H1, ImageSlot, PillLink } from "./ui";
 
+// The Caretekk mark (the open C with a heartbeat through it), drawn as a vector so it stays smooth at any size.
+function BlurredMark() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 200 200"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="pointer-events-none absolute left-1/2 -top-2 w-[min(150vw,980px)] -translate-x-1/2 opacity-[0.16] blur-[6px] select-none lg:-top-28 lg:blur-[10px]"
+    >
+      <defs>
+        <linearGradient id="lp2-hero-mark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#6181BA" />
+          <stop offset="100%" stopColor="#223A65" />
+        </linearGradient>
+      </defs>
+      {/* The C: a ring open on the right. */}
+      <path d="M161.3 51.6A78 78 0 1 0 161.3 148.4" stroke="url(#lp2-hero-mark)" strokeWidth="16" />
+      {/* The heartbeat running through it, ending in a dot. */}
+      <path d="M40 100h40l10-34 16 68 14-52 8 18h34" stroke="url(#lp2-hero-mark)" strokeWidth="9" />
+      <circle cx="170" cy="100" r="8" fill="url(#lp2-hero-mark)" />
+    </svg>
+  );
+}
+
 export function Hero() {
   return (
-    <section aria-labelledby="lp2-hero-title" className="bg-info-100 pb-[62px] pt-14 lg:pt-[100px]">
-      <div className={cn(CONTAINER, "flex flex-col items-center gap-6 text-center")}>
+    <section aria-labelledby="lp2-hero-title" className="relative isolate overflow-hidden bg-info-100 pb-[62px] pt-14 lg:pt-[100px]">
+      {/* A large, soft Caretekk mark behind the heading. Decorative only. */}
+      <BlurredMark />
+      <div className={cn(CONTAINER, "relative flex flex-col items-center gap-6 text-center")}>
         {/* Every size is a multiple of --k. It is 1px until the screen is narrower than about 380px, then shrinks so the text stays on one line. */}
         <div className="flex items-center gap-[calc(var(--k)*8)] rounded-full border border-[#FFFCF4]/15 bg-[#60A5FA] px-[calc(var(--k)*16)] py-1.5 [--k:clamp(0.75px,calc((100vw_-_2.5rem_-_2px)_/_339.6),1px)] contrast-more:bg-[#1E40AF]">
           <div aria-hidden="true" className="flex">
