@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { images } from "./content";
-import { BODY, CONTAINER, H3, ImageSlot, PillLink, SECTION_GAP, SectionPill } from "./ui";
+import { Accent, BODY, CONTAINER, H3, ImageSlot, PillLink, SECTION_GAP, SectionPill } from "./ui";
 
 const RING = "absolute rounded-[50%] border-[#DBEAFE]";
 
@@ -23,7 +23,7 @@ export function HowWeCanHelp() {
             <SectionPill tone="onTint">How we can help</SectionPill>
             <div className="flex max-w-[578px] flex-col gap-4">
               <h2 id="lp2-help-title" className={cn(H3, "text-black-500")}>
-                Your family deserves care <span className="text-[#1E40AF]">that doesn’t make them wait.</span>
+                Your family deserves care <Accent>that doesn’t make them wait.</Accent>
               </h2>
               <p className={cn(BODY, "text-grey-500 contrast-more:text-grey-700")}>
                 Whether you need a doctor’s opinion right now or hands-on care at home, help is closer than you think. Get started
