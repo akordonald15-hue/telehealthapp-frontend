@@ -1,11 +1,18 @@
 import { platformHighlights, serviceOffers, trustCards } from "@/features/marketing/data";
 import { cn } from "@/lib/utils";
+import { CardSlider } from "./card-slider";
+import { ReadMore } from "./read-more";
 import { Accent, BODY, CONTAINER, ImageSlot, PillLink, SECTION_GAP, SectionHeader } from "./ui";
 
 // Copy is shared with the live (v1) landing page through features/marketing/data, so both say the same thing.
 
 const accountability = trustCards.find((card) => card.title === "Real Accountability");
 const highlights = [...platformHighlights.map(({ title, text }) => ({ title, text })), ...(accountability ? [accountability] : [])];
+
+const CARD = "flex flex-col gap-3 rounded-3xl border p-6 lg:p-8";
+const tone = (index: number) =>
+  index === 0 ? "border-primary-500 bg-primary-500 text-white" : "border-grey-200 bg-info-50 text-black-500";
+const textTone = (index: number) => (index === 0 ? "text-[#EFF6FF]" : "text-grey-500");
 
 export function PlatformHighlights() {
   return (
@@ -18,17 +25,25 @@ export function PlatformHighlights() {
           </span>
         }
       />
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">
+      {/* Phones swipe through one card at a time with "Read more" on long text; tablets and up keep the grid. */}
+      <CardSlider label="Ways Caretekk helps" className="mt-10 sm:hidden" trackClassName="gap-4 items-start">
         {highlights.map((item, index) => (
-          <li
-            key={item.title}
-            className={cn(
-              "flex flex-col gap-3 rounded-3xl border p-6 lg:p-8",
-              index === 0 ? "border-primary-500 bg-primary-500 text-white" : "border-grey-200 bg-info-50 text-black-500",
-            )}
-          >
+          <li key={item.title} className={cn(CARD, "w-[85%] shrink-0", tone(index))}>
             <h3 className="font-manrope text-xl leading-7 font-bold">{item.title}</h3>
-            <p className={cn("text-base leading-6", index === 0 ? "text-[#EFF6FF]" : "text-grey-500")}>{item.text}</p>
+            <ReadMore
+              text={item.text}
+              className={cn("text-base leading-6", textTone(index))}
+              buttonClassName={index === 0 ? "text-white" : "text-primary-500"}
+            />
+          </li>
+        ))}
+      </CardSlider>
+
+      <ul className="mt-10 hidden gap-4 sm:grid sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">
+        {highlights.map((item, index) => (
+          <li key={item.title} className={cn(CARD, tone(index))}>
+            <h3 className="font-manrope text-xl leading-7 font-bold">{item.title}</h3>
+            <p className={cn("text-base leading-6", textTone(index))}>{item.text}</p>
           </li>
         ))}
       </ul>
