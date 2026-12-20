@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import styles from "./season-greeting.module.css";
 
 // A Christmas and New Year greeting on the landing page. It opens once per visit while the season
-// lasts, flowers blow across the screen, and it closes on its own after 10 seconds (sooner if closed).
+// lasts, party emojis pop out and rain down, and it closes on its own after 10 seconds (sooner if closed).
 // After the season ends it stops appearing without anyone having to remove it.
 const SEASON_START = new Date(2026, 11, 1); // 1 December 2026
 const SEASON_END = new Date(2027, 0, 8); // shown up to and including 7 January 2027
@@ -18,29 +18,34 @@ export function inGreetingSeason(now = new Date()) {
   return now >= SEASON_START && now < SEASON_END;
 }
 
+const EMOJIS = ["🥳", "🎉", "🤩", "🎊", "🥰", "🎁", "🪄", "🎀"];
+
 // Fixed positions so every visit looks the same and nothing differs between server and browser.
-const COLOURS = ["#F9A8C9", "#FFFFFF", "#FFD27A", "#B0C0DD", "#F47BA8", "#FFE9F2"];
-const FLOWERS = Array.from({ length: 26 }, (_, index) => ({
+// The rain: emojis falling and drifting across the screen the whole time the greeting is open.
+const RAIN = Array.from({ length: 24 }, (_, index) => ({
+  emoji: EMOJIS[index % EMOJIS.length],
   x: `${(index * 37 + 7) % 100}vw`,
-  size: `${18 + ((index * 13) % 22)}px`,
-  fall: `${7 + ((index * 7) % 6)}s`,
-  delay: `${-((index * 11) % 90) / 10}s`,
-  drift: `${index % 3 === 0 ? -12 : 18 + ((index * 5) % 16)}vw`,
-  spin: `${4 + (index % 5)}s`,
+  size: `${20 + ((index * 13) % 18)}px`,
+  fall: `${6 + ((index * 7) % 5)}s`,
+  delay: `${-((index * 11) % 80) / 10}s`,
+  drift: `${index % 3 === 0 ? -10 : 12 + ((index * 5) % 14)}vw`,
+  spin: `${3 + (index % 4)}s`,
   stillY: `${(index * 29) % 92}vh`,
-  colour: COLOURS[index % COLOURS.length],
 }));
 
-function Flower({ colour }: { colour: string }) {
-  return (
-    <svg viewBox="0 0 40 40" aria-hidden="true">
-      {[0, 72, 144, 216, 288].map((turn) => (
-        <ellipse key={turn} cx="20" cy="10" rx="7" ry="10" fill={colour} transform={`rotate(${turn} 20 20)`} opacity="0.95" />
-      ))}
-      <circle cx="20" cy="20" r="5" fill="#FFC23D" />
-    </svg>
-  );
-}
+// The pop: a party-popper burst flying out from the card as it opens.
+const BURST = Array.from({ length: 28 }, (_, index) => {
+  const angle = (index / 28) * Math.PI * 2 + (index % 2 ? 0.12 : -0.08);
+  const distance = 150 + ((index * 41) % 170);
+  return {
+    emoji: EMOJIS[(index * 3) % EMOJIS.length],
+    dx: `${Math.round(Math.cos(angle) * distance)}px`,
+    dy: `${Math.round(Math.sin(angle) * distance * 0.9)}px`,
+    size: `${22 + ((index * 7) % 16)}px`,
+    delay: `${(index % 4) * 40}ms`,
+    turn: `${(index % 2 ? 1 : -1) * (120 + ((index * 37) % 240))}deg`,
+  };
+});
 
 export function SeasonGreeting() {
   const [open, setOpen] = useState(false);
@@ -97,23 +102,23 @@ export function SeasonGreeting() {
       }}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {FLOWERS.map((flower, index) => (
+        {RAIN.map((piece, index) => (
           <span
-            key={index}
-            className={styles.flower}
+            key={`rain-${index}`}
+            className={styles.rain}
             style={
               {
-                "--x": flower.x,
-                "--size": flower.size,
-                "--fall": flower.fall,
-                "--delay": flower.delay,
-                "--drift": flower.drift,
-                "--spin": flower.spin,
-                "--still-y": flower.stillY,
+                "--x": piece.x,
+                "--size": piece.size,
+                "--fall": piece.fall,
+                "--delay": piece.delay,
+                "--drift": piece.drift,
+                "--spin": piece.spin,
+                "--still-y": piece.stillY,
               } as React.CSSProperties
             }
           >
-            <Flower colour={flower.colour} />
+            <span>{piece.emoji}</span>
           </span>
         ))}
       </div>
@@ -148,7 +153,7 @@ export function SeasonGreeting() {
           <span className={cn(styles.mark, "flex size-16 items-center justify-center rounded-2xl bg-white shadow-[0_12px_30px_-12px_rgb(0_0_0/0.45)]")}>
             <Image src="/img/footer/logo-mark.png" alt="" width={63} height={44} className="h-8 w-[46px]" />
           </span>
-          <p className="rounded-full bg-white/15 px-4 py-1.5 font-manrope text-xs font-bold tracking-[0.18em] uppercase">Season’s Greetings</p>
+          <p className="rounded-full bg-white/15 px-4 py-1.5 font-manrope text-xs font-bold tracking-[0.18em] uppercase">🎉 Season’s Greetings 🎉</p>
           <h2 id={titleId} className="font-manrope text-[26px] leading-8 font-extrabold sm:text-[30px] sm:leading-9">
             Merry Christmas
             <br />
@@ -181,6 +186,19 @@ export function SeasonGreeting() {
           <span className={cn(styles.timer, "block h-full origin-left bg-[#FFD27A]")} onAnimationEnd={close} />
         </span>
       </section>
+
+      {/* The pop flies over the card for its first second and a half, then is gone. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
+        {BURST.map((piece, index) => (
+          <span
+            key={`burst-${index}`}
+            className={styles.burst}
+            style={{ "--dx": piece.dx, "--dy": piece.dy, "--size": piece.size, "--delay": piece.delay, "--turn": piece.turn } as React.CSSProperties}
+          >
+            {piece.emoji}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }

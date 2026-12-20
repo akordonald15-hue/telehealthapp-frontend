@@ -1,4 +1,4 @@
-/* Season's greeting: flowers carried across the screen by the wind, and a card that rises in. */
+/* Season's greeting: party emojis pop out from the card, then rain down while it is open. */
 
 .overlay {
   animation: fade-in 400ms ease-out both;
@@ -12,23 +12,33 @@
   animation: rise 650ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both;
 }
 
-/* Each flower starts above the screen and drifts down and sideways, turning as it goes. */
-.flower {
+/* Rain: each emoji starts above the screen and drifts down and sideways, turning as it goes. */
+.rain {
   position: absolute;
   top: -12vh;
   left: var(--x);
-  width: var(--size);
-  height: var(--size);
+  font-size: var(--size);
+  line-height: 1;
   animation:
     blow var(--fall) linear var(--delay) infinite,
     sway calc(var(--fall) / 3) ease-in-out var(--delay) infinite alternate;
   will-change: transform;
 }
 
-.flower > svg {
-  width: 100%;
-  height: 100%;
-  animation: spin var(--spin) linear infinite;
+.rain > span {
+  display: block;
+  animation: spin var(--spin) ease-in-out infinite alternate;
+}
+
+/* Pop: emojis fly out from the middle of the screen, then fall away and fade. */
+.burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: var(--size);
+  line-height: 1;
+  opacity: 0;
+  animation: pop 1.6s cubic-bezier(0.15, 0.75, 0.3, 1) calc(250ms + var(--delay)) both;
 }
 
 /* The 10-second bar; the popup closes when it finishes. It waits while the pointer or keyboard is on the card. */
@@ -64,8 +74,29 @@
 }
 
 @keyframes spin {
+  from {
+    transform: rotate(-25deg);
+  }
   to {
-    transform: rotate(360deg);
+    transform: rotate(25deg);
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(calc(var(--turn) / 2));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 140px)) scale(0.9) rotate(var(--turn));
   }
 }
 
@@ -110,7 +141,7 @@
   }
 }
 
-/* Reduced motion: the flowers stay still and nothing moves, but the popup still closes after 10 seconds. */
+/* Reduced motion: the emojis stay still and nothing moves, but the popup still closes after 10 seconds. */
 @media (prefers-reduced-motion: reduce) {
   .overlay,
   .card,
@@ -118,9 +149,13 @@
     animation: none;
   }
 
-  .flower,
-  .flower > svg {
+  .rain,
+  .rain > span {
     animation: none;
     top: var(--still-y);
+  }
+
+  .burst {
+    display: none;
   }
 }
