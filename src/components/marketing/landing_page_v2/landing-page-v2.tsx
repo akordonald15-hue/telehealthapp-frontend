@@ -9,6 +9,7 @@ import { LoadImagesEarly } from "./load-images-early";
 import { Navbar } from "./navbar";
 import { PauseOffscreenLoops } from "./pause-offscreen-loops";
 import { ScrollToTop } from "./scroll-to-top";
+import { SeasonGreeting } from "./season-greeting";
 import { PlatformHighlights, Services } from "./services";
 import { Steps } from "./steps";
 import { Testimonials } from "./testimonials";
@@ -42,6 +43,7 @@ export function LandingPageV2() {
       <ScrollToTop />
       <PauseOffscreenLoops />
       <LoadImagesEarly />
+      <SeasonGreeting />
     </div>
   );
 }
