@@ -17,7 +17,11 @@ import type { CarePlan } from "@/lib/types/backend";
 import { isActivePlan, PatientCarePlans, planItems } from "./patient-care-plans";
 
 const day = 86_400_000;
-const isoDate = (offsetDays: number) => new Date(Date.now() + offsetDays * day).toISOString().slice(0, 10);
+// Dates as the app sees them: in Lagos time, not UTC (they differ between 11pm and midnight UTC).
+const isoDate = (offsetDays: number) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(
+    new Date(Date.now() + offsetDays * day),
+  );
 const page = <T,>(results: T[]) => ({ count: results.length, next: null, previous: null, results });
 
 function plan(overrides: Partial<CarePlan>): CarePlan {
