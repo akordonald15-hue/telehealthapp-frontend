@@ -26,6 +26,7 @@ const PRIVATE_PAGE_PREFIXES = [
   "/care-plan",
   "/audit",
   "/provider-ledger",
+  "/notifications",
 ];
 
 const PRIVATE_API_PREFIXES = [
@@ -36,6 +37,74 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(STATIC_CACHE).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting()),
   );
+});
+
+// Treat the payload as untrusted: never display its text or follow its URLs.
+const NOTIFICATION_EVENT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+let notificationSessionRefresh = null;
+async function refreshNotificationSession() {
+  if (!notificationSessionRefresh) {
+    const refresh = async () => {
+      const response = await fetch("/api/auth/refresh", {
+        method: "POST", credentials: "include", cache: "no-store", redirect: "error",
+        headers: { "content-type": "application/json" }, body: "{}",
+      });
+      return response.ok;
+    };
+    // Share a single refresh and serialize with login/logout in other tabs.
+    const locks = self.navigator?.locks;
+    notificationSessionRefresh = (locks ? locks.request("caretekk-push-session", refresh) : refresh())
+      .catch(() => false)
+      .finally(() => { notificationSessionRefresh = null; });
+  }
+  return notificationSessionRefresh;
+}
+async function resolveNotification(eventId) {
+  if (typeof eventId !== "string" || !NOTIFICATION_EVENT_ID.test(eventId)) return null;
+  try {
+    // Canonical frontend routes have no trailing slash; redirects remain blocked.
+    const resolve = () => fetch(`/api/notifications/resolve/${eventId}`, {
+      credentials: "include", cache: "no-store", redirect: "error",
+    });
+    let response = await resolve();
+    if (response.status === 401 && await refreshNotificationSession()) response = await resolve();
+    if (!response.ok) return null;
+    const result = await response.json();
+    if (result.event_id !== eventId || !/^\/(?:messages|appointments(?:\/\d+)?)$/.test(result.target_url)) return null;
+    return result;
+  } catch { return null; }
+}
+
+self.addEventListener("push", (event) => {
+  event.waitUntil((async () => {
+    let payload;
+    try { payload = event.data?.json(); } catch { return; }
+    const resolved = await resolveNotification(payload?.event_id);
+    // Fail closed offline, signed out, or after switching to an unauthorized account.
+    if (!resolved) return;
+    await self.registration.showNotification("Caretekk", {
+      body: "You have a consultation update. Open Caretekk to view it.",
+      icon: "/pwa/icon-192.png", badge: "/pwa/icon-192.png",
+      tag: `caretekk:${resolved.event_id}`, renotify: false,
+      data: { event_id: resolved.event_id },
+    });
+  })());
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const resolved = await resolveNotification(event.notification.data?.event_id);
+    const target = new URL(resolved?.target_url || "/dashboard", self.location.origin).href;
+    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const existing = windows.find((client) => new URL(client.url).origin === self.location.origin);
+    if (existing) {
+      await existing.navigate(target);
+      await existing.focus();
+    } else {
+      await self.clients.openWindow(target);
+    }
+  })());
 });
 
 self.addEventListener("activate", (event) => {

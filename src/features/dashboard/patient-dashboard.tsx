@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { DashboardNotificationPrompt } from "@/features/notifications/dashboard-prompt";
 import Link from "next/link";
 
 import {
@@ -439,6 +440,9 @@ export function PatientDashboard({ user }: { user: User }) {
           </div>
         </Notice>
       ) : null}
+
+      {/* Appointment notifications opt-in; shows nothing once decided or when notifications are switched off. */}
+      <DashboardNotificationPrompt userId={user.id} role="patient" />
 
       {/* Welcome: Figma 312px card, 24px radius, black-500, 40px padding */}
       <section className="flex flex-col gap-6 rounded-[24px] bg-black-500 p-6 sm:p-10 xl:flex-row xl:items-center xl:justify-between">

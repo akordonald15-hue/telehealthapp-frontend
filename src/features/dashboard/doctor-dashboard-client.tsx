@@ -24,6 +24,7 @@ import { useCurrentUser } from "@/lib/auth/use-auth";
 import { getFriendlyErrorMessage } from "@/lib/ui/error-copy";
 import type { Appointment, DoctorProfile, Referral, Thread } from "@/lib/types/backend";
 import { formatDateTime } from "@/lib/utils";
+import { DashboardNotificationPrompt } from "@/features/notifications/dashboard-prompt";
 
 function countValue<T>(query: { data?: { count?: number; results: T[] }; isLoading: boolean; isError: boolean }) {
   if (query.isLoading) {
@@ -204,6 +205,7 @@ export function DoctorDashboardClient() {
         />
       }
     >
+      <DashboardNotificationPrompt userId={userQuery.data.id} role="doctor" />
       {dashboardErrors.length ? (
         <Notice title="Some doctor workspace data could not load." tone="warning">
           {dashboardErrors.join(" ")}

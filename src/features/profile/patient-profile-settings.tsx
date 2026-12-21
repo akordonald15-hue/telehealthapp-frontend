@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { NotificationPreferencesPanel } from "@/features/notifications/preferences";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
@@ -235,6 +236,9 @@ export function PatientProfileSettings({ user }: { user: User }) {
           </li>
         </ul>
       </Card>
+
+      {/* Appointment notifications (renders nothing when notifications are switched off). */}
+      <NotificationPreferencesPanel userId={user.id} />
 
       <div className="grid gap-5 lg:grid-cols-[575fr_538fr] lg:gap-[39px]">
         <Card id="account-details" className="scroll-mt-28 px-6 py-[30px] sm:px-[34px]">

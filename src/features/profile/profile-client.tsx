@@ -16,6 +16,7 @@ import { useCurrentUser } from "@/lib/auth/use-auth";
 import { NIGERIA_STATE_LGAS, NIGERIA_STATES } from "@/lib/nigeria-locations";
 import type { DoctorProfile, NurseProfile, PatientProfile } from "@/lib/types/backend";
 import { useFormDraft } from "@/lib/use-form-draft";
+import { NotificationPreferencesPanel } from "@/features/notifications/preferences";
 
 export function ProfileClient() {
   const user = useCurrentUser().data;
@@ -92,6 +93,7 @@ function StaffProfile() {
   return (
     <Section title="Profile">
       <div className="grid gap-4">
+        {user?.role === "doctor" ? <NotificationPreferencesPanel userId={user.id} /> : null}
         <div className="grid gap-4 lg:grid-cols-2">
         <form id="account-settings" className="ct-panel grid gap-4 rounded-[8px] p-5 sm:p-6" onSubmit={(event) => {
           event.preventDefault();
