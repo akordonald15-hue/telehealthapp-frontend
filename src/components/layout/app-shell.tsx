@@ -20,11 +20,13 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { BrandLockup } from "@/components/brand/brand-lockup";
+import { PatientMobileMenu, PatientSidebar, PatientTopBar } from "@/components/layout/patient-shell";
 import { OfflineStatusBanner } from "@/components/pwa/offline-status-banner";
 import { ProviderHeartbeat } from "@/components/providers/provider-heartbeat";
 import { Badge } from "@/components/ui/badge";
-import { messagingApi } from "@/lib/api/endpoints";
+import { messagingApi, profilesApi } from "@/lib/api/endpoints";
 import { useCurrentUser } from "@/lib/auth/use-auth";
+import type { PatientProfile } from "@/lib/types/backend";
 import { cn } from "@/lib/utils";
 
 type NavItem = {
@@ -55,7 +57,7 @@ const navItems: readonly NavItem[] = [
 const patientBottomNav = [
   { href: "/dashboard", label: "Home", icon: Home, primary: false },
   { href: "/messages", label: "Messages", icon: MessageSquare, primary: false },
-  { href: "/appointments", label: "Book Doctor", icon: Stethoscope, primary: true },
+  { href: "/appointments/book", label: "Book Doctor", icon: Stethoscope, primary: true },
   { href: "/appointments", label: "Appointments", icon: CalendarDays, primary: false },
   { href: "/profile", label: "Profile", icon: UserRound, primary: false },
 ] as const;
@@ -90,6 +92,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     enabled: user?.role === "patient",
     staleTime: 30000,
   });
+  const isPatient = user?.role === "patient";
+  // Same query key as the dashboard, so the profile is fetched once and shared.
+  const patientProfile = useQuery({
+    queryKey: ["profile", "me", "patient"],
+    queryFn: () => profilesApi.me<PatientProfile>(),
+    enabled: isPatient,
+    staleTime: 60000,
+  });
+  const patientLocation = [patientProfile.data?.lga, patientProfile.data?.state].filter(Boolean).join(", ");
 
   const visibleNav = useMemo(() => {
     const filtered = navItems.filter((item) => !user || (item.roles as readonly string[]).includes(user.role));
@@ -128,9 +139,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const unreadCount = notificationQuery.data?.results.reduce((sum, thread) => sum + (thread.unread_count ?? 0), 0) ?? 0;
 
   return (
-    <div className="ct-safe-area min-h-[100dvh] bg-[radial-gradient(circle_at_top_left,_rgba(124,164,215,0.15),_transparent_28%),linear-gradient(180deg,#F5F8FC_0%,#F7FAFE_40%,#FFFFFF_100%)]">
-      <div className="mx-auto flex min-h-[100dvh] w-full max-w-[1600px]">
-        {user ? (
+    <div
+      className={cn(
+        "ct-safe-area min-h-[100dvh]",
+        // Patients get the Figma dashboard layout: grey-50 page, sidebar flush to the left edge.
+        isPatient ? "bg-grey-50" : "bg-[radial-gradient(circle_at_top_left,_rgba(124,164,215,0.15),_transparent_28%),linear-gradient(180deg,#F5F8FC_0%,#F7FAFE_40%,#FFFFFF_100%)]",
+      )}
+    >
+      <div className={cn("flex min-h-[100dvh] w-full", !isPatient && "mx-auto max-w-[1600px]")}>
+        {user && isPatient ? <PatientSidebar user={user} unreadCount={unreadCount} location={patientLocation} /> : null}
+        {user && !isPatient ? (
           <nav
             className="sticky top-0 hidden h-[100dvh] w-64 shrink-0 flex-col gap-1 overflow-y-auto border-r border-white/70 bg-white/70 px-3 py-6 backdrop-blur-xl lg:flex"
             aria-label="Main navigation"
@@ -163,7 +181,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </nav>
         ) : null}
         <div className="flex min-h-[100dvh] min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 border-b border-white/65 bg-white/82 backdrop-blur-xl">
+          {isPatient ? <PatientTopBar unreadCount={unreadCount} /> : null}
+          {/* For patients this bar is the phone/tablet header; PatientTopBar replaces it from lg up. */}
+          <header className={cn("sticky top-0 z-30 border-b border-white/65 bg-white/82 backdrop-blur-xl", isPatient && "lg:hidden")}>
             <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="min-w-0">
@@ -186,6 +206,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <p className="text-sm font-semibold text-[#1F2937]">{user?.full_name || "Caretekk user"}</p>
                   <p className="text-xs text-slate-500">{user?.email || "Signed in securely"}</p>
                 </div>
+                {user?.role === "patient" ? <PatientMobileMenu unreadCount={unreadCount} /> : null}
                 {user?.role === "patient" ? (
                   <Link
                     href="/messages"
@@ -212,7 +233,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             while the fixed nav is 91px tall -- the last ~59px of every page was unreachable.
             The nav only exists below `lg`, so that is the one breakpoint allowed to shrink it.
           */}
-          <main className="mx-auto w-full max-w-7xl flex-1 scroll-pb-44 px-4 pt-5 pb-[calc(11rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-8 lg:scroll-pb-12 lg:px-8 lg:pb-12">
+          <main
+            className={cn(
+              "w-full flex-1 scroll-pb-44 px-4 pt-5 pb-[calc(11rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-8 lg:scroll-pb-12 lg:pb-12",
+              // Figma dashboard: 50px side padding, 48px from the top bar.
+              isPatient ? "mx-auto max-w-[1346px] lg:px-[50px] lg:pt-12" : "mx-auto max-w-7xl lg:px-8",
+            )}
+          >
             <ProviderHeartbeat />
             <OfflineStatusBanner />
             {children}
@@ -222,10 +249,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <nav
               className={cn(
                 "fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/98 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-18px_54px_-42px_rgba(15,23,42,0.5)] backdrop-blur lg:hidden",
-                // gap-x keeps "Book Doctor" and "Appointments" from touching at 375px, where
-                // each label fills its column exactly.
+                // "Book Doctor" and "Appointments" columns are never narrower than their words, so the
+                // labels show in full on small phones; Home, Messages and Profile share the rest.
                 user.role === "patient"
-                  ? "grid grid-cols-[1fr_1fr_1.25fr_1fr_1fr] items-end gap-x-1"
+                  ? "grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(max-content,1.25fr)_minmax(max-content,1fr)_minmax(0,1fr)] items-end gap-x-1 max-[389px]:px-1 max-[389px]:gap-x-0.5"
                   : "flex gap-2 overflow-x-auto",
               )}
               aria-label="Bottom navigation"
@@ -238,7 +265,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     key={`${item.href}-${item.label}`}
                     href={item.href}
                     className={cn(
-                      "flex min-w-0 flex-col items-center gap-1 rounded-[8px] px-1 py-2 text-[11px] font-semibold text-slate-500 transition-all duration-200 active:scale-[0.97]",
+                      "flex min-w-0 flex-col items-center gap-1 rounded-[8px] px-1 py-2 text-[11px] max-[389px]:px-0 font-semibold text-slate-500 transition-all duration-200 active:scale-[0.97]",
                       user.role !== "patient" && "min-w-[92px]",
                       active && "text-[#2563EB]",
                       item.primary && "-mt-5 text-[#2563EB]",
@@ -253,7 +280,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     >
                       <Icon className={item.primary ? "h-6 w-6" : "h-5 w-5"} />
                     </span>
-                    <span className="truncate">{item.label}</span>
+                    {/* max-w-full lets the label shorten inside its column instead of running into the next one. */}
+                    <span className="max-w-full truncate max-[389px]:text-[10px] max-[389px]:tracking-[-0.02em]">{item.label}</span>
                   </Link>
                 );
               })}

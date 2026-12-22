@@ -28,6 +28,11 @@ import { useThreadRealtime } from "./use-thread-realtime";
 import type { Message, Thread, UserRole } from "@/lib/types/backend";
 import { cn } from "@/lib/utils";
 
+import { initials, Skeleton } from "@/features/patient/blocks";
+
+import { PatientConversationList, PatientNoConversationOpen } from "./patient-conversation-list";
+import { participantName, participantRole, relativeThreadTime, safeTextList, threadPreview } from "./thread-format";
+
 type AttachmentPreview = {
   file: File;
   previewUrl: string | null;
@@ -37,86 +42,6 @@ type AttachmentPreview = {
 
 const VOICE_NOTE_MAX_SECONDS = 60;
 const VOICE_MIME_CANDIDATES = ["audio/webm", "audio/mp4", "audio/ogg"];
-
-function participantName(thread: Thread | null, role?: UserRole) {
-  if (!thread) {
-    return "Consultation";
-  }
-  if (role === "patient") {
-    return thread.doctor_profile?.display_name || `Doctor #${thread.doctor}`;
-  }
-  if (role === "doctor") {
-    return thread.patient_profile?.display_name || `Patient #${thread.patient}`;
-  }
-  if (role === "admin") {
-    return `${thread.patient_profile?.display_name || `Patient #${thread.patient}`} / ${
-      thread.doctor_profile?.display_name || `Doctor #${thread.doctor}`
-    }`;
-  }
-  return "Care conversation";
-}
-
-function participantRole(thread: Thread | null, role?: UserRole) {
-  if (!thread) {
-    return "Secure consultation";
-  }
-  if (role === "patient") {
-    return thread.doctor_profile?.specialty || "Doctor";
-  }
-  if (role === "doctor") {
-    return "Patient";
-  }
-  return "Patient and doctor";
-}
-
-function threadPreview(thread: Thread, role?: UserRole, latestMessage?: Message) {
-  if (latestMessage?.body) {
-    return latestMessage.body;
-  }
-  if (thread.last_message?.body) {
-    return thread.last_message.body;
-  }
-  const symptoms = safeTextList(thread.triage_summary?.symptoms);
-  if (symptoms.length) {
-    return `Triage: ${symptoms.join(", ")}`;
-  }
-  return role === "patient" ? "Your consultation thread is ready." : "Consultation thread is ready.";
-}
-
-function safeTextList(value: unknown) {
-  if (Array.isArray(value)) {
-    return value.map((item) => String(item).trim()).filter(Boolean).slice(0, 8);
-  }
-  if (typeof value === "string" && value.trim()) {
-    return value
-      .split(/[,;\n]/)
-      .map((item) => item.trim())
-      .filter(Boolean)
-      .slice(0, 8);
-  }
-  return [];
-}
-
-function relativeThreadTime(value?: string | null) {
-  if (!value) {
-    return "";
-  }
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) {
-    return "";
-  }
-  const now = new Date();
-  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const startOfValue = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
-  const dayDiff = Math.round((startOfToday - startOfValue) / 86_400_000);
-  if (dayDiff === 0) {
-    return date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  }
-  if (dayDiff === 1) {
-    return "Yesterday";
-  }
-  return date.toLocaleDateString([], { month: "short", day: "numeric" });
-}
 
 function messageTime(value?: string | null) {
   if (!value) {
@@ -326,6 +251,8 @@ export function MessagesClient() {
       (!activeThreadExpired || activeThreadDetails?.can_send_messages === true),
   );
   const canRecordVoice = Boolean(currentUser?.role === "patient" && canSendInActiveThread);
+  // Patients get the redesigned Figma "Messages" screen; doctors and admins keep the existing layout.
+  const isPatient = currentUser?.role === "patient";
 
   useEffect(() => {
     if (!activeThreadDetails?.consultation_expires_at || activeThreadDetails.can_send_messages === false) {
@@ -541,53 +468,10 @@ export function MessagesClient() {
     });
   }
 
-  return (
-    <Section title={sectionTitle} description={sectionDescription}>
-      <div className="overflow-hidden rounded-[8px] border border-white/80 bg-white shadow-[0_24px_64px_-48px_rgba(15,23,42,0.28)]">
-        <div className="grid min-h-[calc(100vh-15rem)] bg-[#F8FAFC] lg:grid-cols-[22rem_minmax(0,1fr)]">
-          <aside
-            className={cn(
-              "border-r border-[#E5E7EB] bg-white",
-              isMobileChatOpen ? "hidden lg:block" : "block",
-            )}
-          >
-            <ConsultationListHeader
-              search={search}
-              onSearchChange={setSearch}
-            />
-
-            <div className="h-[calc(100vh-20rem)] min-h-[28rem] overflow-y-auto p-3">
-              {threads.isLoading ? (
-                <ConversationSkeleton />
-              ) : threads.error ? (
-                <div className="p-2">
-                  <ErrorMessage error={threads.error} context="messages" />
-                </div>
-              ) : filteredThreads.length ? (
-                <div className="space-y-2">
-                  {filteredThreads.map((thread) => (
-                    <ConsultationListItem
-                      key={thread.id}
-                      thread={thread}
-                      role={currentUser?.role}
-                      isActive={activeThread === thread.id}
-                      latestMessage={thread.id === activeThread ? orderedMessageItems.at(-1) : undefined}
-                      onClick={() => selectThread(thread.id)}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <EmptyState title="No consultations yet" description="Your consultations will appear here." />
-              )}
-            </div>
-          </aside>
-
-          <main
-            className={cn(
-              "flex min-h-[calc(100vh-15rem)] flex-col bg-[linear-gradient(180deg,#F8FBFF,#F9FAFB)]",
-              !isMobileChatOpen && activeThread ? "hidden lg:flex" : "flex",
-            )}
-          >
+  // The open conversation (header, session controls, banners, messages and composer). Both layouts
+  // render this same pane, so every behaviour of the conversation stays shared.
+  const conversationPane = (
+    <>
             <ConsultationHeader
               role={currentUser?.role}
               thread={activeThreadDetails}
@@ -628,7 +512,12 @@ export function MessagesClient() {
 
             <div
               ref={scrollAreaRef}
-              className="flex-1 overflow-y-auto bg-[radial-gradient(circle_at_20%_0%,rgba(96,165,250,0.14),transparent_28%),radial-gradient(circle_at_90%_10%,rgba(16,185,129,0.12),transparent_24%)] px-4 py-5 sm:px-6"
+              className={cn(
+                "flex-1 overflow-y-auto px-4 py-5 sm:px-6",
+                isPatient
+                  ? "min-h-[180px] bg-grey-50"
+                  : "bg-[radial-gradient(circle_at_20%_0%,rgba(96,165,250,0.14),transparent_28%),radial-gradient(circle_at_90%_10%,rgba(16,185,129,0.12),transparent_24%)]",
+              )}
             >
               {!activeThread ? (
                 <div className="flex min-h-full items-center justify-center">
@@ -652,6 +541,11 @@ export function MessagesClient() {
                       currentUserRole={currentUser?.role}
                     />
                   ))}
+                </div>
+              ) : isPatient ? (
+                <div className="flex min-h-full flex-col items-center justify-center gap-2 text-center">
+                  <p className="type-section-heading text-black-500">No messages yet</p>
+                  <p className="type-helper-text text-grey-500">Messages in this conversation will appear here.</p>
                 </div>
               ) : (
                 <div className="flex min-h-full items-center justify-center">
@@ -697,6 +591,107 @@ export function MessagesClient() {
               onClick={() => beginFilePickerGrace()}
               onChange={handleAttachmentChange}
             />
+    </>
+  );
+
+  if (userQuery.isLoading && !currentUser) {
+    return (
+      <div className="grid gap-4" aria-busy="true" aria-label="Loading messages">
+        <Skeleton className="h-[72px] rounded-[20px]" />
+        <Skeleton className="h-[420px] rounded-[20px]" />
+      </div>
+    );
+  }
+
+  if (isPatient) {
+    // Phones show the list or the open conversation, never both; from lg up they sit side by side.
+    const showConversation = Boolean(activeThread && isMobileChatOpen);
+    return (
+      <section aria-labelledby="patient-messages-title" className="overflow-hidden rounded-[20px] border border-grey-200 bg-white lg:mt-5">
+        <div className="flex min-h-14 items-center border-b border-grey-200 bg-primary-50 px-4 py-3 sm:min-h-[72px] sm:px-6 sm:py-4">
+          <h2 id="patient-messages-title" className="type-page-title text-black max-sm:text-[22px]! max-sm:leading-7!">
+            Messages
+          </h2>
+        </div>
+        <div className="grid gap-6 p-4 sm:p-[30px] lg:grid-cols-[minmax(280px,5fr)_minmax(0,6fr)] lg:items-start">
+          <PatientConversationList
+            className={showConversation ? "hidden lg:flex" : "flex"}
+            threads={threadItems}
+            isLoading={threads.isLoading}
+            error={threads.error}
+            onRetry={() => void threads.refetch()}
+            activeThreadId={activeThread}
+            activeLatestMessage={orderedMessageItems.at(-1)}
+            onSelect={selectThread}
+          />
+          {activeThread ? (
+            <section
+              aria-label={`Conversation with ${participantName(activeThreadDetails, currentUser?.role)}`}
+              className={cn(
+                // When banners (e.g. the dispute form) leave too little room, the whole pane scrolls
+                // rather than hiding the composer.
+                "h-[calc(100dvh-16rem)] min-h-[480px] flex-col overflow-y-auto rounded-[20px] border-grey-200 bg-white max-lg:-m-4 max-lg:rounded-none sm:max-lg:-m-[30px] lg:h-[760px] lg:border",
+                showConversation ? "flex" : "hidden lg:flex",
+              )}
+            >
+              {conversationPane}
+            </section>
+          ) : (
+            <PatientNoConversationOpen className="hidden lg:flex" />
+          )}
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <Section title={sectionTitle} description={sectionDescription}>
+      <div className="overflow-hidden rounded-[8px] border border-white/80 bg-white shadow-[0_24px_64px_-48px_rgba(15,23,42,0.28)]">
+        <div className="grid min-h-[calc(100svh-15rem)] bg-[#F8FAFC] lg:grid-cols-[22rem_minmax(0,1fr)]">
+          <aside
+            className={cn(
+              "border-r border-[#E5E7EB] bg-white",
+              isMobileChatOpen ? "hidden lg:block" : "block",
+            )}
+          >
+            <ConsultationListHeader
+              search={search}
+              onSearchChange={setSearch}
+            />
+
+            <div className="h-[calc(100svh-20rem)] min-h-[28rem] overflow-y-auto p-3">
+              {threads.isLoading ? (
+                <ConversationSkeleton />
+              ) : threads.error ? (
+                <div className="p-2">
+                  <ErrorMessage error={threads.error} context="messages" />
+                </div>
+              ) : filteredThreads.length ? (
+                <div className="space-y-2">
+                  {filteredThreads.map((thread) => (
+                    <ConsultationListItem
+                      key={thread.id}
+                      thread={thread}
+                      role={currentUser?.role}
+                      isActive={activeThread === thread.id}
+                      latestMessage={thread.id === activeThread ? orderedMessageItems.at(-1) : undefined}
+                      onClick={() => selectThread(thread.id)}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <EmptyState title="No consultations yet" description="Your consultations will appear here." />
+              )}
+            </div>
+          </aside>
+
+          <main
+            className={cn(
+              "flex min-h-[calc(100svh-15rem)] flex-col bg-[linear-gradient(180deg,#F8FBFF,#F9FAFB)]",
+              !isMobileChatOpen && activeThread ? "hidden lg:flex" : "flex",
+            )}
+          >
+            {conversationPane}
           </main>
         </div>
       </div>
@@ -978,7 +973,7 @@ function ConsultationHeader({
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <Avatar label={role === "patient" ? "Dr" : "Pt"} tone="blue" size="lg" />
+        <Avatar label={role === "patient" ? initials(title) || "Dr" : "Pt"} tone="blue" size="lg" />
         <div className="min-w-0 flex-1 pt-0.5">
           <h2 className="break-words font-heading text-lg font-semibold leading-6 text-[#1F2937] sm:text-xl">
             {title}
@@ -1066,7 +1061,7 @@ function ChatMessageBubble({
           </a>
         ) : null}
         <p className={cn("mt-2 text-[11px]", isMine ? "text-right text-white/75" : "text-slate-400")}>
-          {isMine ? messageTime(message.created_at) : `${senderName} · ${messageTime(message.created_at)}`}
+          {isMine ? `${messageTime(message.created_at)} · ${message.read_at ? "Read" : "Sent"}` : `${senderName} · ${messageTime(message.created_at)}`}
         </p>
       </div>
     </article>

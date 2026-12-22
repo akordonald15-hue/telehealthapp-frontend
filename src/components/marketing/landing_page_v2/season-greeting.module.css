@@ -1,0 +1,401 @@
+/* Season's greeting: a carousel of three greeting cards over party emojis that pop out and rain down. */
+
+.overlay {
+  animation: fade-in 400ms ease-out both;
+}
+
+.overlay.leaving {
+  animation: fade-out 450ms ease-in both;
+}
+
+/* ---------- the card stack ---------- */
+
+/* Cards sit in a tilted stack: the active one in front, the next peeking out behind it at an angle,
+   and the ones already shown swung away to the left. */
+.slide {
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 500ms ease;
+  transform-origin: 50% 110%;
+}
+
+.slide[data-state="active"] {
+  z-index: 3;
+  transform: none;
+}
+
+.slide[data-state="next"] {
+  z-index: 2;
+  transform: translateX(14px) rotate(5deg) scale(0.95);
+}
+
+.slide[data-state="later"] {
+  z-index: 1;
+  transform: translateX(26px) rotate(9deg) scale(0.9);
+  opacity: 0.85;
+}
+
+.slide[data-state="done"] {
+  z-index: 0;
+  transform: translateX(-125%) rotate(-18deg);
+  opacity: 0;
+}
+
+/* Story-style bars: the active one fills over its slide's time, then the next card comes up. */
+.fill {
+  animation: fill var(--slide-ms) linear forwards;
+}
+
+.greeting:has(.stage:hover) .fill,
+.greeting:has(button:focus-visible, a:focus-visible) .fill {
+  animation-play-state: paused;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Candy-stripe ribbon across a corner, and a light sweeping over the slanted bands. */
+.ribbon {
+  background: repeating-linear-gradient(45deg, #ffffff 0 10px, #e11d2e 10px 20px);
+}
+
+.shine {
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: shine 2.6s ease-in-out infinite;
+}
+
+@keyframes shine {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* Gold text with a moving glint. */
+.goldText {
+  background: linear-gradient(100deg, #f5c04e 0%, #fff1c1 25%, #f5c04e 50%, #c9922e 75%, #f5c04e 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: glint 3s linear infinite;
+}
+
+@keyframes glint {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Snow falling inside the Christmas card. */
+.snow {
+  position: absolute;
+  top: -8px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 9999px;
+  background: #ffffff;
+  opacity: 0.85;
+  animation: snow var(--t) linear var(--d) infinite;
+}
+
+@keyframes snow {
+  to {
+    transform: translate3d(var(--w), 600px, 0);
+  }
+}
+
+/* Fireworks on the New Year card: rings of sparks that burst and fade, over and over. */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 9999px;
+  background: var(--c);
+  box-shadow:
+    0 -34px 0 var(--c),
+    24px -24px 0 var(--c),
+    34px 0 0 var(--c),
+    24px 24px 0 var(--c),
+    0 34px 0 var(--c),
+    -24px 24px 0 var(--c),
+    -34px 0 0 var(--c),
+    -24px -24px 0 var(--c);
+  animation: firework 1.8s ease-out var(--d) infinite both;
+}
+
+@keyframes firework {
+  0% {
+    transform: scale(0.1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* ---------- Father Christmas ---------- */
+
+.santa {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: dance 0.9s ease-in-out infinite;
+}
+
+.shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shadow 0.9s ease-in-out infinite;
+}
+
+.armWave {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: wave 0.45s ease-in-out infinite alternate;
+}
+
+.armSwing {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: swing 0.9s ease-in-out infinite alternate;
+}
+
+.pom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pom 0.45s ease-in-out infinite alternate;
+}
+
+.blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 3.2s ease-in-out infinite;
+}
+
+.twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 1.4s ease-in-out infinite;
+}
+
+@keyframes dance {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(0) rotate(6deg);
+  }
+  75% {
+    transform: translateY(-10px) rotate(0deg);
+  }
+}
+
+@keyframes shadow {
+  25%,
+  75% {
+    transform: scaleX(0.8);
+  }
+}
+
+@keyframes wave {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(14deg);
+  }
+  to {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes pom {
+  to {
+    transform: translate(3px, 4px);
+  }
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.5) rotate(0deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.15) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+.heartbeat {
+  animation: beat 1.6s ease-in-out infinite;
+}
+
+@keyframes beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.08);
+  }
+  30% {
+    transform: scale(1);
+  }
+}
+
+/* ---------- emojis behind the cards ---------- */
+
+/* Rain: each emoji starts above the screen and drifts down and sideways, rocking as it goes. */
+.rain {
+  position: absolute;
+  top: -12vh;
+  left: var(--x);
+  font-size: var(--size);
+  line-height: 1;
+  animation:
+    blow var(--fall) linear var(--delay) infinite,
+    sway calc(var(--fall) / 3) ease-in-out var(--delay) infinite alternate;
+  will-change: transform;
+}
+
+.rain > span {
+  display: block;
+  animation: rock var(--spin) ease-in-out infinite alternate;
+}
+
+/* Pop: emojis fly out from the middle of the screen, then fall away and fade. */
+.burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: var(--size);
+  line-height: 1;
+  opacity: 0;
+  animation: pop 1.6s cubic-bezier(0.15, 0.75, 0.3, 1) calc(250ms + var(--delay)) both;
+}
+
+@keyframes blow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--drift), 124vh, 0);
+  }
+}
+
+@keyframes sway {
+  from {
+    margin-left: -24px;
+  }
+  to {
+    margin-left: 24px;
+  }
+}
+
+@keyframes rock {
+  from {
+    transform: rotate(-25deg);
+  }
+  to {
+    transform: rotate(25deg);
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(calc(var(--turn) / 2));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 140px)) scale(0.9) rotate(var(--turn));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: nothing dances, falls or bursts and the cards simply switch, but the bars still
+   count down and the greeting still closes after 10 seconds. */
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .slide,
+  .shine,
+  .goldText,
+  .santa,
+  .shadow,
+  .armWave,
+  .armSwing,
+  .pom,
+  .blink,
+  .twinkle,
+  .heartbeat,
+  .rain,
+  .rain > span {
+    animation: none;
+    transition: none;
+  }
+
+  .rain {
+    top: var(--still-y);
+  }
+
+  .burst,
+  .snow,
+  .firework {
+    display: none;
+  }
+}

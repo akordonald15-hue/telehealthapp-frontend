@@ -9,42 +9,17 @@ import { ErrorMessage } from "@/components/ui/error-message";
 import { InlineLoader } from "@/components/ui/loaders";
 import { Notice } from "@/components/ui/notice";
 import { Section } from "@/components/ui/section";
-import type { MyReferral, MyReferralReward, ReferralProgrammeTerms } from "@/lib/types/backend";
+import { useCurrentUser } from "@/lib/auth/use-auth";
+import type { MyReferral, MyReferralReward } from "@/lib/types/backend";
 
-import { formatReferralDate } from "./format";
+import { formatNaira, formatReferralDate, rewardHeadline } from "./format";
+import { PatientReferAndEarn } from "./patient-refer-and-earn";
 import {
   isProgrammeUnavailable,
   useMyReferrals,
   useMyRewards,
   useReferralCode,
 } from "./use-referral-program";
-
-/**
- * Programme terms are rendered from the backend response, never hard-coded: the server owns
- * the percentage, the cap and every window, and they are configurable in production.
- */
-function rewardHeadline(terms: Pick<ReferralProgrammeTerms, "reward_type" | "reward_value">) {
-  if (terms.reward_type === "percent") {
-    return `${trimAmount(terms.reward_value)}% off`;
-  }
-  return `${formatNaira(terms.reward_value)} off`;
-}
-
-function trimAmount(value: string) {
-  // "25.00" reads better as "25" in a headline; the exact value stays in the detail line.
-  return value.replace(/\.00$/, "");
-}
-
-function formatNaira(value: string | null) {
-  if (!value) {
-    return "";
-  }
-  const amount = Number(value);
-  if (Number.isNaN(amount)) {
-    return `₦${value}`;
-  }
-  return `₦${amount.toLocaleString("en-NG", { maximumFractionDigits: 0 })}`;
-}
 
 /** Patient-facing wording for the backend's referral status. Never colour alone. */
 const referralStatusCopy: Record<string, { label: string; tone: "neutral" | "success" | "warning" }> = {
@@ -363,6 +338,14 @@ function MyRewardsSection() {
 }
 
 export function ReferralProgramClient() {
+  const user = useCurrentUser().data;
+  if (!user) return null;
+  // Patients get the redesigned screen; any other role that reaches /refer keeps the original page.
+  return user.role === "patient" ? <PatientReferAndEarn /> : <ReferralProgramLegacy />;
+}
+
+/** The original Refer & Earn page, kept for non-patient roles. */
+export function ReferralProgramLegacy() {
   const codeQuery = useReferralCode();
   const programmeUnavailable = isProgrammeUnavailable(codeQuery.error);
 

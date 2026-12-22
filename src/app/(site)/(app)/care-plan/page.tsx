@@ -1,5 +1,5 @@
-import { ReferralsClient } from "@/features/referrals/referrals-client";
+import { CarePlanRoute } from "@/features/care-plan/care-plan-route";
 
 export default function CarePlanPage() {
-  return <ReferralsClient mode="care-plan" />;
+  return <CarePlanRoute />;
 }

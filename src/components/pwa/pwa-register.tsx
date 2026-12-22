@@ -3,6 +3,9 @@
 import { Download, Smartphone } from "lucide-react";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
+import { cn } from "@/lib/utils";
+import styles from "./install-prompt.module.css";
+
 const SW_PATH = "/sw.js";
 
 declare global {
@@ -154,47 +157,67 @@ export function PwaRegister() {
     return null;
   }
 
+  const dismiss = () => {
+    setInstallPrompt(null);
+    setShowManualHint(false);
+    setDismissed(true);
+  };
+
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[70] flex justify-center px-4">
-      <div className="pointer-events-auto w-full max-w-sm rounded-[20px] border border-white/80 bg-white/95 p-3 shadow-[0_24px_72px_-40px_rgba(15,23,42,0.34)] backdrop-blur sm:max-w-md sm:p-4">
-        <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-[var(--primary-soft)] text-[var(--primary)]">
-            {showIosHint ? <Smartphone className="h-5 w-5" /> : <Download className="h-5 w-5" />}
+      {/* A small app preview in the brand blue: the Caretekk mark, heartbeat and all, floats in a white tile over a faint heartbeat line. */}
+      <div
+        role="dialog"
+        aria-label="Install Caretekk"
+        className={cn(
+          styles.card,
+          "pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-[28px] bg-gradient-to-br from-primary-500 via-primary-600 to-primary-700 p-4 text-white shadow-[0_24px_48px_-16px_rgb(34_58_101/0.55)] sm:max-w-md sm:p-5",
+        )}
+      >
+        <svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-1/2 h-24 w-full -translate-y-1/2 text-white/10">
+          <path d="M0 60h120l14-30 18 60 16-80 18 90 14-40h200" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 size-36 rounded-full bg-white/10" />
+
+        <div className="relative flex items-center gap-3 min-[360px]:gap-4">
+          <span className={cn(styles.icon, "flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white min-[360px]:size-14 shadow-[0_10px_20px_-8px_rgb(0_0_0/0.35)]")}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- a tiny static icon; next/image adds nothing here. */}
+            <img src="/img/footer/logo-mark.png" alt="" width={63} height={44} className="h-7 w-10 object-contain min-[360px]:h-8 min-[360px]:w-[46px]" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold leading-5 text-[#1F2937]">Install Caretekk</p>
-            <p className="mt-0.5 text-xs leading-5 text-slate-600 sm:text-sm">
-              {showIosHint ? iosInstallCopy : showManualHint ? "Use your browser menu to install." : "Add Caretekk to your device."}
+            <p className="font-manrope text-base leading-6 font-bold min-[360px]:text-lg">Get the Caretekk app</p>
+            <p className="mt-1 flex items-center gap-1.5 text-sm leading-5 text-white/80">
+              {showIosHint && <Smartphone aria-hidden="true" className="size-4 shrink-0" />}
+              {showIosHint ? iosInstallCopy : showManualHint ? "Use your browser menu to install." : "One tap from your home screen."}
             </p>
           </div>
         </div>
+
         {showIosHint ? (
-          <div className="mt-3 flex flex-col gap-2 sm:mt-4 sm:flex-row sm:gap-3">
-            <button
-              type="button"
-              onClick={() => setDismissed(true)}
-              className="lf-btn lf-btn-secondary min-h-11 w-full px-4"
-            >
-              Got it
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setDismissed(true)}
+            className="relative mt-4 flex min-h-11 w-full items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-primary-600 outline-none transition-transform active:scale-[0.98] focus-visible:shadow-[0_0_0_3px_#AEB6FB]"
+          >
+            Got it
+          </button>
         ) : (
-          <div className="mt-3 flex flex-col gap-2 sm:mt-4 sm:flex-row sm:gap-3">
+          <div className="relative mt-4 flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={handleInstall}
-              className="lf-btn lf-btn-primary min-h-11 flex-1"
+              className={cn(
+                styles.shine,
+                "flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-white px-4 text-sm whitespace-nowrap font-bold text-primary-600 outline-none transition-transform active:scale-[0.98] focus-visible:shadow-[0_0_0_3px_#AEB6FB]",
+              )}
             >
+              <Download aria-hidden="true" className="size-4 max-[319px]:hidden" strokeWidth={2.5} />
               Install app
             </button>
             <button
               type="button"
-              onClick={() => {
-                setInstallPrompt(null);
-                setShowManualHint(false);
-                setDismissed(true);
-              }}
-              className="lf-btn lf-btn-secondary min-h-11 px-4 sm:w-auto"
+              onClick={dismiss}
+              className="flex min-h-11 items-center justify-center rounded-full px-3 text-sm font-semibold whitespace-nowrap text-white/85 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:shadow-[0_0_0_3px_#AEB6FB]"
             >
               Not now
             </button>

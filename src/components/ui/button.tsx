@@ -18,7 +18,7 @@ const sizeStyles: Record<ButtonSize, string> = {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--primary)] text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_8px_20px_-10px_rgba(37,99,235,0.45)] hover:bg-[var(--primary-strong)] hover:shadow-[0_2px_4px_rgba(15,23,42,0.1),0_12px_28px_-10px_rgba(37,99,235,0.55)]",
+    "bg-[var(--primary)] text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_8px_20px_-10px_color-mix(in_srgb,var(--primary)_45%,transparent)] hover:bg-[var(--primary-strong)] hover:shadow-[0_2px_4px_rgba(15,23,42,0.1),0_12px_28px_-10px_color-mix(in_srgb,var(--primary)_55%,transparent)]",
   secondary:
     "border border-ash-300 bg-surface text-ash-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-[var(--primary)] hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]",
   dark:

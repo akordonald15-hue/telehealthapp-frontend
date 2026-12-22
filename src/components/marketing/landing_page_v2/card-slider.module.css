@@ -1,0 +1,42 @@
+/* The active progress bar fills over one slide's time; when it finishes, the slider moves on. */
+.fill {
+  animation: fill var(--slide-ms) linear forwards;
+}
+
+.paused .fill {
+  animation-play-state: paused;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The arrow's tail stretches out on hover, as if pulling the next card in. */
+.arrow .tail {
+  transition: transform 250ms ease-out;
+  transform-origin: center;
+}
+
+.arrow:hover .tail {
+  transform: scaleX(1.25);
+}
+
+.arrow:hover .head {
+  transform: translateX(var(--nudge));
+}
+
+.head {
+  transition: transform 250ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow .tail,
+  .head {
+    transition: none;
+  }
+}

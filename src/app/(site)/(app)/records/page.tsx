@@ -1,5 +1,5 @@
-import { RecordsClient } from "@/features/records/records-client";
+import { RecordsRoute } from "@/features/records/records-route";
 
 export default function RecordsPage() {
-  return <RecordsClient />;
+  return <RecordsRoute />;
 }

@@ -1,0 +1,115 @@
+/*
+ * Each step card shows a small, simplified version of the real screen, looping every 6s.
+ * Without animation (reduced motion) every element keeps its finished state, so the still picture still reads.
+ */
+
+/* Step 1: the email types itself in, then the button is pressed. */
+.typing {
+  animation: typing 6s steps(17, end) infinite;
+}
+
+@keyframes typing {
+  0%,
+  8% {
+    clip-path: inset(0 100% 0 0);
+  }
+  50%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.press {
+  animation: press 6s ease-in-out infinite;
+}
+
+@keyframes press {
+  0%,
+  62%,
+  72%,
+  100% {
+    scale: 1;
+    filter: none;
+  }
+  66% {
+    scale: 0.95;
+    filter: brightness(0.9);
+  }
+}
+
+/* Step 2: the six code digits fill in one by one, then the account is verified. Each digit's delay is set inline. */
+.digit {
+  animation: digit 6s ease-out infinite backwards;
+}
+
+@keyframes digit {
+  0% {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  6%,
+  70% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  76%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+
+.verified {
+  animation: verified 6s ease-out infinite;
+}
+
+@keyframes verified {
+  0%,
+  50% {
+    opacity: 0;
+    scale: 0.9;
+  }
+  56%,
+  88% {
+    opacity: 1;
+    scale: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* Step 3: the selection moves from one care option to the next. Each option's (negative) delay is set inline. */
+.choice {
+  animation: choice 6s ease-in-out infinite;
+}
+
+@keyframes choice {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  34%,
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+[data-idle] :is(.typing, .press, .digit, .verified, .choice) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing,
+  .press,
+  .digit,
+  .verified,
+  .choice {
+    animation: none;
+  }
+}
