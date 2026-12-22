@@ -160,6 +160,25 @@ function ThankYouCard({ onClose, active, wish }: { onClose: () => void; active: 
       <span aria-hidden="true" className="absolute -top-6 -left-10 h-24 w-[140%] -rotate-6 bg-linear-to-r from-primary-500 to-primary-700" />
       <span aria-hidden="true" className="absolute top-[74px] -left-10 h-2.5 w-[140%] -rotate-6 bg-[#F5C04E]" />
       <span aria-hidden="true" className={cn(styles.ribbon, "absolute -bottom-3 -left-12 h-6 w-48 rotate-[30deg] opacity-80")} />
+      {/* A large, soft Caretekk mark behind the message, as behind the landing page heading. */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 200 200"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="pointer-events-none absolute top-[58%] left-1/2 w-[125%] -translate-x-1/2 -translate-y-1/2 opacity-[0.14] blur-[5px] select-none"
+      >
+        <defs>
+          <linearGradient id="greeting-thanks-mark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#6181BA" />
+            <stop offset="100%" stopColor="#223A65" />
+          </linearGradient>
+        </defs>
+        <path d="M161.3 51.6A78 78 0 1 0 161.3 148.4" stroke="url(#greeting-thanks-mark)" strokeWidth="16" />
+        <path d="M40 100h40l10-34 16 68 14-52 8 18h34" stroke="url(#greeting-thanks-mark)" strokeWidth="9" />
+        <circle cx="170" cy="100" r="8" fill="url(#greeting-thanks-mark)" />
+      </svg>
 
       <div className="relative flex h-full flex-col items-center px-6 pt-[104px] pb-6 text-center [@media(max-height:640px)]:pt-[92px] [@media(max-height:640px)]:pb-4">
         <span className={cn(styles.heartbeat, "text-4xl [@media(max-height:640px)]:text-3xl")} aria-hidden="true">
