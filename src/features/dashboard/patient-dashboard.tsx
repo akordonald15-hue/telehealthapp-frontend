@@ -5,7 +5,6 @@ import { DashboardNotificationPrompt } from "@/features/notifications/dashboard-
 import Link from "next/link";
 
 import {
-  ArrowLeftIcon,
   ArrowRightIcon,
   buttonClassName,
   CalendarIcon,
@@ -16,6 +15,7 @@ import {
   MessageTextIcon,
   Pill,
   type PillTone,
+  SearchIcon,
   TwitterVerifiedBadgeIcon,
   VideoCameraIcon,
 } from "@/components/ds";
@@ -461,7 +461,7 @@ export function PatientDashboard({ user }: { user: User }) {
               </div>
               <div className="flex flex-wrap gap-4">
                 <Link href="#find-care" className={buttonClassName({ variant: "primary" })}>
-                  <ArrowLeftIcon />
+                  <SearchIcon />
                   Find Healthcare Services
                 </Link>
                 <Link href="/appointments" className={buttonClassName({ variant: "inverse" })}>
