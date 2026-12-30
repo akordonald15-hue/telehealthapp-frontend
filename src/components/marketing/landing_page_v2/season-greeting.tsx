@@ -1,6 +1,5 @@
 "use client";
 
-import { Great_Vibes } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -16,8 +15,7 @@ import styles from "./season-greeting.module.css";
 // down, and it opens once per visit while its occasion lasts. Add ?greeting=<id> to the address to
 // preview any occasion's cards out of season.
 
-// Only this greeting uses the script font, so it loads only with the landing page.
-const script = Great_Vibes({ subsets: ["latin"], weight: "400", display: "swap" });
+// Use a local cursive stack; the greeting must not require a font download.
 
 const EMOJIS: Record<GreetingId, string[]> = {
   christmas: ["🎄", "🎅", "🎁", "🎀", "✨", "⛄", "🥳", "🎉"],
@@ -78,7 +76,7 @@ function CaretekkSignature({ light = false }: { light?: boolean }) {
       <span className="flex size-9 items-center justify-center rounded-xl bg-white shadow-sm">
         <Image src="/img/footer/logo-mark.png" alt="" width={63} height={44} className="h-[18px] w-[26px]" />
       </span>
-      <span className={cn(script.className, "text-[34px] leading-none", light ? "text-white" : "text-primary-600")}>Caretekk</span>
+      <span className={cn(styles.scriptFont, "text-[34px] leading-none", light ? "text-white" : "text-primary-600")}>Caretekk</span>
     </span>
   );
 }
@@ -108,8 +106,8 @@ function ChristmasCard() {
         </p>
         <DancingSanta className="my-auto h-[38%] min-h-[110px] w-auto" />
         <p className="-rotate-6 leading-none">
-          <span className={cn(script.className, "block text-[clamp(40px,11vw,48px)] text-white")}>Merry</span>
-          <span className={cn(script.className, styles.goldText, "-mt-2 block px-2 text-[clamp(54px,15vw,66px)] whitespace-nowrap")}>Christmas</span>
+          <span className={cn(styles.scriptFont, "block text-[clamp(40px,11vw,48px)] text-white")}>Merry</span>
+          <span className={cn(styles.scriptFont, styles.goldText, "-mt-2 block px-2 text-[clamp(54px,15vw,66px)] whitespace-nowrap")}>Christmas</span>
         </p>
         <p className="mt-3 max-w-[290px] text-sm leading-5 font-medium text-balance text-white/90">We wish you a Merry Christmas, from all of us at</p>
         <div className="mt-2">
@@ -140,12 +138,12 @@ function NewYearCard({ year }: { year: number }) {
 
       <div className="relative flex h-full flex-col items-center justify-center px-6 pt-8 pb-7 text-center">
         <p className="font-manrope text-xs font-bold tracking-[0.3em] text-[#FFD27A] uppercase">✨ Cheers to ✨</p>
-        <p className={cn(script.className, "mt-1 -rotate-6 text-[clamp(56px,16vw,72px)] leading-none text-white")}>Happy</p>
+        <p className={cn(styles.scriptFont, "mt-1 -rotate-6 text-[clamp(56px,16vw,72px)] leading-none text-white")}>Happy</p>
         <p className="font-manrope text-[clamp(28px,8vw,34px)] leading-tight font-extrabold tracking-tight">New Year</p>
         <p className={cn(styles.goldText, "my-2 -skew-x-12 font-manrope text-[clamp(72px,22vw,104px)] leading-none font-extrabold tracking-tighter")}>
           {year}
         </p>
-        <p className={cn(script.className, "-rotate-3 text-[34px] leading-tight text-[#FFD27A]")}>& a prosperous one!</p>
+        <p className={cn(styles.scriptFont, "-rotate-3 text-[34px] leading-tight text-[#FFD27A]")}>& a prosperous one!</p>
         <p className="mt-3 max-w-[280px] text-sm leading-5 text-white/85">May the new year bring you good health, joy and prosperity.</p>
       </div>
     </div>
@@ -184,7 +182,7 @@ function ThankYouCard({ onClose, active, wish }: { onClose: () => void; active: 
         <span className={cn(styles.heartbeat, "text-4xl [@media(max-height:640px)]:text-3xl")} aria-hidden="true">
           🥰
         </span>
-        <p className={cn(script.className, "mt-1 -rotate-3 text-[clamp(54px,15vw,64px)] leading-none text-primary-600")}>Thank you</p>
+        <p className={cn(styles.scriptFont, "mt-1 -rotate-3 text-[clamp(54px,15vw,64px)] leading-none text-primary-600")}>Thank you</p>
         <p className="mt-3 max-w-[290px] font-manrope text-base leading-6 font-semibold text-black-500">
           We love you and appreciate your patronage.
         </p>
@@ -230,8 +228,8 @@ function ValentineCard() {
         <span aria-hidden="true" className={cn(styles.heartbeat, "my-4 text-7xl")}>
           ❤️
         </span>
-        <p className={cn(script.className, "-rotate-6 text-[clamp(56px,16vw,70px)] leading-none")}>Happy</p>
-        <p className={cn(script.className, styles.goldText, "-rotate-6 px-2 text-[clamp(44px,13vw,56px)] leading-tight whitespace-nowrap")}>
+        <p className={cn(styles.scriptFont, "-rotate-6 text-[clamp(56px,16vw,70px)] leading-none")}>Happy</p>
+        <p className={cn(styles.scriptFont, styles.goldText, "-rotate-6 px-2 text-[clamp(44px,13vw,56px)] leading-tight whitespace-nowrap")}>
           Valentine’s Day
         </p>
         <p className="mt-4 max-w-[280px] text-sm leading-5 text-balance text-white/90">
@@ -261,9 +259,9 @@ function WorldHealthCard() {
             strokeLinejoin="round"
           />
         </svg>
-        <p className={cn(script.className, "-rotate-6 text-[clamp(52px,15vw,64px)] leading-none")}>World</p>
+        <p className={cn(styles.scriptFont, "-rotate-6 text-[clamp(52px,15vw,64px)] leading-none")}>World</p>
         <p className="font-manrope text-[clamp(28px,8vw,34px)] leading-tight font-extrabold tracking-tight">Health Day</p>
-        <p className={cn(script.className, "mt-2 -rotate-3 text-[32px] leading-tight text-[#A7F3D0]")}>Health is wealth</p>
+        <p className={cn(styles.scriptFont, "mt-2 -rotate-3 text-[32px] leading-tight text-[#A7F3D0]")}>Health is wealth</p>
         <p className="mt-3 max-w-[280px] text-sm leading-5 text-balance text-white/90">
           A good day to check in on your health. A licensed doctor is only a tap away.
         </p>

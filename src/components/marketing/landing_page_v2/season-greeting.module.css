@@ -399,3 +399,8 @@
     display: none;
   }
 }
+
+/* Local-only fallback: no remote font request at build or runtime. */
+.scriptFont {
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+}

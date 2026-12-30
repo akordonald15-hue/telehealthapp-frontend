@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { isPrivacyPolicyPublished } from "@/features/privacy/release";
 
 import { footerCompanyLinks, footerServiceLinks } from "@/features/marketing/data";
 import { BRAND_NAME, BRAND_SUPPORT_EMAIL } from "@/lib/brand";
@@ -116,6 +117,8 @@ export function SiteFooter() {
             <FooterColumn title="Services" links={footerServiceLinks} className="md:w-[255px]" />
           </div>
         </div>
+
+        {isPrivacyPolicyPublished() && <p className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm"><Link href="/privacy" prefetch={false} className="underline underline-offset-4">Privacy policy</Link><Link href="/privacy/deletion" prefetch={false} className="underline underline-offset-4">Data deletion requests</Link></p>}
 
         <p className="mt-8 text-sm"><Link href="/privacy/advertising" prefetch={false} className="underline underline-offset-4">Advertising privacy and preferences</Link></p>
 

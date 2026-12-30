@@ -1,0 +1,321 @@
+{
+  "legalName": "CARETEKK HEALTH TECHNOLOGIES LTD",
+  "registration": "RC 9558685",
+  "address": "NO1, UNNG AKPANDEM OFF ST FRANCIS SCH RD OKON, OKON EKET, AKWA IBOM STATE, NIGERIA",
+  "contact": "info@caretekk.com",
+  "publicationBlockers": [],
+  "blocks": [
+    {
+      "kind": "heading",
+      "text": "1. About this policy",
+      "id": "1-about-this-policy"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Caretekk helps people arrange online doctor consultations, care check-ins, home nursing and related care services. This policy explains how we handle personal information when you visit our website, create an account, use our services or contact us. It also covers healthcare professionals using Caretekk."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Caretekk is responsible for the personal information it processes to operate the platform. Healthcare professionals and third-party services may have separate responsibilities and privacy notices for processing they control independently."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Features depend on service availability and eligibility. WhatsApp care and AI-assisted booking are being prepared and are not currently enabled for patient use. Their descriptions below explain the intended processing where those features are offered; they do not announce activation."
+    },
+    {
+      "kind": "heading",
+      "text": "2. Information we collect",
+      "id": "2-information-we-collect"
+    },
+    {
+      "kind": "paragraph",
+      "text": "The information we collect depends on how you use Caretekk:"
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Category",
+        "Examples"
+      ],
+      "rows": [
+        [
+          "Account and identity",
+          "Name, email, telephone number, account identifiers, login and verification records, and information needed to link a communication channel to the correct account."
+        ],
+        [
+          "Health and care",
+          "Symptoms, care-check answers, relevant medical history, consultation messages, clinical notes and documents you provide through supported features."
+        ],
+        [
+          "Booking and service delivery",
+          "Practitioner or service selected, appointment time, care location, home-visit address, assignment details and service status."
+        ],
+        [
+          "Payments",
+          "Amount, currency, transaction reference, payment status, refunds and payment-method information returned by the payment provider."
+        ],
+        [
+          "Communication and preferences",
+          "Support requests, feedback, consent records, communication preferences and message delivery/read status where available."
+        ],
+        [
+          "Technical and security",
+          "IP address, browser/device information, access times, cookies, diagnostic information and security/audit records."
+        ],
+        [
+          "Professional accounts",
+          "Qualifications, licence information, specialisation, availability, service records and information needed for authorised provider payments."
+        ]
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "We receive information from you, professionals involved in your care, payment and communication providers, and people arranging care on your behalf. Please share another person's information only when you are authorised to do so. Supplying an adult's contact details does not itself establish authority over a child's records."
+    },
+    {
+      "kind": "heading",
+      "text": "3. How and why we use information",
+      "id": "3-how-and-why-we-use-information"
+    },
+    {
+      "kind": "paragraph",
+      "text": "We use relevant information to:"
+    },
+    {
+      "kind": "list",
+      "ordered": false,
+      "items": [
+        "Create and protect accounts, verify account control and prevent incorrect account linking.",
+        "Support care checks, match available services, manage bookings and enable professionals to provide care.",
+        "Process and verify payments, administer refunds and maintain transaction records.",
+        "Deliver requested communications, provide support and investigate complaints.",
+        "Protect the platform, investigate misuse and maintain operational records.",
+        "Meet applicable legal and professional obligations.",
+        "Understand service performance and improve reliability, using less identifying information where practical."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "The legal ground depends on the activity. Relevant grounds include providing services you request, complying with legal obligations, consent where required and proportionate legitimate interests such as preventing fraud. Health information also requires an applicable sensitive-data condition. This notice is not blanket consent. Where consent is required, it must relate to the particular purpose; other processing must have an applicable lawful ground and, for health information, an applicable sensitive-data condition."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Optional advertising and marketing choices are separate from the information needed to provide care. Declining optional advertising does not prevent you from using care services."
+    },
+    {
+      "kind": "heading",
+      "text": "4. WhatsApp, where offered",
+      "id": "4-whatsapp-where-offered"
+    },
+    {
+      "kind": "paragraph",
+      "text": "If you choose an enabled WhatsApp service, we may receive your WhatsApp number or account identifier, profile information made available to us, messages you send, and message identifiers and delivery information. We use these to link the correct Caretekk account, manage the requested care journey and communicate with you."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Messages sent to Caretekk become available to Caretekk's systems. Relevant information may be accessed by professionals involved in your care and authorised support or administrative personnel for their work. WhatsApp does not mean that only you and your clinician can access information within Caretekk."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Meta/WhatsApp handles information under its own terms and privacy policy. Your device settings, linked devices and chat backups can also affect privacy. Consider these before sending sensitive information."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Where the WhatsApp service is available, you can send **UNLINK** to disconnect that number from your Caretekk account. Unlinking does not erase medical or financial records, cancel an appointment or request a refund. You can separately request deletion as described below. Deleting a chat from your telephone does not delete Caretekk's copy of information already received."
+    },
+    {
+      "kind": "heading",
+      "text": "5. Automated tools and AI assistance",
+      "id": "5-automated-tools-and-ai-assistance"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Caretekk uses automated tools to guide care check-ins and support service administration. AI-assisted booking is currently disabled. Where introduced, AI assistance may help interpret a message or booking request and provide conversational guidance; it is not a substitute for a clinician's assessment."
+    },
+    {
+      "kind": "paragraph",
+      "text": "For features using OpenAI's API, the intended processing sends relevant message content to OpenAI. This may include health information if you include it in that message. The booking adapter is designed to send an individual booking message, rather than the entire clinical history. This does not mean that every clinical record or every message is sent to an AI provider."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Information sent to an AI provider is subject to its applicable data-use and retention rules, including operational and safety processing. Avoiding stored API responses does not mean the provider retains no information. We do not promise zero retention or a particular processing country. See [OpenAI’s API data controls](https://developers.openai.com/api/docs/guides/your-data) for its published practices; those practices do not replace the terms and settings applicable to a particular service."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Our systems and authorised people control identity verification, booking, pricing, payment confirmation and consultation access. AI suggestions alone do not verify a payment or complete a booking. Contact **info@caretekk.com** if you need assistance or believe an automated outcome is incorrect."
+    },
+    {
+      "kind": "heading",
+      "text": "6. Who receives information",
+      "id": "6-who-receives-information"
+    },
+    {
+      "kind": "paragraph",
+      "text": "We share relevant information with:"
+    },
+    {
+      "kind": "list",
+      "ordered": false,
+      "items": [
+        "**Care professionals:** information needed to assess, arrange or deliver care. A homecare assignment may require a nurse to receive contact details, an address and relevant care instructions.",
+        "**Payment providers, including Paystack:** information needed to process and verify payments or refunds. Their own notices cover information they collect directly.",
+        "**Communication and AI providers:** Meta/WhatsApp and, for enabled AI features, OpenAI, as explained above.",
+        "**Sign-in providers:** Google Identity Services supports Google sign-in where available. Its script is included in the shared application document and may receive browser/network information when loaded. This is separate from the optional Meta advertising activity described below.",
+        "**Operational providers:** hosting, storage, email, security and support providers used to operate Caretekk. Current configurations include Resend for transactional email and Hostinger for the privacy contact mailbox. Their processing is also governed by the terms and privacy practices applicable to their services.",
+        "**Authorities or other recipients where necessary:** where required by law or appropriately necessary to protect rights, investigate fraud or address a serious safety concern."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "**We do not sell patient health information or use it to target advertising.**"
+    },
+    {
+      "kind": "heading",
+      "text": "7. International processing",
+      "id": "7-international-processing"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Some service providers may process information outside Nigeria. Locations and data-handling practices vary by provider, feature and configuration. We do not guarantee that all information remains in Nigeria or specify a guaranteed processing country in this notice. Contact **info@caretekk.com** to request information about the provider handling relevant to your data; we will provide information based on verified facts. International processing must be assessed under applicable data-protection requirements."
+    },
+    {
+      "kind": "heading",
+      "text": "8. How long we keep information",
+      "id": "8-how-long-we-keep-information"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Retention depends on the purpose of the record, care needs, legal or professional duties, disputes and security needs. Closing an account or ending a consultation does not automatically erase records that must be retained."
+    },
+    {
+      "kind": "paragraph",
+      "text": "We assess retention for the particular record and purpose, using the following criteria. There is no single retention period for every medical record, and these criteria are not a promise of automatic deletion on a fixed date:"
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Record",
+        "Criteria for the retention decision"
+      ],
+      "rows": [
+        [
+          "Account, identity and consent records",
+          "Account operation, evidence of verification/consent, withdrawal, access disputes and any continuing legal obligation. Expiry of a verification code is not the same as deletion of its record."
+        ],
+        [
+          "Clinical records and consultation messages",
+          "Continuity of care, professional recordkeeping duties, a patient's age, requests relating to the record and justified legal holds. Children's records require specific review."
+        ],
+        [
+          "Payment and financial records",
+          "Accounting, tax, payment verification, refunds, disputes and applicable financial-record requirements."
+        ],
+        [
+          "Temporary messages and task results",
+          "The operational purpose, retry/recovery needs, whether the content has been copied into the care record, and separately applicable provider retention."
+        ],
+        [
+          "Security, access and operational logs",
+          "Security/investigation needs, accountability and a proportionate, approved period for the particular log."
+        ],
+        [
+          "Backups",
+          "The approved backup cycle, lawful preservation requirements and a process for handling erased information if a backup is restored."
+        ]
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "Current limited cleanup settings do not establish the retention period for every copy. For example, the WhatsApp cleanup setting targets some raw inbound text; it does not erase consultation records, outgoing messages or provider-held data. The 24-hour setting for some temporary inbound text is not deletion of all records or all copies."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Deletion or anonymisation may require a reviewed manual process as well as automated cleanup. We do not promise immediate erasure from every system or provider. Where information must be retained, we explain the relevant reason and period or criteria when responding to a request."
+    },
+    {
+      "kind": "heading",
+      "text": "9. Your choices and deletion requests",
+      "id": "9-your-choices-and-deletion-requests"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Step-by-step [data deletion instructions](https://www.caretekk.com/privacy/deletion) are also available."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Depending on the circumstances and applicable law, you may ask to access or correct information, obtain a copy, request deletion or restriction, object to certain processing, withdraw consent, or exercise applicable portability and automated-decision rights. Legal limits may apply. Withdrawal does not invalidate earlier lawful processing."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Send requests to **info@caretekk.com**, using **“Caretekk privacy request”** or **“Caretekk data deletion request”** as the subject. Tell us:"
+    },
+    {
+      "kind": "list",
+      "ordered": true,
+      "items": [
+        "The account email or telephone number associated with the information.",
+        "Whether you want to close an account, delete particular information or disconnect a channel.",
+        "A safe way to contact you."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "Donald is Caretekk’s primary privacy-request handler. We aim to acknowledge requests within **two working days**. This is an acknowledgement target, not the legal deadline for completing every request. Completion depends on identity verification, the request’s scope, applicable requirements and any records that must be retained. Requests are handled manually: record the scope, verify account control proportionately, obtain clinical/legal review where needed, arrange authorised actions and provide a written outcome explaining any information retained."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Do not include passwords, full payment-card details or unnecessary medical information. If more evidence is needed, we will explain how to provide it securely. Requests made for another person, including a child, require assessment of authority and any relevant confidentiality limits; a relationship claimed in an email does not automatically grant access."
+    },
+    {
+      "kind": "paragraph",
+      "text": "You may also complain to the **Nigeria Data Protection Commission** through [ndpc.gov.ng](https://ndpc.gov.ng/)."
+    },
+    {
+      "kind": "heading",
+      "text": "10. Children and people needing assistance",
+      "id": "10-children-and-people-needing-assistance"
+    },
+    {
+      "kind": "paragraph",
+      "text": "The onboarding form includes an **Under 18** option. Choosing it records an age range in the patient profile; it is not evidence that a guardian has been verified or has given consent."
+    },
+    {
+      "kind": "paragraph",
+      "text": "The platform does not currently provide a verified guardian-child account link or automated verification of parental authority and consent. Email verification establishes control of an email account, not a parental relationship. An emergency-contact name or number is not proof of legal authority."
+    },
+    {
+      "kind": "paragraph",
+      "text": "If arranging care for a child or someone who needs assistance, contact **info@caretekk.com** about the current process before submitting another person's sensitive information. Caretekk's privacy handler can route authority and confidentiality questions for clinical/legal review. The basis for a particular medical-care situation must be assessed appropriately; the software must not be mistaken for a completed consent or authority check."
+    },
+    {
+      "kind": "paragraph",
+      "text": "A guardian does not receive automatic record access because they are named as a contact, arrange an appointment or pay for care. Requests for another person’s records require manual review of authority and relevant confidentiality limits."
+    },
+    {
+      "kind": "heading",
+      "text": "11. Cookies and advertising",
+      "id": "11-cookies-and-advertising"
+    },
+    {
+      "kind": "paragraph",
+      "text": "We use information necessary for website operation, login and security. Optional advertising tools, where enabled, are subject to your choices. The [Advertising Privacy and Preferences notice](https://www.caretekk.com/privacy/advertising) explains homepage advertising measurement and how to reject or withdraw that choice. Healthcare and account pages are excluded from the advertising activity described there."
+    },
+    {
+      "kind": "heading",
+      "text": "12. Security and changes",
+      "id": "12-security-and-changes"
+    },
+    {
+      "kind": "paragraph",
+      "text": "We use measures intended to protect information, including account authentication and access controls. No online service can guarantee complete security. Keep your account and device secure, and report suspected misuse to **info@caretekk.com**."
+    },
+    {
+      "kind": "paragraph",
+      "text": "If we change this policy, we update its effective date and provide additional notice or seek consent where appropriate. Material new uses of information should not be hidden in a policy update."
+    },
+    {
+      "kind": "paragraph",
+      "text": "For privacy questions, contact **info@caretekk.com** or write to the postal address shown above."
+    }
+  ]
+}

@@ -81,7 +81,7 @@ export const steps = [
   },
 ] as const;
 
-// The artwork's box inside the 299×284 post frame, in px, as placed in the design.
+// The artwork's box inside the 299Ã—284 post frame, in px, as placed in the design.
 export type CampaignArtwork = { src: ImageSrc; x: number; y: number; width: number; height: number };
 
 export type CampaignPost = {
@@ -201,7 +201,9 @@ export const footerColumns = [
   {
     title: "Legal",
     links: [
-      // There is no terms page yet, so only the advertising privacy notice is linked, as on the live site.
+      // Published policies; no terms page is currently available.
+      { label: "Privacy policy", href: "/privacy" },
+      { label: "Data deletion requests", href: "/privacy/deletion" },
       { label: "Advertising privacy and preferences", href: "/privacy/advertising" },
     ],
   },
