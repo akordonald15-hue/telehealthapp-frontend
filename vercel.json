@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "feature/founder50-pr4-checkout-experience": false
+      "feature/founder50-pr4-checkout-experience": false,
+      "feat/privacy-policy-and-deletion": false
     }
   }
 }
